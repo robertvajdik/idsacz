@@ -2,11 +2,11 @@
 include_once 'php/common.php';
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="<?php echo $lang['HTML_LANG'] ?? 'cs'; ?>">
 
  
 <head>
-    <title><?php echo $lang['TITLE_PAGE_OPTIMALIZATION']; ?></title>
+    <title><?php echo seo_title($lang['TITLE_PAGE_OPTIMALIZATION']); ?></title>
     <!-- HEAD BEGIN -->
     <?php
       include_once 'php/head.php';

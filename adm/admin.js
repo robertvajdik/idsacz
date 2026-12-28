@@ -76,6 +76,21 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     buttons.forEach(b => b.addEventListener('click', () => show(b.value)));
 
+    // SEO: count characters and show the text in the Google preview while typing
+    document.querySelectorAll('[data-advice]').forEach(field => {
+        const help = field.parentElement.querySelector('.form-help');
+        const advice = help.textContent;
+        const preview = document.getElementById(field.dataset.preview);
+        const update = () => {
+            const text = field.value.trim() || field.placeholder;
+            preview.textContent = text;
+            help.textContent = `${advice}, now ${[...text].length}`;
+            help.classList.toggle('is-bad', [...text].length > Number(field.dataset.advice));
+        };
+        field.addEventListener('input', update);
+        update();
+    });
+
     const editor = document.getElementById('editor');
     if (editor) {
         // A required field may be on the language that is not shown: switch to it

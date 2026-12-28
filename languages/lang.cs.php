@@ -7,6 +7,7 @@ Language: Czech
 
 $lang = array();
 
+$lang['HTML_LANG']         = 'cs';
 $lang['TITLE_HOME']        = 'IDS Advisory - Řízení procesů a rizik | ARIS | Zoty';
 $lang['KEYWORDS_INDEX']    = 'IDS Advisory s.r.o, IDSA, Zoty, Národní rozvojová banka, SC&amp;C spol. s.r.o., ProMaCon services, s.r.o., SAG Aris GmbH, ARIS, ARIS Connect, ARIS Architect, ARIS Designer, ARIS UML Designer, ARIS Publisher Server, HTML Publisher, Apama, MashZone, ZOTY, ARCM, modelovnání, procesní analýza, BPM, zpracování dat, výzkum zaměstnanců, spokojenost zákazníků, výzkum, ARIS Poradenství pro management, organizování a dotace, studie proveditelnosti, analýza nákladů a přínosů, procesní řízení, restrukturalizace, benchmarking, projektové řízení, integrování systémů, dokumentování, Balanced Scorecard, konkurenceschopnost, organizování, dotace, řízení procesů';
 $lang['DESCRIPTION_INDEX'] = 'IDS Advisory poskytuje procesní poradenství pro implementaci a rozvoj procesního řízení (BPM - Business Process Management) zahrnující strategické řízení, modelování procesů, jejich simulace, optimalizace a měření výkonnosti, procesní controlling a dashboarding. Dodáváme procesní nástroje ARIS a zajišťujeme jejich komplexní metodickou i technickou podporu vč. služeb školení a zakázkových úprav na klíč.';
@@ -3240,6 +3241,7 @@ $lang['NEWSLETTER_LANG']   = 'cs';
 $lang['NEWSLETTER_TITLE']  = 'Novinky do e-mailu';
 $lang['NEWSLETTER_EMAIL']  = 'Váš e-mail';
 $lang['NEWSLETTER_BUTTON'] = 'Odebírat';
+$lang['NEWSLETTER_ERROR']  = 'Kontrolu proti robotům se nepodařilo spustit. Povolte v prohlížeči google.com a zkuste to znovu.';
 $lang['NEWSLETTER_NOTE']   = 'E-mail použijeme jen k zasílání novinek. Odběr můžete kdykoli zrušit.';
 
 $lang['FOOTER_COPYRIGHT1'] 			      = 'Copyright © ';

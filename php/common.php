@@ -47,4 +47,5 @@ switch ($lang) {
 }
 
 include_once 'languages/'.$lang_file;
+require_once __DIR__ . '/seo.php';
 ?>

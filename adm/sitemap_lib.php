@@ -1,65 +1,50 @@
 <?php
 // Builds and saves /sitemap.xml. Used by sitemap.php (admin page) and sitemap_cron.php.
-require_once __DIR__ . '/newsletter.php'; // SITE_URL
+require_once __DIR__ . '/../php/seo.php';
 
 const SITEMAP_FILE = __DIR__ . '/../sitemap.xml';
 
-// page => languages it is really written in. Add new public pages here.
-// Left out on purpose: duplicates under a second name (certifikace, reseni-na-miru...),
-// old pages that nothing links to (kariera, aboutus...) and past events.
-const SITEMAP_PAGES = [
-    'index' => ['cs', 'en'],
-    'news' => ['cs', 'en'],
-    'services' => ['cs', 'en'],
-    'bpm-implementation' => ['cs', 'en'],
-    'process-optimization' => ['cs', 'en'],
-    'process-oriented-implementation' => ['cs', 'en'],
-    'enterprise-architecture' => ['cs', 'en'],
-    'reference-models' => ['cs', 'en'],
-    'risk-management' => ['cs', 'en'],
-    'cybersecurity' => ['cs'],
-    'gdpr' => ['cs', 'en'],
-    'iso-certification' => ['cs', 'en'],
-    'development' => ['cs', 'en'],
-    'training' => ['cs', 'en'],
-    'technical-support' => ['cs', 'en'],
-    'procesni-rizeni' => ['cs', 'en'],
-    'products' => ['cs', 'en'],
-    'ARIS' => ['cs', 'en'],
-    'ZOTY' => ['cs', 'en'],
-    'DATALINK' => ['cs', 'en'],
-    'partners' => ['cs', 'en'],
-    'people' => ['cs', 'en'],
-    'faq' => ['cs'],
-    'carrier' => ['cs'],
-    'contact' => ['cs', 'en'],
-];
-
-/** Pages whose file exists on this server: page => [language => address]. */
+/**
+ * Pages whose file exists on this server: page => [language => address].
+ * The list of pages is in php/seo_defaults.php. Pages hidden in the admin (SEO) are left out,
+ * and so are old pages that nothing links to and second addresses of the same content.
+ */
 function sitemap_pages(): array
 {
     $pages = [];
-    foreach (SITEMAP_PAGES as $page => $languages) {
+    foreach (seo_defaults() as $page => $languages) {
         if (!is_file(__DIR__ . "/../$page.php")) {
             continue;
         }
-        foreach ($languages as $lang) {
-            $pages[$page][$lang] = SITE_URL . "/$lang/" . ($page === 'index' ? '' : $page);
+        foreach (array_keys($languages) as $lang) {
+            if (!seo_texts(seo_saved(), $page, $lang)['hidden']) {
+                $pages[$page][$lang] = seo_url($page, $lang);
+            }
         }
     }
     return $pages;
 }
 
-function sitemap_xml(array $pages, ?string $newsDate): string
+/** Every article is a page too: 'article 19' => [language => address]. */
+function sitemap_articles(array $articles): array
+{
+    $pages = [];
+    foreach ($articles as $article) {
+        $pages['article ' . $article['id']] = news_urls($article);
+    }
+    return $pages;
+}
+
+/** $dates: page => date of the last change */
+function sitemap_xml(array $pages, array $dates): string
 {
     $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
         . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
     foreach ($pages as $page => $urls) {
         foreach ($urls as $url) {
             $xml .= "  <url>\n    <loc>" . htmlspecialchars($url, ENT_XML1) . "</loc>\n";
-            // Only these two change with the news; for other pages we do not know a true date
-            if ($newsDate && in_array($page, ['index', 'news'], true)) {
-                $xml .= "    <lastmod>$newsDate</lastmod>\n";
+            if (!empty($dates[$page])) {
+                $xml .= "    <lastmod>{$dates[$page]}</lastmod>\n";
             }
             if (count($urls) > 1) {
                 foreach ($urls + ['x-default' => $urls['cs']] as $lang => $alternate) {
@@ -74,8 +59,13 @@ function sitemap_xml(array $pages, ?string $newsDate): string
 
 function current_sitemap_xml(mysqli $conn): string
 {
-    $newsDate = $conn->query('SELECT MAX(date) FROM news WHERE date <= CURDATE()')->fetch_row()[0];
-    return sitemap_xml(sitemap_pages(), $newsDate);
+    $articles = $conn->query('SELECT * FROM news WHERE date <= CURDATE() ORDER BY date DESC, id DESC')->fetch_all(MYSQLI_ASSOC);
+    // Only these change with the news; for other pages we do not know a true date
+    $dates = ['index' => $articles[0]['date'] ?? '', 'news' => $articles[0]['date'] ?? ''];
+    foreach ($articles as $article) {
+        $dates['article ' . $article['id']] = $article['date'];
+    }
+    return sitemap_xml(sitemap_pages() + sitemap_articles($articles), $dates);
 }
 
 function save_sitemap(string $xml): bool

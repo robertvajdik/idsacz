@@ -8,6 +8,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/en/') !== false) {
 // Database Connection
 include 'adm/configNews.php';
 include_once 'php/common.php';
+$langSuffix = ($lang['HTML_LANG'] ?? 'cs') === 'en' ? '_EN' : '_CZ'; // the language chosen in common.php
 
 			// Fetch all news
 			$stmtAll = $conn->prepare("SELECT * FROM news ORDER BY date DESC");
@@ -46,11 +47,11 @@ include_once 'php/common.php';
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="<?php echo $lang['HTML_LANG'] ?? 'cs'; ?>">
 
  
 <head>
-    <title><?php echo $lang['TITLE_HOME']; ?></title>
+    <title><?php echo seo_title($lang['TITLE_HOME']); ?></title>
     <!-- HEAD BEGIN -->
     <?php
       include_once 'php/head.php';
@@ -138,8 +139,8 @@ include_once 'php/common.php';
 					<!--<h2 class="heading_w_icon"><?php echo $lang['NEWS_TITLE']; ?></h2>-->
 					
 					<ul class="list_1">		
-							<li style="margin-left: 13px;"><a href="<?php echo $lang['MENU_LINK_NEWS'] . '#' . $firstNews['shortcut']?>"><?php echo htmlspecialchars($firstNews['message_title' . $langSuffix] . " [". $formattedDate1 ."]"); ?></a></li>
-							<li style="margin-left: 13px;"><a href="<?php echo $lang['MENU_LINK_NEWS'] . '#' . $secondNews['shortcut']?>"><?php echo htmlspecialchars($secondNews['message_title' . $langSuffix]. " [". $formattedDate2 ."]"); ?></a></li>							
+							<li style="margin-left: 13px;"><a href="<?php echo htmlspecialchars(news_link($firstNews, $langSuffix === '_EN' ? 'en' : 'cs'))?>"><?php echo htmlspecialchars($firstNews['message_title' . $langSuffix] . " [". $formattedDate1 ."]"); ?></a></li>
+							<li style="margin-left: 13px;"><a href="<?php echo htmlspecialchars(news_link($secondNews, $langSuffix === '_EN' ? 'en' : 'cs'))?>"><?php echo htmlspecialchars($secondNews['message_title' . $langSuffix]. " [". $formattedDate2 ."]"); ?></a></li>							
 					</ul>
 					<div style="margin:0px 0px 31px;" class="line_1"></div>
 				    
@@ -151,7 +152,7 @@ include_once 'php/common.php';
 								$dateObj = new DateTime($news[$i]['date']);
 								$formattedDate = $dateObj->format('m/Y');
 								$title = htmlspecialchars($news[$i]['message_title' . $langSuffix] . " [" . $formattedDate . "]");
-								$link = $lang['MENU_LINK_NEWS'] . '#' . $news[$i]['shortcut'];
+								$link = htmlspecialchars(news_link($news[$i], $langSuffix === '_EN' ? 'en' : 'cs'));
 								echo "<li style='margin-left: 13px;'><a href='$link'>$title</a></li>";
 							}
 							?>
@@ -210,8 +211,8 @@ include_once 'php/common.php';
 							$year = $dateObj->format('Y');
 							
 							$title = htmlspecialchars($news[$i]['message_title' . $langSuffix]);
-							$message = nl2br(htmlspecialchars($news[$i]['message_long' . $langSuffix]));
-							$link = htmlspecialchars($news[$i]['html_link' . $langSuffix]);
+							$message = htmlspecialchars(news_summary($news[$i], $langSuffix === '_EN' ? 'en' : 'cs'));
+							$link = htmlspecialchars(news_link($news[$i], $langSuffix === '_EN' ? 'en' : 'cs'));
 							$readMore = $lang['TITLE_NEWSMORE'];
 							$image = $news[$i]['image_path'];
 							?>
@@ -224,21 +225,21 @@ include_once 'php/common.php';
 								</div>
 
 								<div class='content'>
-									<h4><?= $title ?></h4>
+									<h4><a href="<?= $link ?>"><?= $title ?></a></h4>
 									<div class='line_2' style='margin:1px 0px 6px;'></div>
 									<p><?= $message ?></p>
 
 									<?php if (!empty($image)): ?>
 												<div class="block_gallery c_3">
 													<div class="item web">
-														<div class="image"><img src="<?= $image ?>" alt=<?=$title?>></div>
+														<div class="image"><img src="<?= $image ?>" alt="<?=$title?>"></div>
 															<div class="info">
 																<div class="icons">
 																	<ul>
 																		<li>
 																			<p>&nbsp;</p>
 																		</li>
-																		<li><a href="<?= $image ?>" data-rel="prettyPhoto" class="icon_zoom" title=<?=$title?>><?=$title?></a></li>
+																		<li><a href="<?= $image ?>" data-rel="prettyPhoto" class="icon_zoom" title="<?=$title?>"><?=$title?></a></li>
 																	</ul>
 																</div>
 																<h6>Zoom</h6>
@@ -249,7 +250,7 @@ include_once 'php/common.php';
 									<div class='clearboth'></div>
 																		
 									<?php if ($link): ?>
-										<a href="<?= $link ?>" target='_blank' class='read_more'><?= $readMore ?></a>&nbsp;
+										<a href="<?= $link ?>" class='read_more'><?= $readMore ?></a>&nbsp;
 									<?php endif; ?>
 								</div>
 							</article>

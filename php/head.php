@@ -20,16 +20,12 @@ if (!headers_sent()) {
   <meta charset="UTF-8">
 	<meta name="referrer" content="strict-origin-when-cross-origin">
 	<meta name="keywords" content="<?php echo $lang['KEYWORDS_INDEX']; ?>">	
-	<meta name="description" content="<?php echo $lang['DESCRIPTION_INDEX']; ?>"> 
-	<meta name="google-site-verification" content="7tv9Fl7uGDHG6WZdu3twPsQGq9sFeby9JRJ7QZ9Cyjo" />
-  <meta name="msvalidate.01" content="9CC95E1FCCD47D2A48204AE5CE443003" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
 	
-    <!--Bing-->
     <meta name="author" content="Ing. Robert Vajdík">
 
-    <meta name="robots" content="all,follow">
+<?php echo seo_head($lang['DESCRIPTION_INDEX']); ?>
 
     <link href="/images/favicon.ico" rel="icon" type="image/x-icon" />
 

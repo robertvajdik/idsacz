@@ -5,8 +5,8 @@ require __DIR__ . '/sitemap_lib.php';
 require __DIR__ . '/layout.php';
 
 $pages = sitemap_pages();
-$count = array_sum(array_map('count', $pages));
 $xml = current_sitemap_xml($conn);
+$count = substr_count($xml, '<loc>');
 
 if (isset($_GET['download'])) {
     header('Content-Type: application/xml; charset=utf-8');
@@ -66,7 +66,7 @@ admin_header('Sitemap', 'sitemap', $error);
 </div>
 
 <div class="card">
-    <div class="card-header"><h2 class="card-title">Pages included</h2></div>
+    <div class="card-header"><h2 class="card-title">Pages included</h2><span class="muted">and all news articles</span></div>
     <div class="card-body">
         <ul class="list">
             <?php foreach ($pages as $page => $urls): ?>

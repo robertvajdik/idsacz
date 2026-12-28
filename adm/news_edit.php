@@ -160,7 +160,7 @@ admin_header($id ? 'Edit article' : 'Write article', 'news', $error);
             <div class="form-group">
                 <label for="shortcut">Shortcut <span class="required">*</span></label>
                 <input type="text" id="shortcut" name="shortcut" value="<?= $value('shortcut') ?>" maxlength="10" pattern="[A-Za-z0-9._\-]+" title="Letters without accents, digits and . _ -" autocapitalize="none" required>
-                <span class="form-help">Ends the article's address, for example news#EXPO2025</span>
+                <span class="form-help">Marks the article on the news page, for example news#EXPO2025</span>
             </div>
             <div class="form-group">
                 <label for="image_file">Upload image</label>

@@ -9,14 +9,23 @@ if (current_admin($conn)) {
     exit;
 }
 
-$recaptcha = recaptcha_config();
+// Lower than in the public forms, so that an administrator on a VPN is not locked out
+const LOGIN_MIN_SCORE = 0.3;
+const LOGIN_CHECK_ERRORS = [
+    '' => '',
+    'missing' => 'The robot check did not run. Turn on JavaScript, allow google.com and try again.',
+    'expired' => 'The robot check has expired. Please log in again.',
+    'robot' => 'Google thinks this could be a robot. Wait a moment and try again, or use another browser or network.',
+    'config' => 'The reCAPTCHA secret in php/config.php is wrong.',
+];
+
+$recaptcha = recaptcha_config('recaptcha_login');
 $error = '';
 $username = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim((string)($_POST['username'] ?? ''));
     if ($recaptcha) {
-        $token = $_POST['recaptcha_token'] ?? '';
-        $error = recaptcha_error($recaptcha['secret'], is_string($token) ? $token : '');
+        $error = LOGIN_CHECK_ERRORS[recaptcha_check($recaptcha['secret'], $_POST['recaptcha_token'] ?? '', 'login', LOGIN_MIN_SCORE)];
     }
     if (!$error && login_admin($conn, $username, (string)($_POST['password'] ?? ''))) {
         header('Location: index.php');
@@ -70,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 );
                 grecaptcha.ready(() => {
                     try {
-                        grecaptcha.execute(<?= json_encode($recaptcha['site_key']) ?>, { action: <?= json_encode(RECAPTCHA_ACTION) ?> })
+                        grecaptcha.execute(<?= json_encode($recaptcha['site_key']) ?>, { action: 'login' })
                             .then(token => {
                                 form.elements.recaptcha_token.value = token;
                                 form.submit();

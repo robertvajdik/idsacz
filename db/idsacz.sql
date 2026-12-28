@@ -66,6 +66,25 @@ COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 
 --
+-- Texts for search engines (admin page SEO)
+--
+
+CREATE TABLE IF NOT EXISTS `seo_pages` (
+  `page` varchar(64) NOT NULL,
+  `lang` char(2) NOT NULL,
+  `title` varchar(255) NOT NULL DEFAULT '',
+  `description` varchar(500) NOT NULL DEFAULT '',
+  `hidden` tinyint(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`page`, `lang`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+CREATE TABLE IF NOT EXISTS `seo_settings` (
+  `name` varchar(32) NOT NULL,
+  `value` varchar(255) NOT NULL,
+  PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
 -- Table structure for table `admin_users`
 -- (not dropped on import, so existing accounts are kept)
 --

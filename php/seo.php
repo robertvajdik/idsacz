@@ -1,0 +1,259 @@
+<?php
+// Titles, descriptions and other information for search engines. Loaded by php/common.php.
+// The texts come from the database (admin page SEO); without it the built-in ones are used.
+
+defined('SITE_URL') || define('SITE_URL', 'https://www.idsa.cz');
+
+// Any other address, such as the test website, asks search engines to stay away
+const SEO_LIVE_HOSTS = ['www.idsa.cz', 'idsa.cz', 'www.idsa.eu', 'idsa.eu'];
+
+// Second addresses of the same content: old page => the page search engines should show
+const SEO_DUPLICATES = [
+    'procesni-rizeni' => 'bpm-implementation',
+    'optimalizace-procesu' => 'process-optimization',
+    'procesni-implementace' => 'process-oriented-implementation',
+    'podnikova-architektura' => 'enterprise-architecture',
+    'referenci-modely' => 'reference-models',
+    'certifikace' => 'iso-certification',
+    'reseni-na-miru' => 'development',
+    'skoleni' => 'training',
+    'technicka-podpora' => 'technical-support',
+];
+
+const SEO_SETTINGS = [
+    'share_image' => '/images/idsa_logo.png',
+    'google_verification' => '7tv9Fl7uGDHG6WZdu3twPsQGq9sFeby9JRJ7QZ9Cyjo',
+    'bing_verification' => '9CC95E1FCCD47D2A48204AE5CE443003',
+];
+
+/** page => language => [title, description] */
+function seo_defaults(): array
+{
+    static $defaults;
+    return $defaults ??= require __DIR__ . '/seo_defaults.php';
+}
+
+/** What was saved in the admin. Throws mysqli_sql_exception when the tables are missing. */
+function seo_read(mysqli $conn): array
+{
+    $saved = ['pages' => [], 'settings' => []];
+    foreach ($conn->query('SELECT page, lang, title, description, hidden FROM seo_pages') as $row) {
+        $saved['pages'][$row['page']][$row['lang']] = $row;
+    }
+    foreach ($conn->query('SELECT name, value FROM seo_settings') as $row) {
+        $saved['settings'][$row['name']] = $row['value'];
+    }
+    return $saved;
+}
+
+/** Same as seo_read(), but a database problem never breaks a public page. */
+function seo_saved(): array
+{
+    static $saved;
+    if ($saved === null) {
+        try {
+            $conn = $GLOBALS['conn'] ?? null;
+            if (!$conn instanceof mysqli) {
+                include __DIR__ . '/../adm/configNews.php';
+            }
+            $saved = seo_read($conn);
+        } catch (Throwable $e) {
+            error_log('SEO texts not loaded, using the built-in ones: ' . $e->getMessage());
+            $saved = ['pages' => [], 'settings' => []];
+        }
+    }
+    return $saved;
+}
+
+/** Texts of one page in one language, or null when the page does not exist in it. */
+function seo_texts(array $saved, string $page, string $lang): ?array
+{
+    $default = seo_defaults()[$page][$lang] ?? null;
+    if (!$default) {
+        return null;
+    }
+    $row = $saved['pages'][$page][$lang] ?? [];
+    return [
+        'title' => ($row['title'] ?? '') !== '' ? $row['title'] : $default[0],
+        'description' => ($row['description'] ?? '') !== '' ? $row['description'] : $default[1],
+        'hidden' => !empty($row['hidden']),
+    ];
+}
+
+function seo_setting(array $saved, string $name): string
+{
+    return $saved['settings'][$name] ?? SEO_SETTINGS[$name];
+}
+
+function seo_url(string $page, string $lang): string
+{
+    return SITE_URL . "/$lang/" . ($page === 'index' ? '' : $page);
+}
+
+// ---------- News articles: /cs/article?id=19-title-of-the-article ----------
+
+const NEWS_COLUMNS = ['cs' => '_CZ', 'en' => '_EN'];
+
+/** Address part of an article. Only the number matters, so old links work after the title changes. */
+function news_slug(array $article, string $lang): string
+{
+    $title = mb_strtolower($article['message_title' . NEWS_COLUMNS[$lang]], 'UTF-8');
+    $title = strtr($title, [
+        'á' => 'a', 'ä' => 'a', 'č' => 'c', 'ď' => 'd', 'é' => 'e', 'ě' => 'e', 'ë' => 'e', 'í' => 'i',
+        'ĺ' => 'l', 'ľ' => 'l', 'ň' => 'n', 'ó' => 'o', 'ô' => 'o', 'ö' => 'o', 'ř' => 'r', 'ŕ' => 'r',
+        'š' => 's', 'ť' => 't', 'ú' => 'u', 'ů' => 'u', 'ü' => 'u', 'ý' => 'y', 'ž' => 'z', '’' => '', "'" => '',
+    ]);
+    $slug = trim(preg_replace('/[^a-z0-9]+/', '-', $title), '-');
+    if (strlen($slug) > 70) {
+        $slug = preg_replace('/-[^-]*$/', '', substr($slug, 0, 71));
+    }
+    return rtrim((int)$article['id'] . '-' . $slug, '-');
+}
+
+/** Address for search engines, e-mails and the sitemap. */
+function news_url(array $article, string $lang): string
+{
+    return SITE_URL . "/$lang/article?id=" . news_slug($article, $lang);
+}
+
+/** Link on the page itself. The test website does not have the short /cs/ and /en/ addresses. */
+function news_link(array $article, string $lang): string
+{
+    return seo_is_live() ? news_url($article, $lang) : "/article.php?lang=$lang&id=" . news_slug($article, $lang);
+}
+
+/** Languages the article is written in: language => address. */
+function news_urls(array $article): array
+{
+    $urls = [];
+    foreach (NEWS_COLUMNS as $lang => $suffix) {
+        if (trim((string)$article["message_title$suffix"]) !== '') {
+            $urls[$lang] = news_url($article, $lang);
+        }
+    }
+    return $urls;
+}
+
+/** The short text without formatting, or the beginning of the long one. */
+function news_summary(array $article, string $lang, int $length = 300): string
+{
+    $suffix = NEWS_COLUMNS[$lang];
+    $text = trim((string)$article["message_short$suffix"]) ?: (string)$article["message_long$suffix"];
+    $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES, 'UTF-8')));
+    if (mb_strlen($text) > $length) {
+        $text = preg_replace('/[\s,.;:–-]+\S*$/u', '', mb_substr($text, 0, $length)) . '…';
+    }
+    return $text;
+}
+
+/** Description of the shown article for seo_head(). Set by article.php. */
+function seo_article(?array $article = null): ?array
+{
+    static $current;
+    return $current = $article ?? $current;
+}
+
+function seo_is_live(): bool
+{
+    return in_array(strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]), SEO_LIVE_HOSTS, true);
+}
+
+/** Article data for Google (schema.org). */
+function news_schema(array $article, string $lang): string
+{
+    $schema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'NewsArticle',
+        'headline' => $article['message_title' . NEWS_COLUMNS[$lang]],
+        'description' => news_summary($article, $lang, 160),
+        'datePublished' => $article['date'],
+        'inLanguage' => $lang,
+        'mainEntityOfPage' => news_url($article, $lang),
+        'author' => ['@type' => 'Organization', 'name' => 'IDS Advisory s.r.o.', 'url' => SITE_URL . '/'],
+        'publisher' => ['@type' => 'Organization', 'name' => 'IDS Advisory s.r.o.', 'logo' => ['@type' => 'ImageObject', 'url' => SITE_URL . '/images/idsa_logo.png']],
+    ];
+    if ($image = news_image($article)) {
+        $schema['image'] = $image;
+    }
+    // JSON_HEX_TAG: a text with </script> cannot end the script
+    return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . "</script>\n";
+}
+
+function news_image(array $article): string
+{
+    $path = trim((string)$article['image_path']);
+    return $path === '' || preg_match('~^https?://~i', $path) ? $path : SITE_URL . '/' . ltrim($path, '/');
+}
+
+/** [page, language] being shown, with old addresses and missing translations resolved. */
+function seo_current(): array
+{
+    $page = basename($_SERVER['SCRIPT_NAME'] ?? '', '.php');
+    $page = SEO_DUPLICATES[$page] ?? $page;
+    $lang = $GLOBALS['lang']['HTML_LANG'] ?? 'cs';
+    return [$page, isset(seo_defaults()[$page][$lang]) ? $lang : 'cs'];
+}
+
+/** Text for <title>, already escaped. $fallback is used on pages without SEO texts. */
+function seo_title(string $fallback): string
+{
+    $texts = seo_article() ?? seo_texts(seo_saved(), ...seo_current());
+    return htmlspecialchars($texts['title'] ?? $fallback, ENT_QUOTES, 'UTF-8', false);
+}
+
+/** Tags for <head>. */
+function seo_head(string $fallbackDescription): string
+{
+    $saved = seo_saved();
+    [$page, $lang] = seo_current();
+    $article = seo_article();
+    $texts = $article ?? seo_texts($saved, $page, $lang);
+    $e = fn(string $text) => htmlspecialchars($text, ENT_QUOTES, 'UTF-8', false);
+    $hidden = !seo_is_live() || !empty($texts['hidden']);
+
+    $tags = [
+        '<meta name="description" content="' . $e($texts['description'] ?? $fallbackDescription) . '">',
+        '<meta name="robots" content="' . ($hidden ? 'noindex,follow' : 'index,follow,max-image-preview:large') . '">',
+    ];
+    foreach (['google-site-verification' => 'google_verification', 'msvalidate.01' => 'bing_verification'] as $tag => $name) {
+        if (($code = seo_setting($saved, $name)) !== '') {
+            $tags[] = "<meta name=\"$tag\" content=\"" . $e($code) . '">';
+        }
+    }
+    if ($texts && (!$article || isset($article['urls']))) {
+        $lang = $article['lang'] ?? $lang;
+        $url = $article['urls'][$lang] ?? seo_url($page, $lang);
+        if (!$hidden) {
+            $tags[] = "<link rel=\"canonical\" href=\"$url\">";
+            $urls = $article['urls'] ?? [];
+            foreach (array_keys(seo_defaults()[$page] ?? []) as $language) {
+                if (!seo_texts($saved, $page, $language)['hidden']) {
+                    $urls[$language] = seo_url($page, $language);
+                }
+            }
+            if (count($urls) > 1) {
+                foreach ($urls + ['x-default' => $urls['cs']] as $language => $alternate) {
+                    $tags[] = "<link rel=\"alternate\" hreflang=\"$language\" href=\"$alternate\">";
+                }
+            }
+        }
+        $share = [
+            'og:type' => $article ? 'article' : 'website',
+            'og:site_name' => 'IDS Advisory',
+            'og:locale' => $lang === 'en' ? 'en_US' : 'cs_CZ',
+            'og:title' => $texts['title'],
+            'og:description' => $texts['description'],
+            'og:url' => $url,
+        ];
+        if (!empty($article['image'])) {
+            $share['og:image'] = $article['image'];
+        } elseif (($image = seo_setting($saved, 'share_image')) !== '') {
+            $share['og:image'] = SITE_URL . $image;
+        }
+        foreach ($share as $property => $content) {
+            $tags[] = "<meta property=\"$property\" content=\"" . $e($content) . '">';
+        }
+        $tags[] = '<meta name="twitter:card" content="summary">';
+    }
+    return '    ' . implode("\n    ", $tags) . "\n";
+}

@@ -5,7 +5,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 require_once __DIR__ . '/../php/mailer.php';
 
-const SITE_URL = 'https://www.idsa.cz';
+require_once __DIR__ . '/../php/seo.php'; // SITE_URL, news_url()
 // Websites running this code. Each has its own database, so links that confirm or cancel
 // a subscription must lead back to the same one.
 const SITE_HOSTS = ['www.idsa.cz', 'idsa.cz', 'www.idsa.eu', 'idsa.eu', 'idsa.basketub.cz'];
@@ -34,7 +34,7 @@ function news_email(array $news, string $lang, string $unsubscribeUrl): array
     $suffix = $en ? '_EN' : '_CZ';
     $title = $news['message_title' . $suffix];
     $body = $news['message_long' . $suffix] ?: $news['message_short' . $suffix];
-    $url = SITE_URL . ($en ? '/en' : '/cs') . '/news#' . rawurlencode($news['shortcut']);
+    $url = news_url($news, $en ? 'en' : 'cs');
     $more = $en ? 'Read on our website' : 'Přečíst na našem webu';
     $why = $en
         ? 'You are receiving this e-mail because you subscribed to news from IDS Advisory s.r.o.'

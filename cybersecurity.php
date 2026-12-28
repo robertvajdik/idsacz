@@ -4,7 +4,7 @@ include_once 'php/common.php';
 <!DOCTYPE html>
 <html lang="<?= htmlspecialchars($lang['HTML_LANG'] ?? 'en', ENT_QUOTES, 'UTF-8') ?>">
 <head>
-    <title><?= htmlspecialchars($lang['TITLE_PAGE_CYBERSECURITY']) ?></title>
+    <title><?php echo seo_title($lang['TITLE_PAGE_CYBERSECURITY']); ?></title>
     <?php include_once 'php/head.php'; ?>
 </head>
 <body>

@@ -2,15 +2,22 @@
         <div id="footer">
             <div class="section_top">
                 <?php if (isset($lang['NEWSLETTER_LANG'])): ?>
+                <?php
+                    require_once __DIR__ . '/../adm/recaptcha.php';
+                    $newsletterCheck = recaptcha_config('recaptcha_newsletter');
+                ?>
                 <div class="inner">
-                    <form class="block_newsletter" action="/subscribe.php" method="post">
+                    <form class="block_newsletter" action="/subscribe.php" method="post"<?php if ($newsletterCheck): ?> data-sitekey="<?php echo htmlspecialchars($newsletterCheck['site_key']); ?>" data-script="<?php echo RECAPTCHA_SCRIPT_URL; ?>"<?php endif; ?>>
+                        <input type="hidden" name="recaptcha_token">
                         <label for="newsletter_email"><?php echo $lang['NEWSLETTER_TITLE']; ?></label>
                         <input type="hidden" name="lang" value="<?php echo $lang['NEWSLETTER_LANG']; ?>">
                         <input type="text" name="website" class="newsletter_website" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <input type="email" id="newsletter_email" name="email" maxlength="254" autocomplete="email" placeholder="<?php echo $lang['NEWSLETTER_EMAIL']; ?>" required>
                         <button type="submit"><?php echo $lang['NEWSLETTER_BUTTON']; ?></button>
+                        <p class="newsletter_error" role="alert" hidden><?php echo $lang['NEWSLETTER_ERROR']; ?></p>
                         <p><?php echo $lang['NEWSLETTER_NOTE']; ?></p>
                     </form>
+                    <?php if ($newsletterCheck): ?><script src="/layout/js/newsletter.js?v=1" defer></script><?php endif; ?>
                 </div>
                 <?php endif; ?>
                 <div class="inner">

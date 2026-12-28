@@ -13,6 +13,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/en/') !== false) {
 
 
 include_once 'php/common.php';
+$langSuffix = ($lang['HTML_LANG'] ?? 'cs') === 'en' ? '_EN' : '_CZ'; // the language chosen in common.php
 // Database Connection
 include 'adm/configNews.php';
 ?>
@@ -20,14 +21,13 @@ include 'adm/configNews.php';
 <html lang="<?php echo ($langSuffix === '_EN') ? 'en' : 'cs'; ?>">
 
 <head>
-  <title><?php echo $lang['TITLE_HOME']; ?></title>
+  <title><?php echo seo_title($lang['TITLE_HOME']); ?></title>
   <!-- HEAD BEGIN -->
   <?php include_once 'php/head.php'; ?>
-  <meta name="google-site-verification" content="7tv9Fl7uGDHG6WZdu3twPsQGq9sFeby9JRJ7QZ9Cyjo" />
   <!-- HEAD END -->
   <?php
     $schemaLang = ($langSuffix === '_EN') ? 'en' : 'cs';
-    $schemaSiteUrl = ($langSuffix === '_EN') ? 'https://www.idsa.eu/en/' : 'https://www.idsa.cz/';
+    $schemaSiteUrl = ($langSuffix === '_EN') ? 'https://www.idsa.cz/en/' : 'https://www.idsa.cz/';
     $schemaSiteName = ($langSuffix === '_EN') ? 'IDS Advisory' : 'IDS Advisory s.r.o.';
     $schemaSiteDescription = ($langSuffix === '_EN')
       ? 'Consulting in business process management, enterprise architecture, GDPR, risk management, cybersecurity and the ARIS platform.'
@@ -481,7 +481,7 @@ chosen link or button. -->
                                 <p> <?php echo ($firstNews['message_short' . $langSuffix]); ?></p>
                                 <div class="clearboth"></div>
                                 <?php if (!empty($firstNews['shortcut'])): ?>
-                                    <a href="<?php echo $lang['MENU_LINK_NEWS'] . '#' . $firstNews['shortcut']?>" target="_blank" class="read_more"><?php echo $lang['TITLE_NEWSMORE']; ?></a>
+                                    <a href="<?php echo htmlspecialchars(news_link($firstNews, $langSuffix === '_EN' ? 'en' : 'cs'))?>" target="_blank" class="read_more"><?php echo $lang['TITLE_NEWSMORE']; ?></a>
                                 <?php endif; ?> 
                             </div>
 
@@ -515,7 +515,7 @@ chosen link or button. -->
                                 <p> <?php echo ($secondNews['message_short' . $langSuffix]); ?></p>
                                 <div class="clearboth"></div>
                                 <?php if (!empty($secondNews['shortcut'])): ?>
-                                    <a href="<?php echo $lang['MENU_LINK_NEWS'] . '#' . $secondNews['shortcut']?>" target="_blank" class="read_more"><?php echo $lang['TITLE_NEWSMORE']; ?></a>
+                                    <a href="<?php echo htmlspecialchars(news_link($secondNews, $langSuffix === '_EN' ? 'en' : 'cs'))?>" target="_blank" class="read_more"><?php echo $lang['TITLE_NEWSMORE']; ?></a>
                                 <?php endif; ?> 
                             </div>
 

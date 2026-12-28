@@ -8,6 +8,7 @@ Language: English
 
 $lang = array();
 
+$lang['HTML_LANG']         = 'en';
 $lang['TITLE_HOME']        = 'IDS Advisory - Process management | SW ARIS Process | ZOTY';
 $lang['KEYWORDS_INDEX']    = 'IDS Advisory s.r.o, IDSA, ZOTY, Audis, SC & amp; C et al. Ltd., ProMaCon Services, Inc., SAG Aris GmbH, ARIS, ARIS Connect, ARIS Architect, ARIS Designer, ARIS UML Designer, ARIS Publisher Server, HTML Publisher, Apama, MashZone, ZOTY, ARCM, modelovnání, process analysis, BPM, data processing, research staff, customer satisfaction research, ARIS management Consulting, organization and funding, feasibility studies, cost-benefit analysis, process management, restructuring, benchmarking, project management, integrated systems, documentation, Balanced Scorecard, competitiveness, organizing, funding, management process';
 $lang['DESCRIPTION_INDEX'] = 'IDS Advisory poskytuje procesní poradenství pro implementaci a rozvoj procesního řízení (BPM - Business Process Management) zahrnující strategické řízení, modelování procesů, jejich simulace, optimalizace a měření výkonnosti, procesní controlling a dashboarding. Dodáváme procesní nástroje ARIS a zajišťujeme jejich komplexní metodickou i technickou podporu vč. služeb školení a zakázkových úprav na klíč.';
@@ -1549,6 +1550,7 @@ $lang['NEWSLETTER_LANG']   = 'en';
 $lang['NEWSLETTER_TITLE']  = 'News by e-mail';
 $lang['NEWSLETTER_EMAIL']  = 'Your e-mail';
 $lang['NEWSLETTER_BUTTON'] = 'Subscribe';
+$lang['NEWSLETTER_ERROR']  = 'The robot check could not run. Allow google.com in your browser and try again.';
 $lang['NEWSLETTER_NOTE']   = 'We use your e-mail only to send you news. You can unsubscribe at any time.';
 
 $lang['FOOTER_COPYRIGHT1'] 			      = 'Copyright © ';

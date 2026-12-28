@@ -6,7 +6,7 @@ function admin_header(string $title, string $section, string $error = '', string
     global $currentAdmin;
     $success = $_SESSION['flash'] ?? '';
     unset($_SESSION['flash']);
-    $sections = ['index' => 'Overview', 'news' => 'News', 'subscribers' => 'Subscribers', 'users' => 'Users', 'mail_test' => 'Mail test', 'sitemap' => 'Sitemap'];
+    $sections = ['index' => 'Overview', 'news' => 'News', 'subscribers' => 'Subscribers', 'users' => 'Users', 'mail_test' => 'Mail test', 'seo' => 'SEO', 'sitemap' => 'Sitemap'];
     ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -107,6 +107,7 @@ function news_row(array $row): void
             </div>
         </div>
         <div class="row-actions">
+            <a class="btn" href="../article.php?lang=cs&amp;id=<?= (int)$row['id'] ?>" target="_blank" rel="noopener">View</a>
             <a class="btn" href="news_edit.php?id=<?= (int)$row['id'] ?>">Edit</a>
             <a class="btn" href="news_send.php?id=<?= (int)$row['id'] ?>">E-mail</a>
             <form method="post" action="news.php" data-confirm="Delete this article? This cannot be undone.">

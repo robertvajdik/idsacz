@@ -5,10 +5,19 @@
 //    is not enough, because mail scanners open links automatically.
 require __DIR__ . '/adm/auth.php';
 require __DIR__ . '/adm/newsletter.php';
+require_once __DIR__ . '/adm/recaptcha.php';
 
 const REQUEST_VALID_DAYS = 7;
 const REQUESTS_PER_HOUR_FROM_IP = 5;
+const SUBSCRIBE_MIN_SCORE = 0.5; // reCAPTCHA: 0 is surely a robot, 1 surely a person
 const REQUESTS_PER_HOUR_TOTAL = 60; // protects the mailbox if somebody abuses the form
+
+/** Finds typing errors and made-up addresses before we send anything to them. */
+function domain_receives_mail(string $email): bool
+{
+    $domain = substr(strrchr($email, '@'), 1) . '.';
+    return checkdnsrr($domain, 'MX') || checkdnsrr($domain, 'A') || checkdnsrr($domain, 'AAAA');
+}
 
 function is_active_subscriber(mysqli $conn, string $email): bool
 {
@@ -103,6 +112,7 @@ if (isset($_GET['token'])) {
     // Step 1: the form in the footer
     $email = trim(is_string($_POST['email'] ?? null) ? $_POST['email'] : '');
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    $recaptcha = recaptcha_config('recaptcha_newsletter');
     // The same answer for every valid address, so nobody can find out who subscribes
     $message = $en
         ? "Check your inbox. If $email is not subscribed yet, we have sent it a confirmation link. Nothing there? Look in the spam folder."
@@ -113,6 +123,14 @@ if (isset($_GET['token'])) {
     } elseif (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $status = 422;
         $message = $en ? 'This is not a valid e-mail address. Go back and check it.' : 'Tohle není platná e-mailová adresa. Vraťte se zpět a zkontrolujte ji.';
+    } elseif ($recaptcha && ($problem = recaptcha_check($recaptcha['secret'], $_POST['recaptcha_token'] ?? '', 'newsletter', SUBSCRIBE_MIN_SCORE))) {
+        $status = 403;
+        $message = $problem === 'missing'
+            ? ($en ? 'The robot check did not run. Turn on JavaScript in your browser, go back and try again.' : 'Kontrola proti robotům neproběhla. Zapněte v prohlížeči JavaScript, vraťte se zpět a zkuste to znovu.')
+            : ($en ? 'The robot check failed. Go back and try again, or write to info@idsa.cz.' : 'Kontrola proti robotům se nezdařila. Vraťte se zpět a zkuste to znovu, nebo napište na info@idsa.cz.');
+    } elseif (!domain_receives_mail($email)) {
+        $status = 422;
+        $message = $en ? 'This e-mail domain does not exist. Go back and check the address.' : 'Doména tohoto e-mailu neexistuje. Vraťte se zpět a zkontrolujte adresu.';
     } else {
         $conn->query('DELETE FROM subscription_requests WHERE confirmed_at IS NULL AND created_at < NOW() - INTERVAL ' . REQUEST_VALID_DAYS . ' DAY');
         $stmt = $conn->prepare(
