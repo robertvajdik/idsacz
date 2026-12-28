@@ -1,6 +1,6 @@
 <?php
-// Database Connection
-include 'configNews.php';
+// Login check and database connection
+require __DIR__ . '/require_login.php';
 
 // Initialize variables
 $message = '';
@@ -37,6 +37,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         if ($stmt->execute()) {
+            if (!$id && isset($_POST['send_email'])) {
+                // Preview and confirm before anything is sent
+                header('Location: news_send.php?created=1&id=' . $conn->insert_id);
+                exit;
+            }
             $message = $id ? "News updated successfully!" : "News created successfully!";
             $messageType = "success";
         } else {
@@ -94,6 +99,7 @@ if (isset($_GET['edit'])) {
             <div class="header-divider"></div>
             <div class="header-title">News Management System</div>
             <link href="../images/favicon.ico" rel="icon" type="image/x-icon" />
+            <?php include __DIR__ . '/nav.php'; ?>
         </div>
     </header>
 
@@ -188,6 +194,10 @@ if (isset($_GET['edit'])) {
                             <a href="?" class="btn btn-secondary">Cancel</a>
                             <button type="submit" class="btn btn-success">Update Article</button>
                         <?php else: ?>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="send_email" value="1">
+                                Send to e-mail subscribers (preview first)
+                            </label>
                             <button type="submit" class="btn btn-primary">Create Article</button>
                         <?php endif; ?>
                     </div>
@@ -262,6 +272,7 @@ if (isset($_GET['edit'])) {
                                 
                                 <div class="news-actions">
                                     <a href="?edit=<?= $row['id'] ?>" class="btn btn-primary">Edit</a>
+                                    <a href="news_send.php?id=<?= $row['id'] ?>" class="btn btn-secondary">Send by e-mail</a>
                                     <a href="?delete=<?= $row['id'] ?>" 
                                        class="btn btn-danger" 
                                        onclick="return confirm('Are you sure you want to delete this news article?');">

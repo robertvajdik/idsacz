@@ -1,3 +1,4 @@
+<?php require __DIR__ . '/require_login.php'; ?>
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -16,9 +17,6 @@
 </head>
 <?php
 header('Content-Type: text/html; charset=utf-8');
-// Database Connection
-include 'configNews.php';
-
 // Handle Create or Update
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $id = $_POST['id'] ?? '';
