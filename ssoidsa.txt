@@ -1,0 +1,5 @@
+
+
+ktpass -out idsa1.idsa.cz.keytab -princ HTTP/idsa1.idsa.cz@idsa.cz -mapUser idsa\ARISKRBS -mapOp add -pass * -ptype KRB5_NT_PRINCIPAL -kvno 0  -crypto All
+
+ktpass -in idsa1.idsa.cz.keytab -out idsa1.idsa.cz.keytab -princ HTTP/idsa1.idsa.cz@idsa.cz -mapUser idsa\ARISKRBS -mapOp add -pass * -ptype KRB5_NT_PRINCIPAL -kvno 0 -crypto All

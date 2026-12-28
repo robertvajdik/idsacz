@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="https://www.xml-sitemaps.com/css/sitemap.css"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+       <loc>https://idsa.cz/</loc>
+       <lastmod>2026-09-04T09:17:20+00:00</lastmod>
+       <priority>1.0000</priority>
+  </url>
+  <url>
+       <loc>https://idsa.cz/procesni-rizeni</loc>
+       <lastmod>2026-09-04T09:17:20+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://idsa.cz/ARIS</loc>
+       <lastmod>2026-09-04T09:17:20+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://idsa.cz/risk-management</loc>
+       <lastmod>2026-09-04T09:17:20+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://idsa.cz/cybersecurity</loc>
+       <lastmod>2026-09-04T09:17:20+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://idsa.cz/partners.php</loc>
+       <lastmod>2026-09-04T09:17:20+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://idsa.cz/people</loc>
+       <lastmod>2026-09-04T09:17:20+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://idsa.cz/contact.php</loc>
+       <lastmod>2026-09-04T09:17:20+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://idsa.cz/download/aris10_functional_product_matrix.pdf</loc>
+       <lastmod>2025-11-18T09:38:11+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://idsa.cz/partners</loc>
+       <lastmod>2026-09-04T09:17:20+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
+</urlset>
