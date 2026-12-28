@@ -19,6 +19,12 @@ function people_visible(): array
     }
 }
 
+/** Name tag of a person: the end of links such as people#vilem-umlauf. */
+function person_tag(array $person): string
+{
+    return ($person['nametag'] ?? '') !== '' ? $person['nametag'] : seo_slug($person['name']);
+}
+
 function person_html(array $person, string $lang): string
 {
     $e = fn(string $text) => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
@@ -36,9 +42,8 @@ function person_html(array $person, string $lang): string
     }
     $image = $person['image_path'] ?: '/images/anonymous_profile.jpg';
 
-    // The id is the target of links such as people#vilem-umlauf
     return '
-						<div class="two_third" id="' . seo_slug($person['name']) . '">
+						<div class="two_third" id="' . person_tag($person) . '">
 							<div class="block_testimonials_1">
 								<div class="content">' . $person[$lang === 'en' ? 'text_EN' : 'text_CZ'] . '</div>
 								<div class="clearboth"></div>

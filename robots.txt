@@ -1,6 +1,12 @@
+# https://www.idsa.cz
 User-agent: *
-Disallow: /phpcheck.php
+# Parts of pages and tools, no content of their own
+Disallow: /php/
+Disallow: /languages/
 Disallow: /info.php
-Crawl-Delay: 5
+Disallow: /phpcheck.php
+
+# Pages with "noindex" (admin, subscribe, unsubscribe) must not be listed here:
+# search engines have to open them to see it.
 
 Sitemap: https://www.idsa.cz/sitemap.xml

@@ -55,6 +55,7 @@ admin_header('People', 'people', $error, '<a class="btn btn-primary" href="peopl
                             <strong><?= $h($person['name']) ?></strong>
                             <div class="row-meta">
                                 <span><?= $h($person['job']) ?></span>
+                                <span>#<?= $h(person_tag($person)) ?></span>
                                 <?php if (!$person['visible']): ?><span class="is-bad">Hidden</span><?php endif; ?>
                             </div>
                         </div>
@@ -66,7 +67,7 @@ admin_header('People', 'people', $error, '<a class="btn btn-primary" href="peopl
                                 <button class="btn" name="move" value="down" aria-label="Move <?= $h($person['name']) ?> down" <?= $i === count($people) - 1 ? 'disabled' : '' ?>>Down</button>
                             </form>
                             <?php if ($person['visible']): ?>
-                                <a class="btn" href="../people.php?lang=cs#<?= seo_slug($person['name']) ?>" target="_blank" rel="noopener">View</a>
+                                <a class="btn" href="../people.php?lang=cs#<?= $h(person_tag($person)) ?>" target="_blank" rel="noopener">View</a>
                             <?php endif; ?>
                             <a class="btn" href="people_edit.php?id=<?= (int)$person['id'] ?>">Edit</a>
                             <form method="post" data-confirm="Delete <?= $h($person['name']) ?>? This cannot be undone. To only hide the person, use Edit.">

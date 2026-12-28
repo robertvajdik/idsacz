@@ -4,7 +4,7 @@ require __DIR__ . '/layout.php';
 require __DIR__ . '/image.php';
 require __DIR__ . '/../php/seo.php';
 
-const PERSON_FIELDS = ['name', 'job', 'phone', 'email', 'web', 'image_path', 'text_CZ', 'text_EN', 'visible'];
+const PERSON_FIELDS = ['name', 'nametag', 'job', 'phone', 'email', 'web', 'image_path', 'text_CZ', 'text_EN', 'visible'];
 
 function person_error(array $p): string
 {
@@ -17,7 +17,10 @@ function person_error(array $p): string
     if ($p['name'] === '' || seo_slug($p['name']) === '') {
         return 'Enter the name.';
     }
-    foreach (['name' => 100, 'job' => 150, 'phone' => 40, 'email' => 254, 'web' => 255, 'image_path' => 255] as $field => $length) {
+    if (!preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/D', $p['nametag'])) {
+        return 'The name tag can contain only small letters without accents, digits and single dashes, for example jan-novak.';
+    }
+    foreach (['name' => 100, 'nametag' => 100, 'job' => 150, 'phone' => 40, 'email' => 254, 'web' => 255, 'image_path' => 255] as $field => $length) {
         if (mb_strlen($p[$field]) > $length) {
             return "One of the fields is too long ($field, maximum $length characters).";
         }
@@ -63,13 +66,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $value = $_POST[$field] ?? '';
             $person[$field] = is_string($value) ? trim($value) : '';
         }
+        if ($person['nametag'] === '') {
+            $person['nametag'] = seo_slug($person['name']);
+        }
         $person['visible'] = isset($_POST['visible']) ? '1' : '0';
         $error = csrf_valid() ? person_error($person) : 'The page has expired. Please save again.';
     }
 
+    if (!$error) {
+        $stmt = $conn->prepare('SELECT name FROM people WHERE nametag = ? AND id <> ?');
+        $stmt->bind_param('si', $person['nametag'], $id);
+        $stmt->execute();
+        if ($other = $stmt->get_result()->fetch_row()) {
+            $error = "The name tag {$person['nametag']} is already used by {$other[0]}. Enter another one.";
+        }
+    }
+
     $file = $_FILES['image_file'] ?? null;
     if (!$error && $file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
-        $path = store_image($file, 'people', seo_slug($person['name']), $error);
+        $path = store_image($file, 'people', $person['nametag'], $error);
         $person['image_path'] = $path ?: $person['image_path'];
     }
 
@@ -102,6 +117,11 @@ admin_header($id ? 'Edit person' : 'Add person', 'people', $error);
             <div class="form-group">
                 <label for="name">Name <span class="required">*</span></label>
                 <input type="text" id="name" name="name" value="<?= $value('name') ?>" maxlength="100" required>
+            </div>
+            <div class="form-group">
+                <label for="nametag">Name tag</label>
+                <input type="text" id="nametag" name="nametag" value="<?= $value('nametag') ?>" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" title="Small letters without accents, digits and single dashes" placeholder="jan-novak" autocapitalize="none" spellcheck="false">
+                <span class="form-help">Link to the person, for example people#jan-novak. Empty: made from the name.</span>
             </div>
             <div class="form-group">
                 <label for="job">Position</label>
