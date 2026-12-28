@@ -1,9 +1,8 @@
 <?php
 require __DIR__ . '/require_login.php';
 require __DIR__ . '/layout.php';
+require __DIR__ . '/image.php';
 
-const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
-const IMAGE_TYPES = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif', IMAGETYPE_WEBP => 'webp'];
 const NEWS_FIELDS = [
     'shortcut', 'date', 'image_path',
     'message_title_CZ', 'message_short_CZ', 'message_long_CZ', 'html_link_CZ',
@@ -34,28 +33,6 @@ function news_error(array $a): string
         return 'The image path contains characters that are not allowed.';
     }
     return '';
-}
-
-/** Checks and stores the uploaded image. Returns its web path, or sets $error. */
-function store_image(array $file, string $shortcut, string &$error): string
-{
-    if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['size'] > IMAGE_MAX_BYTES) {
-        $error = 'The image is too large. The maximum is 5 MB, or less if the server is set lower.';
-        return '';
-    }
-    $info = $file['error'] === UPLOAD_ERR_OK ? @getimagesize($file['tmp_name']) : false;
-    if (!$info || !isset(IMAGE_TYPES[$info[2]])) {
-        $error = 'The image could not be used. Choose a JPG, PNG, GIF or WebP file.';
-        return '';
-    }
-    // The name and extension are ours, never the visitor's, so no script can be uploaded
-    $name = strtolower($shortcut) . '-' . bin2hex(random_bytes(4)) . '.' . IMAGE_TYPES[$info[2]];
-    $folder = __DIR__ . '/../images/news';
-    if ((!is_dir($folder) && !@mkdir($folder, 0755)) || !@move_uploaded_file($file['tmp_name'], "$folder/$name")) {
-        $error = 'The image could not be saved. The web server needs write access to the images/news folder.';
-        return '';
-    }
-    return "/images/news/$name";
 }
 
 $id = (int)($_GET['id'] ?? 0);
@@ -94,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $file = $_FILES['image_file'] ?? null;
     if (!$error && $file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
-        $path = store_image($file, $article['shortcut'], $error);
+        $path = store_image($file, 'news', $article['shortcut'], $error);
         $article['image_path'] = $path ?: $article['image_path'];
     }
 

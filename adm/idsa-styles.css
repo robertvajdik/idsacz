@@ -142,6 +142,7 @@ textarea { resize: vertical; min-height: 6rem; }
 .row form { display: flex; gap: 0.5rem; }
 .row form select { width: auto; }
 .thumb { width: 6rem; height: 4rem; object-fit: cover; border-radius: 0.25rem; background: var(--wash); flex: none; }
+.thumb.portrait { width: 4rem; object-position: top; }
 .titles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1.5rem; }
 .titles span { font-weight: 600; line-height: 1.35; }
 .row-meta { margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; font-size: 0.875rem; color: var(--muted); }

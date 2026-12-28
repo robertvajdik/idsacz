@@ -35,6 +35,17 @@ function seo_defaults(): array
     return $defaults ??= require __DIR__ . '/seo_defaults.php';
 }
 
+/** One database connection for the whole page. Throws mysqli_sql_exception when the database is down. */
+function site_db(): mysqli
+{
+    $conn = $GLOBALS['conn'] ?? null;
+    if (!$conn instanceof mysqli) {
+        include __DIR__ . '/../adm/configNews.php';
+        $GLOBALS['conn'] = $conn;
+    }
+    return $conn;
+}
+
 /** What was saved in the admin. Throws mysqli_sql_exception when the tables are missing. */
 function seo_read(mysqli $conn): array
 {
@@ -54,11 +65,7 @@ function seo_saved(): array
     static $saved;
     if ($saved === null) {
         try {
-            $conn = $GLOBALS['conn'] ?? null;
-            if (!$conn instanceof mysqli) {
-                include __DIR__ . '/../adm/configNews.php';
-            }
-            $saved = seo_read($conn);
+            $saved = seo_read(site_db());
         } catch (Throwable $e) {
             error_log('SEO texts not loaded, using the built-in ones: ' . $e->getMessage());
             $saved = ['pages' => [], 'settings' => []];
@@ -114,16 +121,21 @@ function seo_url(string $page, string $lang): string
 
 const NEWS_COLUMNS = ['cs' => '_CZ', 'en' => '_EN'];
 
-/** Address part of an article. Only the number matters, so old links work after the title changes. */
-function news_slug(array $article, string $lang): string
+/** Text for an address: lower case, no accents, words joined with "-". */
+function seo_slug(string $text): string
 {
-    $title = mb_strtolower($article['message_title' . NEWS_COLUMNS[$lang]], 'UTF-8');
-    $title = strtr($title, [
+    $text = strtr(mb_strtolower($text, 'UTF-8'), [
         'á' => 'a', 'ä' => 'a', 'č' => 'c', 'ď' => 'd', 'é' => 'e', 'ě' => 'e', 'ë' => 'e', 'í' => 'i',
         'ĺ' => 'l', 'ľ' => 'l', 'ň' => 'n', 'ó' => 'o', 'ô' => 'o', 'ö' => 'o', 'ř' => 'r', 'ŕ' => 'r',
         'š' => 's', 'ť' => 't', 'ú' => 'u', 'ů' => 'u', 'ü' => 'u', 'ý' => 'y', 'ž' => 'z', '’' => '', "'" => '',
     ]);
-    $slug = trim(preg_replace('/[^a-z0-9]+/', '-', $title), '-');
+    return trim(preg_replace('/[^a-z0-9]+/', '-', $text), '-');
+}
+
+/** Address part of an article. Only the number matters, so old links work after the title changes. */
+function news_slug(array $article, string $lang): string
+{
+    $slug = seo_slug($article['message_title' . NEWS_COLUMNS[$lang]]);
     if (strlen($slug) > 70) {
         $slug = preg_replace('/-[^-]*$/', '', substr($slug, 0, 71));
     }
