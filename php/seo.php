@@ -24,6 +24,8 @@ const SEO_SETTINGS = [
     'share_image' => '/images/idsa_logo.png',
     'google_verification' => '7tv9Fl7uGDHG6WZdu3twPsQGq9sFeby9JRJ7QZ9Cyjo',
     'bing_verification' => '9CC95E1FCCD47D2A48204AE5CE443003',
+    'google_analytics_id' => 'G-HDV6SNMBWJ',
+    'google_ads_id' => 'AW-969277407',
 ];
 
 /** page => language => [title, description] */
@@ -83,6 +85,24 @@ function seo_texts(array $saved, string $page, string $lang): ?array
 function seo_setting(array $saved, string $name): string
 {
     return $saved['settings'][$name] ?? SEO_SETTINGS[$name];
+}
+
+/** Google Analytics and Google Ads for <head>. An empty ID in the admin switches that one off. */
+function analytics_head(): string
+{
+    $saved = seo_saved();
+    $ids = array_values(array_filter([seo_setting($saved, 'google_analytics_id'), seo_setting($saved, 'google_ads_id')]));
+    // gtag() is always defined, because buttons on the pages call it
+    $lines = ['<script>', 'window.dataLayer = window.dataLayer || [];', 'function gtag(){dataLayer.push(arguments);}'];
+    if ($ids) {
+        array_unshift($lines, '<script async src="https://www.googletagmanager.com/gtag/js?id=' . rawurlencode($ids[0]) . '"></script>');
+        $lines[] = "gtag('js', new Date());";
+        foreach ($ids as $id) {
+            $lines[] = "gtag('config', " . json_encode($id, JSON_HEX_TAG) . ');';
+        }
+    }
+    $lines[] = '</script>';
+    return '    ' . implode("\n    ", $lines) . "\n";
 }
 
 function seo_url(string $page, string $lang): string

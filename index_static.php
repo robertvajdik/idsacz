@@ -571,26 +571,6 @@ chosen link or button. -->
       include_once 'php/footer.php';
     ?>
     <!-- FOOTER END -->
-    <!-- Customized Google Analytics tracking code by H1.cz
-    <script type="text/javascript" src="layout/js/analytics.js"></script>
-
-    <script>
-        (function(i, s, o, g, r, a, m) {
-            i['GoogleAnalyticsObject'] = r;
-            i[r] = i[r] || function() {
-                (i[r].q = i[r].q || []).push(arguments)
-            }, i[r].l = 1 * new Date();
-            a = s.createElement(o),
-                m = s.getElementsByTagName(o)[0];
-            a.async = 1;
-            a.src = g;
-            m.parentNode.insertBefore(a, m)
-        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-
-        ga('create', 'UA-52593800-1', 'auto');
-        ga('send', 'pageview');
-    </script>
-	-->
     <!-- Google Tag Manager -->
     <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PN6CTN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <script>

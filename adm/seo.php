@@ -137,6 +137,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $settings[$key] = $match[1];
         }
     }
+    // The same for Google Analytics and Google Ads
+    foreach (['google_analytics_id' => 'G', 'google_ads_id' => 'AW'] as $key => $prefix) {
+        if (preg_match("/\\b$prefix-[A-Z0-9]+\\b/i", $settings[$key], $match)) {
+            $settings[$key] = $match[0];
+        }
+        $settings[$key] = strtoupper($settings[$key]);
+    }
     $image = $settings['share_image'];
     if (!csrf_valid()) {
         $error = 'The page has expired. Please try again.';
@@ -144,6 +151,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'The image was not found. Enter a PNG, JPG or WebP file from the images folder, for example /images/idsa_logo.png.';
     } elseif (!preg_match('/^[A-Za-z0-9_-]{0,100}$/', $settings['google_verification']) || !preg_match('/^[A-Za-z0-9_-]{0,100}$/', $settings['bing_verification'])) {
         $error = 'A verification code can contain only letters, digits, - and _.';
+    } elseif (!preg_match('/^(G-[A-Z0-9]{4,20})?$/D', $settings['google_analytics_id'])) {
+        $error = 'The Google Analytics ID must look like G-XXXXXXXXXX. Old IDs starting with UA- no longer work.';
+    } elseif (!preg_match('/^(AW-[0-9]{4,20})?$/D', $settings['google_ads_id'])) {
+        $error = 'The Google Ads ID must look like AW-123456789.';
     } else {
         $save = $conn->prepare('REPLACE INTO seo_settings (name, value) VALUES (?, ?)');
         foreach ($settings as $key => $value) {
@@ -222,6 +233,16 @@ admin_header('SEO', 'seo', $error);
                 <div class="form-group">
                     <label for="bing_verification">Bing Webmaster Tools code</label>
                     <input type="text" id="bing_verification" name="bing_verification" value="<?= $h($settings['bing_verification']) ?>" autocapitalize="none" spellcheck="false">
+                </div>
+                <div class="form-group">
+                    <label for="google_analytics_id">Google Analytics ID</label>
+                    <input type="text" id="google_analytics_id" name="google_analytics_id" value="<?= $h($settings['google_analytics_id']) ?>" placeholder="G-XXXXXXXXXX" autocapitalize="characters" spellcheck="false">
+                    <span class="form-help">In Google Analytics: Admin, Data streams, Measurement ID. Empty switches it off.</span>
+                </div>
+                <div class="form-group">
+                    <label for="google_ads_id">Google Ads ID</label>
+                    <input type="text" id="google_ads_id" name="google_ads_id" value="<?= $h($settings['google_ads_id']) ?>" placeholder="AW-123456789" autocapitalize="characters" spellcheck="false">
+                    <span class="form-help">Measures visits from ads. Empty switches it off.</span>
                 </div>
             </div>
             <div class="form-actions"><button class="btn btn-primary">Save settings</button></div>

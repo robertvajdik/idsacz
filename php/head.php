@@ -90,13 +90,5 @@ if (!headers_sent()) {
 	  src="//www.googleadservices.com/pagead/conversion_async.js">
 	</script>
 
-	<!-- Google tag (gtag.js) - GA4 + Google Ads -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-HDV6SNMBWJ"></script>
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-
-	  gtag('config', 'G-HDV6SNMBWJ');
-	  gtag('config', 'AW-969277407');
-	</script>
+	<!-- Google tag (gtag.js) - GA4 + Google Ads. The IDs are set in the admin under SEO. -->
+<?php echo analytics_head(); ?>
