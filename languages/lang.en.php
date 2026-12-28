@@ -1545,6 +1545,12 @@ $lang['TITLE_PAGE_RISK_MANAGAMENT'] 	= 'IDSA - Risk Managament';
 $lang['TITLE_PAGE_GDPR'] 				= 'IDSA - GDPR';
 $lang['TITLE_PAGE_CYBERSECURITY'] 		= 'IDSA - Cybersecurity';
 
+$lang['NEWSLETTER_LANG']   = 'en';
+$lang['NEWSLETTER_TITLE']  = 'News by e-mail';
+$lang['NEWSLETTER_EMAIL']  = 'Your e-mail';
+$lang['NEWSLETTER_BUTTON'] = 'Subscribe';
+$lang['NEWSLETTER_NOTE']   = 'We use your e-mail only to send you news. You can unsubscribe at any time.';
+
 $lang['FOOTER_COPYRIGHT1'] 			      = 'Copyright © ';
 $lang['FOOTER_COPYRIGHT2'] 			      = ' IDS Advisory | All rights reserved';
 

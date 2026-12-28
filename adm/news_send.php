@@ -2,6 +2,7 @@
 // Sends one news article to all e-mail subscribers, in batches driven by the browser.
 require __DIR__ . '/require_login.php';
 require __DIR__ . '/newsletter.php';
+require __DIR__ . '/layout.php';
 
 $id = (int)($_GET['id'] ?? 0);
 $stmt = $conn->prepare('SELECT * FROM news WHERE id = ?');
@@ -51,78 +52,56 @@ $stmt = $conn->prepare('SELECT s.email, d.error FROM news_deliveries d JOIN subs
 $stmt->bind_param('i', $id);
 $stmt->execute();
 $failures = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+admin_header('E-mail to subscribers', 'news');
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IDSA Send News by E-mail</title>
-    <link rel="stylesheet" href="idsa-styles.css">
-    <link href="../images/favicon.ico" rel="icon" type="image/x-icon">
-</head>
-<body>
-    <header class="header">
-        <div class="header-content">
-            <div class="header-logo">IDSA</div>
-            <div class="header-divider"></div>
-            <div class="header-title">Send News by E-mail</div>
-            <?php include __DIR__ . '/nav.php'; ?>
+<div id="error" class="alert error" role="alert" hidden></div>
+<div class="card">
+    <div class="card-header"><h2 class="card-title"><?= htmlspecialchars($news['message_title_CZ']) ?></h2></div>
+    <div class="card-body">
+        <progress id="bar" value="<?= $counts['sent'] + $counts['failed'] ?>" max="<?= max(1, array_sum($counts)) ?>" aria-label="Processed e-mails"></progress>
+        <p id="status" role="status">
+            Waiting <strong id="waiting"><?= $counts['waiting'] ?></strong>,
+            sent <strong id="sent"><?= $counts['sent'] ?></strong>,
+            failed <strong id="failed"><?= $counts['failed'] ?></strong>
+            <span id="progress"></span>
+        </p>
+        <small>Each person gets an article only once. About 30 e-mails go out per minute, so keep this page open and your phone unlocked until it finishes. If it stops, you can continue later.</small>
+        <div class="form-actions">
+            <a href="news.php" class="btn">Back to news</a>
+            <a href="mail_test.php?news=<?= $id ?>" class="btn">Send me a test</a>
+            <?php if ($failures): ?><button type="button" id="retry" class="btn">Retry failed</button><?php endif; ?>
+            <button type="button" id="send" class="btn btn-primary" <?= $counts['waiting'] ? '' : 'disabled' ?>><?= $counts['waiting'] ? "Send to {$counts['waiting']} " . ($counts['waiting'] === 1 ? 'person' : 'people') : 'Nobody left to send to' ?></button>
         </div>
-    </header>
+    </div>
+</div>
 
-    <main class="main-container">
-        <?php if (isset($_GET['created'])): ?>
-            <div class="alert success" role="status">News created. Check the e-mail below and send it to subscribers.</div>
-        <?php endif; ?>
-        <div id="error" class="alert error" role="alert" hidden></div>
-
-        <div class="card">
-            <div class="card-header">
-                <h2 class="card-title"><?= htmlspecialchars($news['message_title_EN']) ?></h2>
-            </div>
-            <div class="card-body">
-                <p id="status" role="status">
-                    Waiting: <strong id="waiting"><?= $counts['waiting'] ?></strong>,
-                    sent: <strong id="sent"><?= $counts['sent'] ?></strong>,
-                    failed: <strong id="failed"><?= $counts['failed'] ?></strong>
-                    <span id="progress"></span>
-                </p>
-                <small>Each subscriber gets an article only once. Large lists are sent gradually (about 30 e-mails a minute), so keep this page open until it finishes. If you close it, you can continue later.</small>
-                <div class="form-actions">
-                    <a href="news.php" class="btn btn-secondary">Back to news</a>
-                    <?php if ($failures): ?>
-                        <button type="button" id="retry" class="btn btn-secondary">Retry failed</button>
-                    <?php endif; ?>
-                    <button type="button" id="send" class="btn btn-primary" <?= $counts['waiting'] ? '' : 'disabled' ?>>
-                        <?= $counts['waiting'] ? "Send to {$counts['waiting']} subscribers" : 'Nobody is waiting for this article' ?>
-                    </button>
-                </div>
-            </div>
+<?php if ($failures): ?>
+    <div class="card">
+        <div class="card-header"><h2 class="card-title">Failed</h2></div>
+        <div class="card-body">
+            <ul class="list">
+                <?php foreach ($failures as $failure): ?>
+                    <li class="row"><div class="row-main"><strong><?= htmlspecialchars($failure['email']) ?></strong><br><small><?= htmlspecialchars($failure['error']) ?></small></div></li>
+                <?php endforeach; ?>
+            </ul>
         </div>
+    </div>
+<?php endif; ?>
 
-        <?php if ($failures): ?>
-            <div class="card">
-                <div class="card-header"><h2 class="card-title">Failed</h2></div>
-                <div class="card-body">
-                    <?php foreach ($failures as $failure): ?>
-                        <div class="user-row">
-                            <div class="user-info"><strong><?= htmlspecialchars($failure['email']) ?></strong><br><small><?= htmlspecialchars($failure['error']) ?></small></div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-        <?php endif; ?>
-
-        <?php foreach (['cs' => 'Czech', 'en' => 'English'] as $lang => $label): ?>
-            <?php $email = news_email($news, $lang, '#'); ?>
-            <div class="card">
-                <div class="card-header"><h2 class="card-title"><?= $label ?> e-mail: <?= htmlspecialchars($email['subject']) ?></h2></div>
-                <iframe class="email-preview" title="<?= $label ?> e-mail preview" sandbox srcdoc="<?= htmlspecialchars($email['html']) ?>"></iframe>
-            </div>
-        <?php endforeach; ?>
-    </main>
-
+<div class="language-switch" role="group" aria-label="Preview language">
+    <button type="button" class="btn" value="cs" aria-pressed="true">Czech</button>
+    <button type="button" class="btn" value="en" aria-pressed="false">English</button>
+</div>
+<div class="languages" data-show="cs">
+    <?php foreach (['cs' => 'Czech', 'en' => 'English'] as $lang => $label): ?>
+        <?php $email = news_email($news, $lang, '#'); ?>
+        <section class="language" data-lang="<?= $lang ?>">
+            <h2><?= $label ?> preview</h2>
+            <p class="muted">Subject: <?= htmlspecialchars($email['subject']) ?></p>
+            <iframe class="email-preview" title="<?= $label ?> e-mail preview" sandbox srcdoc="<?= htmlspecialchars($email['html']) ?>"></iframe>
+        </section>
+    <?php endforeach; ?>
+</div>
     <script>
         const pauseSeconds = <?= SEND_BATCH_PAUSE_SECONDS ?>;
         const sendButton = document.getElementById('send');
@@ -143,6 +122,9 @@ $failures = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             for (const key of ['waiting', 'sent', 'failed']) {
                 document.getElementById(key).textContent = result[key];
             }
+            const bar = document.getElementById('bar');
+            bar.max = Math.max(1, result.waiting + result.sent + result.failed);
+            bar.value = result.sent + result.failed;
             if (result.error) {
                 throw new Error(result.error);
             }
@@ -162,7 +144,7 @@ $failures = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             sending = true;
             sendButton.disabled = true;
             errorBox.hidden = true;
-            progress.textContent = '- sending...';
+            progress.textContent = 'Sending...';
             try {
                 let previous = Number(document.getElementById('sent').textContent);
                 let result = await post('send');
@@ -198,5 +180,4 @@ $failures = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             }
         });
     </script>
-</body>
-</html>
+<?php admin_footer(); ?>

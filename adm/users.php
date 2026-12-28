@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/require_login.php';
+require __DIR__ . '/layout.php';
 
 $error = '';
 $newUsername = '';
@@ -50,101 +51,66 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($done) {
-        $_SESSION['flash'] = $done;
-        header('Location: users.php');
-        exit;
+        redirect_with('users.php', $done);
     }
 }
 
-$success = $_SESSION['flash'] ?? '';
-unset($_SESSION['flash']);
 $users = $conn->query('SELECT id, username, created_at, last_login_at FROM admin_users ORDER BY username')->fetch_all(MYSQLI_ASSOC);
-$csrfField = '<input type="hidden" name="csrf" value="' . csrf_token() . '">';
+admin_header('Users', 'users', $error);
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IDSA Admin Users</title>
-    <link rel="stylesheet" href="idsa-styles.css">
-    <link href="../images/favicon.ico" rel="icon" type="image/x-icon">
-</head>
-<body>
-    <header class="header">
-        <div class="header-content">
-            <div class="header-logo">IDSA</div>
-            <div class="header-divider"></div>
-            <div class="header-title">Admin Users</div>
-            <?php include __DIR__ . '/nav.php'; ?>
-        </div>
-    </header>
-
-    <main class="main-container">
-        <?php if ($error): ?>
-            <div class="alert error" role="alert"><?= htmlspecialchars($error) ?></div>
-        <?php elseif ($success): ?>
-            <div class="alert success" role="status"><?= htmlspecialchars($success) ?></div>
-        <?php endif; ?>
-
-        <div class="card">
-            <div class="card-header">
-                <h2 class="card-title">Add User</h2>
-            </div>
-            <div class="card-body">
-                <form method="post">
-                    <?= $csrfField ?>
-                    <input type="hidden" name="action" value="create">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="username">Username <span class="required">*</span></label>
-                            <input type="text" id="username" name="username" value="<?= htmlspecialchars($newUsername) ?>" maxlength="64" autocomplete="off" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="password">Password <span class="required">*</span></label>
-                            <input type="password" id="password" name="password" minlength="<?= PASSWORD_MIN_LENGTH ?>" autocomplete="new-password" required>
-                            <span class="form-help">At least <?= PASSWORD_MIN_LENGTH ?> characters</span>
+<div class="card">
+    <div class="card-body">
+        <ul class="list">
+            <?php foreach ($users as $user): ?>
+                <?php $isSelf = (int)$user['id'] === (int)$currentAdmin['id']; ?>
+                <li class="row">
+                    <div class="row-main">
+                        <strong><?= htmlspecialchars($user['username']) ?></strong><?= $isSelf ? ' (you)' : '' ?>
+                        <div class="row-meta">
+                            <span>Added <?= date('j M Y', strtotime($user['created_at'])) ?></span>
+                            <span><?= $user['last_login_at'] ? 'Last login ' . date('j M Y H:i', strtotime($user['last_login_at'])) : 'Never logged in' ?></span>
                         </div>
                     </div>
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-primary">Add User</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h2 class="card-title">Users</h2>
-            </div>
-            <div class="card-body">
-                <?php foreach ($users as $user): ?>
-                    <?php $isSelf = (int)$user['id'] === (int)$currentAdmin['id']; ?>
-                    <div class="user-row">
-                        <div class="user-info">
-                            <strong><?= htmlspecialchars($user['username']) ?></strong><?= $isSelf ? ' (you)' : '' ?><br>
-                            <small>Created <?= date('M j, Y', strtotime($user['created_at'])) ?>,
-                                <?= $user['last_login_at'] ? 'last login ' . date('M j, Y H:i', strtotime($user['last_login_at'])) : 'never logged in' ?></small>
-                        </div>
-                        <form method="post">
-                            <?= $csrfField ?>
-                            <input type="hidden" name="action" value="password">
+                    <form method="post" class="grow">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="action" value="password">
+                        <input type="hidden" name="id" value="<?= $user['id'] ?>">
+                        <input type="password" name="password" placeholder="New password" aria-label="New password for <?= htmlspecialchars($user['username']) ?>" minlength="<?= PASSWORD_MIN_LENGTH ?>" autocomplete="new-password" required>
+                        <button class="btn">Change</button>
+                    </form>
+                    <?php if (!$isSelf): ?>
+                        <form method="post" data-confirm="Delete this user?">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="id" value="<?= $user['id'] ?>">
-                            <input type="password" name="password" placeholder="New password" aria-label="New password for <?= htmlspecialchars($user['username']) ?>" minlength="<?= PASSWORD_MIN_LENGTH ?>" autocomplete="new-password" required>
-                            <button type="submit" class="btn btn-secondary">Change</button>
+                            <button class="btn btn-danger">Delete</button>
                         </form>
-                        <?php if (!$isSelf): ?>
-                            <form method="post" onsubmit="return confirm('Delete this user?');">
-                                <?= $csrfField ?>
-                                <input type="hidden" name="action" value="delete">
-                                <input type="hidden" name="id" value="<?= $user['id'] ?>">
-                                <button type="submit" class="btn btn-danger">Delete</button>
-                            </form>
-                        <?php endif; ?>
-                    </div>
-                <?php endforeach; ?>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header"><h2 class="card-title">Add user</h2></div>
+    <div class="card-body">
+        <form method="post">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="create">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" value="<?= htmlspecialchars($newUsername) ?>" maxlength="64" autocomplete="off" autocapitalize="none" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" minlength="<?= PASSWORD_MIN_LENGTH ?>" autocomplete="new-password" required>
+                    <span class="form-help">At least <?= PASSWORD_MIN_LENGTH ?> characters</span>
+                </div>
             </div>
-        </div>
-    </main>
-</body>
-</html>
+            <div class="form-actions"><button class="btn btn-primary">Add user</button></div>
+        </form>
+    </div>
+</div>
+<?php admin_footer(); ?>

@@ -109,6 +109,23 @@ CREATE TABLE IF NOT EXISTS `news_deliveries` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 --
+-- Table structure for table `subscription_requests`
+-- (not dropped on import, so existing sign-ups are kept)
+--
+
+CREATE TABLE IF NOT EXISTS `subscription_requests` (
+  `email` varchar(254) NOT NULL,
+  `lang` char(2) NOT NULL DEFAULT 'cs',
+  `token` char(32) NOT NULL,
+  `ip` varchar(45) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `confirmed_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`email`),
+  UNIQUE KEY `token` (`token`),
+  KEY `created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
 -- Dumping events for database 'idsacz'
 --
 

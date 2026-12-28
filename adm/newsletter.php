@@ -3,30 +3,27 @@
 use PHPMailer\PHPMailer\Exception as MailException;
 use PHPMailer\PHPMailer\PHPMailer;
 
-require_once __DIR__ . '/../php/PHPMailer/src/Exception.php';
-require_once __DIR__ . '/../php/PHPMailer/src/PHPMailer.php';
-require_once __DIR__ . '/../php/PHPMailer/src/SMTP.php';
+require_once __DIR__ . '/../php/mailer.php';
 
 const SITE_URL = 'https://www.idsa.cz';
+// Websites running this code. Each has its own database, so links that confirm or cancel
+// a subscription must lead back to the same one.
+const SITE_HOSTS = ['www.idsa.cz', 'idsa.cz', 'www.idsa.eu', 'idsa.eu', 'idsa.basketub.cz'];
 // Office 365 accepts about 30 messages per minute from one mailbox.
 const SEND_BATCH_SIZE = 10;
 const SEND_BATCH_PAUSE_SECONDS = 20;
 
+/** Address of the website in use. Unknown host names are ignored, visitors can forge them. */
+function site_url(): string
+{
+    $host = strtolower($_SERVER['HTTP_HOST'] ?? '');
+    return in_array($host, SITE_HOSTS, true) ? "https://$host" : SITE_URL;
+}
+
 function newsletter_mailer(): PHPMailer
 {
-    $config = require __DIR__ . '/../php/config.php';
-    $mail = new PHPMailer(true);
-    $mail->isSMTP();
-    $mail->Host = 'smtp.office365.com';
-    $mail->Port = 587;
-    $mail->SMTPSecure = 'tls';
-    $mail->SMTPAuth = true;
-    $mail->Username = $config['smtp_username'];
-    $mail->Password = $config['smtp_password'];
-    $mail->SMTPKeepAlive = true;
-    $mail->Timeout = 20;
-    $mail->CharSet = 'UTF-8';
-    $mail->setFrom('info@idsa.cz', 'IDS Advisory');
+    $mail = create_mailer();
+    $mail->SMTPKeepAlive = true; // one connection for the whole batch
     return $mail;
 }
 
@@ -102,7 +99,7 @@ function send_news_batch(mysqli $conn, array $news): void
     foreach ($recipients as $recipient) {
         $error = null;
         try {
-            $unsubscribeUrl = SITE_URL . '/unsubscribe.php?token=' . $recipient['token'];
+            $unsubscribeUrl = site_url() . '/unsubscribe.php?token=' . $recipient['token'];
             $email = news_email($news, $recipient['lang'], $unsubscribeUrl);
             $mail->clearAddresses();
             $mail->clearCustomHeaders();

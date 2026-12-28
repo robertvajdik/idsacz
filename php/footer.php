@@ -1,6 +1,18 @@
     <footer class="alternative">
         <div id="footer">
             <div class="section_top">
+                <?php if (isset($lang['NEWSLETTER_LANG'])): ?>
+                <div class="inner">
+                    <form class="block_newsletter" action="/subscribe.php" method="post">
+                        <label for="newsletter_email"><?php echo $lang['NEWSLETTER_TITLE']; ?></label>
+                        <input type="hidden" name="lang" value="<?php echo $lang['NEWSLETTER_LANG']; ?>">
+                        <input type="text" name="website" class="newsletter_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <input type="email" id="newsletter_email" name="email" maxlength="254" autocomplete="email" placeholder="<?php echo $lang['NEWSLETTER_EMAIL']; ?>" required>
+                        <button type="submit"><?php echo $lang['NEWSLETTER_BUTTON']; ?></button>
+                        <p><?php echo $lang['NEWSLETTER_NOTE']; ?></p>
+                    </form>
+                </div>
+                <?php endif; ?>
                 <div class="inner">
                     <div class="block_to_top">
                         <a href="#">BACK TO TOP</a>

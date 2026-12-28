@@ -2890,6 +2890,21 @@ footer {border-top:5px solid #ededed; min-width:450px;}
 .block_copyrights {padding-top:19px; float:left;}
 .block_copyrights p {font-family:'Open Sans', Arial, Helvetica, sans-serif;; font-size:11px; color:#9c9c9c;}
 
+/* News subscription in the footer */
+#footer .block_newsletter {display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; padding:26px 0px 24px; border-bottom:1px solid #454545; font-family:'Open Sans', Arial, Helvetica, sans-serif;}
+#footer .block_newsletter label {margin-right:8px; font-size:15px; font-weight:600; color:#fefefe;}
+#footer .block_newsletter input[type="email"] {box-sizing:border-box; flex:0 1 260px; min-width:0; height:42px; margin:0px; padding:0px 12px; font:16px 'Open Sans', Arial, Helvetica, sans-serif; color:#232323; background:#ffffff; border:0px; border-radius:3px;}
+#footer .block_newsletter button {box-sizing:border-box; height:42px; margin:0px; padding:0px 20px; font:600 14px 'Open Sans', Arial, Helvetica, sans-serif; color:#ffffff; background:#00759f; border:0px; border-radius:3px; cursor:pointer;}
+#footer .block_newsletter button:hover {background:#005f82;}
+#footer .block_newsletter input:focus, #footer .block_newsletter button:focus {outline:3px solid #00a5e1; outline-offset:2px;}
+#footer .block_newsletter p {flex:1 1 100%; padding:0px; font-size:12px; line-height:18px; color:#b5b5b5;}
+#footer .block_newsletter .newsletter_website {position:absolute; left:-9999px; width:1px; height:1px;}
+@media (max-width: 767px) {
+	#footer .block_newsletter {box-sizing:border-box; max-width:100vw; padding-left:12px; padding-right:12px;}
+	#footer .block_newsletter label {flex:1 1 100%; margin-right:0px;}
+	#footer .block_newsletter input[type="email"] {flex:1 1 0px;}
+}
+
 .block_footer_menu {padding:29px 0px 47px; float:left;}
 .block_footer_menu li {margin-left:43px; float:left; display:block;}
 .block_footer_menu li:first-child {margin-left:0px;}

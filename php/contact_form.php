@@ -1,12 +1,9 @@
 <?php
 $config = require 'config.php';
 
-use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-require 'PHPMailer/src/Exception.php';
-require 'PHPMailer/src/PHPMailer.php';
-require 'PHPMailer/src/SMTP.php';
+require 'mailer.php';
 
 $recaptchaSecret = $config['recaptcha_secret'];
 $recaptchaResponse = $_POST['recaptcha_token'] ?? '';
@@ -34,21 +31,9 @@ if (!$name || !$email || !$message) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $mail = new PHPMailer(true);
-
     try {
-        // SMTP konfigurace
-        $mail->isSMTP();
-        $mail->Host       = 'smtp.office365.com '; //wes1-smtp.wedos.net
-        $mail->SMTPAuth   = true;
-        $mail->Username = $config['smtp_username'];
-        $mail->Password = $config['smtp_password'];
-        $mail->SMTPSecure = 'tls';
-        $mail->Port       = 587;
-        $mail->CharSet    = 'UTF-8';
-        //$mail->SMTPDebug  = 2;
-
-        $mail->setFrom('info@idsa.cz', 'Webový formulář');
+        $mail = create_mailer(); // nastavení je v config.php
+        $mail->setFrom($mail->From, 'Webový formulář');
         $mail->addAddress('info@idsa.cz');
         $mail->addReplyTo($email, $name);
 
@@ -59,7 +44,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $mail->send();
         echo "Zpráva byla úspěšně odeslána / Message was succefuly send.";
     } catch (Exception $e) {
-        echo "Zprávu se nepodařilo odeslat. Chyba: {$mail->ErrorInfo}";
+        error_log('Formulář: ' . $e->getMessage()); // podrobnosti nepatří návštěvníkům
+        echo 'Zprávu se nepodařilo odeslat. Zkuste to prosím později / Message could not be sent, please try again later.';
     }
 }
 ?>
