@@ -104,6 +104,15 @@ $lang['MENU_LINK_CONTACTS_CS'] 	= 'http://www.idsa.cz/cs/contact';
 $lang['MENU_LINK_NEWS_EN'] 		= 'http://www.idsa.cz/en/news';
 $lang['MENU_LINK_NEWS_CS'] 		= 'http://www.idsa.cz/cs/news';
 
+// Career page, switched on and off in the admin (Settings)
+$lang['MENU_CARRIER']      = 'Kariéra';
+$lang['MENU_LINK_CARRIER'] = 'http://www.idsa.cz/cs/carrier';
+$lang['CARRIER_TITLE']     = 'Nabídka pracovních míst';
+$lang['CARRIER_TEXT']      = '<p>Chcete se stát součástí IDS týmu?</p>
+<p>Hledáme talentované profesionály na pozici procesního konzultanta.</p>
+<p>Stanete se naším kolegou právě Vy?</p>
+<p>Musíte být samostatní, schopní významně přispívat k práci týmu, udržet krok se změnami a současně poskytovat našim klientům vynikající služby.</p>';
+$lang['CARRIER_CONTACT']   = 'Zašlete nám svůj profesní životopis na';
 $lang['MENU_LINK_CARRIER_EN'] 	= 'http://www.idsa.cz/en/carrier';
 $lang['MENU_LINK_CARRIER_CS'] 	= 'http://www.idsa.cz/cs/carrier';
 

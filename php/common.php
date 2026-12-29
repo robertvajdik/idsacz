@@ -50,6 +50,9 @@ include_once 'languages/'.$lang_file;
 require_once __DIR__ . '/seo.php';
 require_once __DIR__ . '/contact.php';
 require_once __DIR__ . '/schema.php';
+require_once __DIR__ . '/career.php';
+
+career_guard();
 
 if (!SHORT_URLS) {
     ob_start('site_links'); // the test website: links must not lead to www.idsa.cz

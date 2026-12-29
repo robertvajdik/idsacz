@@ -1,76 +1,44 @@
 <?php
 include_once 'php/common.php';
+$language = ($lang['HTML_LANG'] ?? 'cs') === 'en' ? 'en' : 'cs';
+$other = $language === 'en' ? 'cs' : 'en';
+$otherLanguage = seo_is_live() ? seo_url('carrier', $other) : "/carrier.php?lang=$other";
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo $lang['HTML_LANG'] ?? 'cs'; ?>">
-
- 
 <head>
     <title><?php echo seo_title($lang['TITLE_HOME']); ?></title>
     <!-- HEAD BEGIN -->
     <?php
       include_once 'php/head.php';
     ?>
-    <!-- HEAD END -->	
+    <!-- HEAD END -->
 </head>
-
 
 <body>
 	<div class="wrapper sticky_footer">
-				<!-- HEADER BEGIN -->
+		<!-- HEADER BEGIN -->
 		<header>
 			<div id="header">
 				<section class="section_top">
 					<div class="inner">
 						<div id="logo">
-							<!--SELECT:-->
-							<select onchange="if (this.value) window.location.href=this.value" style="max-width:91%;" >
-								<option value="">language</option>
-								<option value="<?php echo $lang['MENU_LINK_HOMEPAGE_EN']; ?>"><?php echo $lang['LANG_EN']; ?></option>
-								<option value="<?php echo $lang['MENU_LINK_HOMEPAGE_CS']; ?>"><?php echo $lang['LANG_CS']; ?></option>
-							</select>
                             <a href="<?php echo $lang['MENU_LINK_HOME']; ?>"><img id="logoPicture" src="images/logo.svg" alt="IDS Advisory" title="IDS Advisory"></a>
                         </div>
-						<nav class="main_menu">
-							<ul>
-								<li><a href="http://www.idsa.cz/">Domů<span class="subtext">zde začněte</span></a>
-								</li>
-								<li><a href="services.html">Služby<span class="subtext">pro byznys & <span style="text-transform: uppercase">IT</span></span></a></a>
-								</li>
-	                            <li><a href="ARIS.html">Produkty<span class="subtext">software</span></a>
-                                    <ul>
-                                        <li><a href="ARIS.html">ARIS</a></li>
-                                        <li><a href="ATTIS.html">ATTIS</a></li>
-										<li><a href="DATALINK.html">DataLink</a></li>
-                                    </ul>
-                                </li>
-								
-                <li><a href="partners.html">Partneři<span class="subtext">spolupracujeme</span></a>							
-								</li>
-                
-                <li class="current_page_item"><a href="people.html">Lidé<span class="subtext">náš tým</span></a>
-								</li>
-								
-                
-                <li><a href="faq.html">FAQ<span class="subtext">vaše dotazy</span></a>
-								</li>
-                
-								<li><a href="contact.php">Kontakt<span class="subtext">napište nám</span></a></li>
-							</ul>
-						</nav>
-						
+                        <?php $menuPage = 'PEOPLE'; include 'php/menu.php'; ?>
+
 						<div class="clearboth"></div>
 					</div>
 				</section>
-				
+
 				<section class="section_title">
 					<div class="inner">
-						<div class="block_title"><h1>Kariéra</h1></div>
-						
+						<div class="block_title"><h1><?php echo $lang['MENU_CARRIER']; ?></h1></div>
+
 						<div class="block_breadcrumbs">
-							<p><a href="index.html">Domů</a> / <span>Kariéra</span></p>
+							<p><a href="<?php echo $lang['MENU_LINK_HOME']; ?>"><?php echo $lang['TOPBAR_HOME']; ?></a> / <a href="<?php echo $lang['MENU_LINK_PEOPLE']; ?>"><?php echo $lang['TOPBAR_PEOPLE']; ?></a> / <span><?php echo $lang['MENU_CARRIER']; ?></span></p>
 						</div>
-						
+
 						<div class="clearboth"></div>
 					</div>
 				</section>
@@ -78,43 +46,35 @@ include_once 'php/common.php';
 			</div>
 		</header>
 		<!-- HEADER END -->
-		
+
 		<!-- CONTENT BEGIN -->
 		<div id="content" class="">
 			<div class="inner">
 				<div class="general_content">
 					<div class="main_content">
 						<div class="separator" style="height:35px;"></div>
-						
-			
-            <h3>Nabídka pracovních míst</h3>
-						<!--	<p>V současné době nehledáme žádné kandidáty na volné pozice.</p>  -->
-            
-           	<p> Chcete se stát součástí IDS týmu?</p>
-            <p>Hledáme talentované profesionály na pozici procesního konzultanta.</p>
-            <p>Stanete se naším kolegou právě Vy?</p>
-	          <p>Musíte být samostatní, schopní významně přispívat k práci týmu, udržet krok se změnami a současně poskytovat našim klientům vynikající služby.</p>
-            <p>Zašlete nám svůj profesní životopis na
-               <span id="e34311139">[javascript protected email address]</span><script type="text/javascript">/*<![CDATA[*/eval("var a=\"EMOvrK@ox2GeWjJqflZ-Pd_bUHmhgD1tyz4s.FApI+SBcTQkCN6X50a3iw8nVRYu7L9\";var b=a.split(\"\").sort().join(\"\");var c=\"X+8NT8+jNcn+OB9\";var d=\"\";for(var e=0;e<c.length;e++)d+=b.charAt(a.indexOf(c.charAt(e)));document.getElementById(\"e34311139\").innerHTML=\"<a href=\\\"mailto:\"+d+\"\\\">\"+d+\"</a>\"")/*]]>*/</script>
-            <div class="line_2" style="margin:12px 0px 29px;"></div>
-						 	
-					
-					<div class="clearboth"></div>
+
+						<h2 class="heading_w_icon"><?php echo $lang['CARRIER_TITLE']; ?></h2>
+						<div class="line_1" style="margin:0px 0px 31px;"></div>
+						<?php echo $lang['CARRIER_TEXT']; ?>
+
+						<p><?php echo $lang['CARRIER_CONTACT']; ?> <?php echo email_html(CAREER_EMAIL); ?></p>
+						<div class="line_2" style="margin:12px 0px 29px;"></div>
+
+						<div class="clearboth"></div>
+					</div>
 				</div>
 			</div>
 		</div>
-    </div>
 		<!-- CONTENT END -->
-		
-    <!-- FOOTER BEGIN -->
-    <?php
-      include_once 'php/footer.php';
-    ?>
-    <!-- FOOTER END -->
+
+		<!-- FOOTER BEGIN -->
+		<?php
+		  include_once 'php/footer.php';
+		?>
+		<!-- FOOTER END -->
 	</div>
 
 	<?php include 'php/gtm.php'; ?>
-</body> 
-
-
+</body>
 </html>

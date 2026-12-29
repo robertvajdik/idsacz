@@ -17,6 +17,10 @@ $menuClass = fn(string $name): string => ($menuPage ?? '') === $name ? ' class="
                 <li><?php echo $menuItem('ZOTY', 'ZOTY'); ?></li>
                 <li><?php echo $menuItem('DATALINK', 'DATALINK'); ?></li>
             </ul>
+            <?php elseif ($menuName === 'PEOPLE' && isset($lang['MENU_LINK_CARRIER']) && career_visible()): ?>
+            <ul>
+                <li><?php echo $menuItem('CARRIER', 'CARRIER'); ?></li>
+            </ul>
             <?php endif; ?>
         </li>
         <?php endforeach; ?>

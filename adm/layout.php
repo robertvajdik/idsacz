@@ -6,7 +6,10 @@ function admin_header(string $title, string $section, string $error = '', string
     global $currentAdmin;
     $success = $_SESSION['flash'] ?? '';
     unset($_SESSION['flash']);
-    $sections = ['index' => 'Overview', 'news' => 'News', 'people' => 'People', 'contact' => 'Contact', 'subscribers' => 'Subscribers', 'users' => 'Users', 'mail_test' => 'Mail test', 'seo' => 'SEO', 'sitemap' => 'Sitemap'];
+    $sections = ['index' => 'Overview', 'news' => 'News', 'people' => 'People', 'contact' => 'Contact', 'subscribers' => 'Subscribers', 'users' => 'Users', 'seo' => 'SEO', 'settings' => 'Settings'];
+    // Pages under Settings
+    $settingsPages = ['settings' => 'Website', 'sitemap' => 'Sitemap', 'mail_test' => 'Mail test'];
+    $inSettings = isset($settingsPages[$section]);
     ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -20,7 +23,7 @@ function admin_header(string $title, string $section, string $error = '', string
         <div class="rail-menu" id="menu">
         <nav class="rail-nav" aria-label="Admin">
             <?php foreach ($sections as $key => $label): ?>
-                <a href="<?= $key ?>.php" <?= $key === $section ? 'aria-current="page"' : '' ?>><?= $label ?></a>
+                <a href="<?= $key ?>.php" <?= $key === ($inSettings ? 'settings' : $section) ? 'aria-current="page"' : '' ?>><?= $label ?></a>
             <?php endforeach; ?>
         </nav>
         <div class="rail-user"><?= htmlspecialchars($currentAdmin['username']) ?> <a href="logout.php">Log out</a></div>
@@ -31,6 +34,13 @@ function admin_header(string $title, string $section, string $error = '', string
             <h1><?= htmlspecialchars($title) ?></h1>
             <?= $actions ?>
         </div>
+        <?php if ($inSettings): ?>
+            <nav class="sub-nav" aria-label="Settings">
+                <?php foreach ($settingsPages as $key => $label): ?>
+                    <a href="<?= $key ?>.php" <?= $key === $section ? 'aria-current="page"' : '' ?>><?= $label ?></a>
+                <?php endforeach; ?>
+            </nav>
+        <?php endif; ?>
         <?php if ($error): ?>
             <div class="alert error" role="alert"><?= htmlspecialchars($error) ?></div>
         <?php elseif ($success): ?>
@@ -59,6 +69,16 @@ function admin_head(string $title): void
     <script src="<?= $asset('admin.js') ?>"></script>
 </head>
     <?php
+}
+
+/** One line of plain text, or null when it cannot be saved. */
+function clean_line($value): ?string
+{
+    // The database cannot store characters outside the basic plane (emoji)
+    if (!is_string($value) || !mb_check_encoding($value, 'UTF-8') || preg_match('/[\x{10000}-\x{10FFFF}]/u', $value)) {
+        return null;
+    }
+    return trim(preg_replace('/\s+/u', ' ', $value));
 }
 
 function csrf_field(): string

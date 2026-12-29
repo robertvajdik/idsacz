@@ -1,6 +1,6 @@
 <?php
 // All settings of the website: database, mail and Google reCAPTCHA.
-// Contains passwords. After changing the mail, check it in the admin under "Mail test".
+// Contains passwords. After changing the mail, check it in the admin under "Settings", "Mail test".
 return [
     // Address of the website, without / at the end. Links, e-mails and shared pictures lead there.
     // Not used on www.idsa.cz and the other live addresses, they always use https://www.idsa.cz

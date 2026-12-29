@@ -24,12 +24,6 @@ include_once 'php/common.php';
 				<section class="section_top">
 					<div class="inner">
 						<div id="logo">
-							<!--SELECT:-->
-							<select onchange="if (this.value) window.location.href=this.value" style="max-width:91%;" >
-								<option value="">language</option>
-								<option value="<?php echo $lang['MENU_LINK_HOMEPAGE_EN']; ?>"><?php echo $lang['LANG_EN']; ?></option>
-								<option value="<?php echo $lang['MENU_LINK_HOMEPAGE_CS']; ?>"><?php echo $lang['LANG_CS']; ?></option>
-							</select>
                             <a href="index.html"><img id="logoPicture" src="images/logo.svg" alt="IDS Advisory" title="IDS Advisory"></a>
                         </div>
 						<nav class="main_menu">

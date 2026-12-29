@@ -91,6 +91,7 @@ return [
     ],
     'carrier' => [
         'cs' => ['Kariéra: procesní konzultant | IDS Advisory', 'Hledáme talentované profesionály na pozici procesního konzultanta. Přečtěte si, koho hledáme, a pošlete nám svůj životopis.'],
+        'en' => ['Careers: Process Consultant | IDS Advisory', 'We are looking for talented professionals for the position of process consultant. Read who we are looking for and send us your CV.'],
     ],
     'privacy' => [
         'cs' => ['Ochrana osobních údajů a cookies | IDS Advisory', 'Jak IDS Advisory zachází s osobními údaji z kontaktního formuláře, odběru novinek a cookies: co ukládáme, proč, jak dlouho a jaká máte práva.'],

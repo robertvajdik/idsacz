@@ -1,19 +1,20 @@
 <?php
 // Builds and saves /sitemap.xml. Used by sitemap.php (admin page) and sitemap_cron.php.
 require_once __DIR__ . '/../php/seo.php';
+require_once __DIR__ . '/../php/career.php';
 
 const SITEMAP_FILE = __DIR__ . '/../sitemap.xml';
 
 /**
  * Pages whose file exists on this server: page => [language => address].
- * The list of pages is in php/seo_defaults.php. Pages hidden in the admin (SEO) are left out,
+ * The list of pages is in php/seo_defaults.php. Pages hidden in the admin (SEO, Settings) are left out,
  * and so are old pages that nothing links to and second addresses of the same content.
  */
 function sitemap_pages(): array
 {
     $pages = [];
     foreach (seo_defaults() as $page => $languages) {
-        if (!is_file(__DIR__ . "/../$page.php")) {
+        if (!is_file(__DIR__ . "/../$page.php") || ($page === 'carrier' && !career_visible())) {
             continue;
         }
         foreach (array_keys($languages) as $lang) {
