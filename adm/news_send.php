@@ -98,7 +98,7 @@ admin_header('E-mail to subscribers', 'news');
         <section class="language" data-lang="<?= $lang ?>">
             <h2><?= $label ?> preview</h2>
             <p class="muted">Subject: <?= htmlspecialchars($email['subject']) ?></p>
-            <iframe class="email-preview" title="<?= $label ?> e-mail preview" sandbox srcdoc="<?= htmlspecialchars($email['html']) ?>"></iframe>
+            <iframe class="email-preview" title="<?= $label ?> e-mail preview" sandbox srcdoc="<?= htmlspecialchars(str_replace('cid:logo', '/' . EMAIL_LOGO, $email['html'])) ?>"></iframe>
         </section>
     <?php endforeach; ?>
 </div>

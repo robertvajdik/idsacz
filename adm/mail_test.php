@@ -51,15 +51,16 @@ if ($mail && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $mail->addAddress($to);
             if ($newsId) {
                 $email = news_email($news[$newsId], $lang, SITE_URL . '/unsubscribe.php?token=test');
-                $mail->isHTML(true);
-                $mail->Subject = '[Test] ' . $email['subject'];
-                $mail->Body = $email['html'];
-                $mail->AltBody = $email['text'];
+                fill_mail($mail, ['subject' => '[Test] ' . $email['subject']] + $email);
             } else {
-                $mail->Subject = '[Test] IDSA admin: příliš žluťoučký kůň';
-                $mail->Body = "This is a test e-mail from the IDSA admin.\n\n"
+                $text = "This is a test e-mail from the IDSA admin.\n\n"
                     . "If you can read it, sending works. Czech accents: příliš žluťoučký kůň úpěl ďábelské ódy.\n\n"
                     . 'Sent ' . date('j M Y H:i:s') . "\n";
+                fill_mail($mail, [
+                    'subject' => '[Test] IDSA admin: příliš žluťoučký kůň',
+                    'text' => $text,
+                    'html' => email_html_page('en', '<p style="margin:0;">' . nl2br(htmlspecialchars(trim($text))) . '</p>'),
+                ]);
             }
             $mail->send();
             $mail->smtpClose();

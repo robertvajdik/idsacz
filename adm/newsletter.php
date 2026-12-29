@@ -11,6 +11,7 @@ require_once __DIR__ . '/../php/seo.php'; // SITE_URL, news_url()
 const SITE_HOSTS = ['www.idsa.cz', 'idsa.cz', 'www.idsa.eu', 'idsa.eu', 'idsa.basketub.cz'];
 // Office 365 accepts about 30 messages per minute from one mailbox.
 const SEND_BATCH_SIZE = 10;
+const EMAIL_LOGO = 'images/logo-email.png'; // PNG, mail programs do not show SVG
 // With the PHP function mail() Český hosting recommends at most 200 messages per hour.
 define('SEND_BATCH_PAUSE_SECONDS', mail_config()['smtp_auth'] === 'php' ? 180 : 20);
 
@@ -26,6 +27,27 @@ function newsletter_mailer(): PHPMailer
     $mail = create_mailer();
     $mail->SMTPKeepAlive = true; // one connection for the whole batch
     return $mail;
+}
+
+/** The common look of our e-mails, with the logo. $content is HTML. */
+function email_html_page(string $lang, string $content): string
+{
+    return '<!DOCTYPE html><html lang="' . $lang . '"><body style="margin:0;padding:24px;background:#f8fafc;font-family:Arial,sans-serif;color:#1e293b;line-height:1.6;">'
+        . '<div style="max-width:600px;margin:0 auto;background:#ffffff;padding:32px;border:1px solid #e2e8f0;">'
+        . '<p style="margin:0 0 24px;"><img src="cid:logo" width="100" height="79" alt="IDS Advisory" style="display:block;border:0;"></p>'
+        . $content . '</div></body></html>';
+}
+
+/** Puts the e-mail (subject, html, text) into $mail. The logo travels inside, because many programs block pictures from the web. */
+function fill_mail(PHPMailer $mail, array $email): void
+{
+    if (is_file(__DIR__ . '/../' . EMAIL_LOGO) && !$mail->inlineImageExists()) {
+        $mail->addEmbeddedImage(__DIR__ . '/../' . EMAIL_LOGO, 'logo', 'ids-advisory.png');
+    }
+    $mail->isHTML(true);
+    $mail->Subject = $email['subject'];
+    $mail->Body = $email['html'];
+    $mail->AltBody = $email['text'];
 }
 
 /** Returns subject, html and text of the e-mail in the subscriber's language. */
@@ -45,14 +67,11 @@ function news_email(array $news, string $lang, string $unsubscribeUrl): array
     $privacyUrl = site_url() . '/privacy.php?lang=' . ($en ? 'en' : 'cs');
 
     $h = 'htmlspecialchars';
-    $html = '<!DOCTYPE html><html lang="' . ($en ? 'en' : 'cs') . '"><body style="margin:0;padding:24px;background:#f8fafc;font-family:Arial,sans-serif;color:#1e293b;line-height:1.6;">'
-        . '<div style="max-width:600px;margin:0 auto;background:#ffffff;padding:32px;border:1px solid #e2e8f0;">'
-        . '<h1 style="font-size:22px;line-height:1.3;margin:0 0 16px;color:#1e3a8a;">' . $h($title) . '</h1>'
+    $html = email_html_page($en ? 'en' : 'cs', '<h1 style="font-size:22px;line-height:1.3;margin:0 0 16px;color:#1e3a8a;">' . $h($title) . '</h1>'
         . '<p style="margin:0 0 24px;">' . nl2br($h($body)) . '</p>'
         . '<p style="margin:0 0 32px;"><a href="' . $h($url) . '" style="color:#1e3a8a;font-weight:bold;">' . $more . '</a></p>'
         . '<p style="margin:0;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">' . $why
-        . '<br><a href="' . $h($unsubscribeUrl) . '" style="color:#64748b;">' . $unsubscribe . '</a> | <a href="' . $h($privacyUrl) . '" style="color:#64748b;">' . $privacy . '</a></p>'
-        . '</div></body></html>';
+        . '<br><a href="' . $h($unsubscribeUrl) . '" style="color:#64748b;">' . $unsubscribe . '</a> | <a href="' . $h($privacyUrl) . '" style="color:#64748b;">' . $privacy . '</a></p>');
     $text = "$title\n\n$body\n\n$more: $url\n\n--\n$why\n$unsubscribe: $unsubscribeUrl\n$privacy: $privacyUrl\n";
 
     return ['subject' => $title, 'html' => $html, 'text' => $text];
@@ -111,10 +130,7 @@ function send_news_batch(mysqli $conn, array $news): void
             $mail->addAddress($recipient['email']);
             $mail->addCustomHeader('List-Unsubscribe', "<$unsubscribeUrl>");
             $mail->addCustomHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
-            $mail->isHTML(true);
-            $mail->Subject = $email['subject'];
-            $mail->Body = $email['html'];
-            $mail->AltBody = $email['text'];
+            fill_mail($mail, $email);
             $mail->send();
         } catch (MailException $e) {
             $error = mb_substr($e->getMessage(), 0, 500);

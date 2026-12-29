@@ -44,14 +44,17 @@ function request_subscription(mysqli $conn, string $email, string $lang, string 
         $mail = newsletter_mailer();
         $mail->addAddress($email);
         if ($lang === 'en') {
-            $mail->Subject = 'Confirm your subscription to IDS Advisory news';
-            $mail->Body = "Hello,\n\nplease confirm that you want to receive news from IDS Advisory at this address:\n\n$url\n\n"
+            $subject = 'Confirm your subscription to IDS Advisory news';
+            $text = "Hello,\n\nplease confirm that you want to receive news from IDS Advisory at this address:\n\n$url\n\n"
                 . "The link is valid for " . REQUEST_VALID_DAYS . " days. If you did not ask for this, ignore this e-mail and we will not write again.\n\nHow we protect your personal data: $privacy\n\nIDS Advisory s.r.o.\n";
         } else {
-            $mail->Subject = 'Potvrďte odběr novinek IDS Advisory';
-            $mail->Body = "Dobrý den,\n\npotvrďte prosím, že chcete na tuto adresu dostávat novinky IDS Advisory:\n\n$url\n\n"
+            $subject = 'Potvrďte odběr novinek IDS Advisory';
+            $text = "Dobrý den,\n\npotvrďte prosím, že chcete na tuto adresu dostávat novinky IDS Advisory:\n\n$url\n\n"
                 . "Odkaz platí " . REQUEST_VALID_DAYS . " dní. Pokud jste o odběr nežádali, e-mail ignorujte a nic dalšího vám nepošleme.\n\nJak chráníme vaše osobní údaje: $privacy\n\nIDS Advisory s.r.o.\n";
         }
+        // The same text as HTML, with the logo and links that can be clicked
+        $html = preg_replace('~https?://[^\s<]+~', '<a href="$0" style="color:#1e3a8a;">$0</a>', nl2br(htmlspecialchars(trim($text))));
+        fill_mail($mail, ['subject' => $subject, 'text' => $text, 'html' => email_html_page($lang === 'en' ? 'en' : 'cs', "<p style=\"margin:0;overflow-wrap:break-word;\">$html</p>")]);
         $mail->send();
         $mail->smtpClose();
         return true;
