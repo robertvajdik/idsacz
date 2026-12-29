@@ -145,7 +145,7 @@ include_once 'php/common.php';
 									<div class="separator" style="height:14px;"></div>
 									<p><span class="text_subtitle_2"><?php echo $lang['CONTACT_QR']; ?></span></p>
 									<p>&nbsp;</p>
-									<div class="image_carousel"><img src="<?php echo htmlspecialchars(contact('qr_image')); ?>" alt="QR kód IDS Advisory"/></div>
+									<img class="qr_code" src="<?php echo htmlspecialchars(contact('qr_image')); ?>" width="200" height="200" alt="QR kód IDS Advisory">
 									<?php endif; ?>
                    <div class="line_2" style="margin:32px 0px 35px;"></div>
               	</div>
@@ -169,6 +169,7 @@ include_once 'php/common.php';
 										<p class="label"><?php echo $lang['CONTACT_SENDUS_MESSAGE']; ?>  <span><?php echo $lang['CONTACT_SENDUS_REQUIRED']; ?></span></p>
 										<div class="textarea"><textarea name="message" cols="1" rows="1" class="req"></textarea></div>
 
+									<p class="form_privacy"><?php echo $lang['PRIVACY_CONTACT']; ?> <a href="<?php echo privacy_link($lang['HTML_LANG'] ?? 'cs'); ?>"><?php echo $lang['PRIVACY_TITLE']; ?></a></p>
 									<input type="hidden" name="recaptcha_token" id="recaptchaToken">
 									<div class="button">&nbsp;<input type="submit" class="general_button"  value="<?php echo $lang['CONTACT_SENDUS_SEND']; ?>" name="submit_quote"></div>
 											

@@ -3202,6 +3202,7 @@ $lang['NEWSLETTER_BUTTON'] = 'Odebírat';
 $lang['NEWSLETTER_ERROR']  = 'Kontrolu proti robotům se nepodařilo spustit. Povolte v prohlížeči google.com a zkuste to znovu.';
 $lang['NEWSLETTER_NOTE']   = 'Odesláním souhlasíte se zasíláním novinek na tento e-mail. Souhlas můžete kdykoli odvolat.';
 $lang['PRIVACY_TITLE']     = 'Ochrana osobních údajů';
+$lang['PRIVACY_CONTACT']   = 'Údaje použijeme jen k vyřízení vaší zprávy.';
 
 $lang['FOOTER_COPYRIGHT1'] 			      = 'Copyright © ';
 $lang['FOOTER_COPYRIGHT2'] 			      = ' IDS Advisory | Všechna práva vyhrazena';

@@ -1509,6 +1509,7 @@ $lang['NEWSLETTER_BUTTON'] = 'Subscribe';
 $lang['NEWSLETTER_ERROR']  = 'The robot check could not run. Allow google.com in your browser and try again.';
 $lang['NEWSLETTER_NOTE']   = 'By subscribing you agree to receive our news at this e-mail. You can withdraw your consent at any time.';
 $lang['PRIVACY_TITLE']     = 'Personal data protection';
+$lang['PRIVACY_CONTACT']   = 'We use your data only to deal with your message.';
 
 $lang['FOOTER_COPYRIGHT1'] 			      = 'Copyright © ';
 $lang['FOOTER_COPYRIGHT2'] 			      = ' IDS Advisory | All rights reserved';

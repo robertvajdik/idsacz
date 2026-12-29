@@ -1,13 +1,16 @@
 <?php
-// What happens with the data of news subscribers (GDPR): /cs/privacy, /en/privacy.
+// Personal data on this website (GDPR): /cs/privacy, /en/privacy.
 // Company, address and e-mail come from the admin (Contact). Keep the text true: when
-// subscribe.php or adm/newsletter.php start to store something else, change it here too.
+// the forms, cookies or measuring change, change it here too.
 include_once 'php/common.php';
 require_once 'adm/recaptcha.php';
 
 $language = $lang['HTML_LANG'] ?? 'cs';
 $otherLanguage = privacy_link($language === 'en' ? 'cs' : 'en');
 $recaptcha = recaptcha_config('recaptcha_newsletter');
+$saved = seo_saved();
+$analytics = seo_setting($saved, 'google_analytics_id') !== '';
+$ads = seo_setting($saved, 'google_ads_id') !== '';
 $company = htmlspecialchars(contact('company'));
 $controller = htmlspecialchars(contact_join(', ', contact('company'), contact('street'), contact_join(' ', contact('zip'), contact('city')),
     contact('company_id') === '' ? '' : ($language === 'en' ? 'company ID ' : 'IČ ') . contact('company_id')));
@@ -98,13 +101,19 @@ $email = email_html(contact('email'));
 			<div class="inner">
 				<div class="general_content news_article privacy">
 				<?php if ($language === 'en'): ?>
-					<h1>Personal data and our news by e-mail</h1>
-					<p>What we do with your data when you subscribe to the news of <?php echo $company; ?>, and what you can ask of us.</p>
+					<h1>How we handle your personal data</h1>
+					<p>What data <?php echo $company; ?> gets when you visit this website, write to us or subscribe to our news, and what you can ask of us.</p>
 
 					<h2>Who is responsible for your data</h2>
 					<p>The controller is <?php echo $controller; ?>. You can write to us about anything on this page at <?php echo $email; ?>.</p>
 
-					<h2>What we store</h2>
+					<h2>When you write to us</h2>
+					<p>The contact form sends us your name, e-mail address, subject and message by e-mail. The website does not store them in its database. We use them only to answer you and to deal with what you wrote about, and keep the e-mails for as long as that takes.</p>
+					<p>The legal basis is our legitimate interest in answering you, Article 6(1)(f) of the GDPR, or steps before entering into a contract if you ask for an offer, Article 6(1)(b).</p>
+					<p>Google reCAPTCHA protects the form against robots. It loads when you open the contact page and receives your IP address and data about your browser and behaviour on the page.</p>
+
+					<h2>When you subscribe to our news</h2>
+					<h3>What we store</h3>
 					<ul>
 						<li>your e-mail address and the language of the news,</li>
 						<li>when you asked for the news and when you confirmed it, and the IP address the request came from,</li>
@@ -113,32 +122,43 @@ $email = email_html(contact('email'));
 					</ul>
 					<p>If you gave us your consent in another way than on this website, we entered your address by hand and have no IP address. We do not track whether you open the e-mails or click the links in them.</p>
 
-					<h2>Why, and on what legal basis</h2>
+					<?php if ($recaptcha): ?><p>Google reCAPTCHA protects this form too. It loads when you start using the form.</p><?php endif; ?>
+
+					<h3>Why, and on what legal basis</h3>
 					<ul>
 						<li><strong>Sending news:</strong> your consent, Article 6(1)(a) of the GDPR. We send nothing until you confirm your address with the link in our e-mail.</li>
 						<li><strong>Proof of consent and protection of the form against abuse:</strong> our legitimate interest, Article 6(1)(f) of the GDPR. We need to be able to show that you agreed, and to stop robots from signing up other people.</li>
 					</ul>
 					<p>Giving us your address is voluntary. Without it we only cannot send you the news.</p>
 
-					<h2>How long we keep it</h2>
+					<h3>How long we keep it</h3>
 					<ul>
 						<li><strong>Request you have not confirmed:</strong> the link stops working after 7 days and we then delete the request automatically.</li>
 						<li><strong>Subscription:</strong> until you unsubscribe.</li>
 						<li><strong>After you unsubscribe:</strong> we send you nothing more. We keep the record of your subscription so that we can prove your consent and do not add you again by mistake. We delete it when you ask us to.</li>
 					</ul>
 
+					<h2>Cookies and measuring visits</h2>
+					<ul>
+						<li><strong>Necessary cookies:</strong> <code>PHPSESSID</code> (until you close the browser) and <code>lang</code> (30 days). They remember the language you chose.</li>
+						<?php if ($analytics): ?><li><strong>Google Analytics:</strong> shows us how many people visit the website and which pages they read. It uses cookies whose names start with <code>_ga</code>, valid for up to 2 years.</li><?php endif; ?>
+						<?php if ($ads): ?><li><strong>Google Ads:</strong> shows us which visits came from our advertisements. It uses cookies whose names start with <code>_gcl</code>, valid for up to 90 days.</li><?php endif; ?>
+						<li><strong>Google Fonts and Google Tag Manager:</strong> your browser downloads the fonts and the measuring code from Google, which therefore receives your IP address.</li>
+					</ul>
+					<p>You can delete or block cookies in your browser settings. The website works without them.<?php if ($analytics): ?> You can switch off Google Analytics with <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener">Google’s browser add-on</a>.<?php endif; ?> Google describes what it does with the data on the page <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</p>
+
 					<h2>Who else handles the data</h2>
-					<p>We do not sell your data or give it to anyone for their own advertising. These providers process it for us:</p>
+					<p>We do not sell your data. What you send us in the forms we do not give to anyone for advertising. These providers handle data for us:</p>
 					<ul>
 						<li>the company hosting our website and its database,</li>
-						<li>Cloudflare, which protects the website and passes the form on to it,</li>
-						<li>Microsoft, whose Microsoft 365 service sends our e-mails<?php echo $recaptcha ? ',' : '.'; ?></li>
-						<?php if ($recaptcha): ?><li>Google, whose reCAPTCHA service checks that the form is not being filled in by a robot. It loads when you start using the form and receives your IP address and data about your browser and behaviour on the page. See <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google’s privacy policy</a>.</li><?php endif; ?>
+						<li>Cloudflare, which protects the website and passes the forms on to it,</li>
+						<li>Microsoft, whose Microsoft 365 service handles our e-mail,</li>
+						<li>Google, whose services check the forms, measure visits and supply the fonts.</li>
 					</ul>
 					<p>Some of them belong to groups based in the USA. If data is transferred outside the European Union, it is under the EU-U.S. Data Privacy Framework or the standard contractual clauses of the European Commission.</p>
 
 					<h2>Your rights</h2>
-					<p><strong>You can withdraw your consent at any time</strong> with the “Unsubscribe” link in every news e-mail, or by writing to us. This does not affect the e-mails sent before.</p>
+					<p><strong>You can withdraw your consent to receiving news at any time</strong> with the “Unsubscribe” link in every news e-mail, or by writing to us. This does not affect the e-mails sent before.</p>
 					<p>You can also ask us to:</p>
 					<ul>
 						<li>tell you what data we have about you and send you a copy,</li>
@@ -150,13 +170,19 @@ $email = email_html(contact('email'));
 
 					<p class="updated">Valid from 29 December 2026</p>
 				<?php else: ?>
-					<h1>Osobní údaje a zasílání novinek</h1>
-					<p>Co děláme s vašimi údaji, když odebíráte novinky společnosti <?php echo $company; ?>, a co po nás můžete chtít.</p>
+					<h1>Jak zacházíme s vašimi osobními údaji</h1>
+					<p>Jaké údaje <?php echo $company; ?> získá, když navštívíte tento web, napíšete nám nebo odebíráte naše novinky, a co po nás můžete chtít.</p>
 
 					<h2>Kdo za vaše údaje odpovídá</h2>
 					<p>Správcem je <?php echo $controller; ?>. S čímkoli z této stránky se na nás můžete obrátit na <?php echo $email; ?>.</p>
 
-					<h2>Co ukládáme</h2>
+					<h2>Když nám napíšete</h2>
+					<p>Kontaktní formulář nám pošle e-mailem vaše jméno, e-mailovou adresu, telefon a zprávu. Do databáze webu se neukládají. Použijeme je jen k tomu, abychom vám odpověděli a vyřídili, s čím se na nás obracíte, a e-maily uchováme po dobu, po kterou je k tomu potřebujeme.</p>
+					<p>Právním základem je náš oprávněný zájem odpovědět vám podle čl. 6 odst. 1 písm. f) GDPR, nebo jednání o smlouvě podle písm. b), pokud žádáte o nabídku.</p>
+					<p>Formulář chrání před roboty služba Google reCAPTCHA. Načte se, když otevřete stránku s kontakty, a dostane vaši IP adresu a údaje o prohlížeči a chování na stránce.</p>
+
+					<h2>Když odebíráte novinky</h2>
+					<h3>Co ukládáme</h3>
 					<ul>
 						<li>vaši e-mailovou adresu a jazyk novinek,</li>
 						<li>kdy jste o novinky požádali a kdy jste odběr potvrdili, a IP adresu, ze které žádost přišla,</li>
@@ -165,32 +191,43 @@ $email = email_html(contact('email'));
 					</ul>
 					<p>Pokud jste nám souhlas dali jinak než na tomto webu, zapsali jsme vaši adresu ručně a IP adresu nemáme. Nesledujeme, zda e-maily otevíráte ani zda klikáte na odkazy v nich.</p>
 
-					<h2>Proč a na jakém právním základě</h2>
+					<?php if ($recaptcha): ?><p>Google reCAPTCHA chrání i tento formulář. Načte se, když ho začnete používat.</p><?php endif; ?>
+
+					<h3>Proč a na jakém právním základě</h3>
 					<ul>
 						<li><strong>Zasílání novinek:</strong> váš souhlas podle čl. 6 odst. 1 písm. a) GDPR. Dokud adresu nepotvrdíte odkazem v našem e-mailu, žádné novinky vám nepošleme.</li>
 						<li><strong>Doložení souhlasu a ochrana formuláře před zneužitím:</strong> náš oprávněný zájem podle čl. 6 odst. 1 písm. f) GDPR. Potřebujeme umět prokázat, že jste souhlasili, a zabránit robotům, aby přihlašovali cizí lidi.</li>
 					</ul>
 					<p>Adresu nám dáváte dobrovolně. Bez ní vám jen nemůžeme novinky posílat.</p>
 
-					<h2>Jak dlouho údaje uchováváme</h2>
+					<h3>Jak dlouho údaje uchováváme</h3>
 					<ul>
 						<li><strong>Nepotvrzená žádost:</strong> odkaz přestane po 7 dnech platit a žádost pak automaticky smažeme.</li>
 						<li><strong>Odběr:</strong> dokud ho nezrušíte.</li>
 						<li><strong>Po zrušení odběru:</strong> nic dalšího vám nepošleme. Záznam o odběru si ponecháme, abychom mohli doložit váš souhlas a omylem vás nepřidali znovu. Když nás o to požádáte, smažeme ho.</li>
 					</ul>
 
+					<h2>Cookies a měření návštěvnosti</h2>
+					<ul>
+						<li><strong>Nezbytné cookies:</strong> <code>PHPSESSID</code> (do zavření prohlížeče) a <code>lang</code> (30 dní). Pamatují si zvolený jazyk.</li>
+						<?php if ($analytics): ?><li><strong>Google Analytics:</strong> ukazuje nám, kolik lidí web navštíví a které stránky čtou. Používá cookies, jejichž název začíná <code>_ga</code>, s platností až 2 roky.</li><?php endif; ?>
+						<?php if ($ads): ?><li><strong>Google Ads:</strong> ukazuje nám, které návštěvy přišly z našich reklam. Používá cookies, jejichž název začíná <code>_gcl</code>, s platností až 90 dní.</li><?php endif; ?>
+						<li><strong>Google Fonts a Google Tag Manager:</strong> písma a měřicí kód stahuje váš prohlížeč od Googlu, který tak dostane vaši IP adresu.</li>
+					</ul>
+					<p>Cookies můžete smazat nebo zakázat v nastavení prohlížeče. Web funguje i bez nich.<?php if ($analytics): ?> Google Analytics vypnete <a href="https://tools.google.com/dlpage/gaoptout?hl=cs" target="_blank" rel="noopener">doplňkem prohlížeče od Googlu</a>.<?php endif; ?> Co Google s údaji dělá, popisuje na stránce <a href="https://policies.google.com/technologies/partner-sites?hl=cs" target="_blank" rel="noopener">Jak Google používá informace z webů, které využívají jeho služby</a>.</p>
+
 					<h2>Kdo další s údaji pracuje</h2>
-					<p>Vaše údaje neprodáváme ani je nikomu nedáváme pro jeho vlastní reklamu. Zpracovávají je pro nás tito dodavatelé:</p>
+					<p>Vaše údaje neprodáváme. To, co nám pošlete ve formulářích, nikomu nedáváme pro reklamu. S údaji pro nás pracují tito dodavatelé:</p>
 					<ul>
 						<li>společnost, u které máme web a jeho databázi,</li>
-						<li>Cloudflare, který web chrání a předává mu odeslaný formulář,</li>
-						<li>Microsoft, přes jehož službu Microsoft 365 e-maily odesíláme<?php echo $recaptcha ? ',' : '.'; ?></li>
-						<?php if ($recaptcha): ?><li>Google, jehož služba reCAPTCHA ověřuje, že formulář nevyplňuje robot. Načte se, když formulář začnete používat, a dostane vaši IP adresu a údaje o prohlížeči a chování na stránce. Více v <a href="https://policies.google.com/privacy?hl=cs" target="_blank" rel="noopener">zásadách ochrany soukromí Googlu</a>.</li><?php endif; ?>
+						<li>Cloudflare, který web chrání a předává mu odeslané formuláře,</li>
+						<li>Microsoft, jehož služba Microsoft 365 zajišťuje naše e-maily,</li>
+						<li>Google, jehož služby kontrolují formuláře, měří návštěvnost a dodávají písma.</li>
 					</ul>
 					<p>Některé z nich patří do skupin se sídlem v USA. Pokud se údaje předávají mimo Evropskou unii, děje se to podle rámce ochrany soukromí mezi EU a USA (Data Privacy Framework) nebo podle standardních smluvních doložek Evropské komise.</p>
 
 					<h2>Vaše práva</h2>
-					<p><strong>Souhlas můžete kdykoli odvolat</strong> odkazem „Odhlásit odběr“ v každém e-mailu s novinkami, nebo nám napište. Na dříve odeslané e-maily to nemá vliv.</p>
+					<p><strong>Souhlas se zasíláním novinek můžete kdykoli odvolat</strong> odkazem „Odhlásit odběr“ v každém e-mailu s novinkami, nebo nám napište. Na dříve odeslané e-maily to nemá vliv.</p>
 					<p>Můžete nás také požádat, abychom:</p>
 					<ul>
 						<li>vám sdělili, jaké údaje o vás máme, a poslali vám jejich kopii,</li>

@@ -185,7 +185,7 @@ function seo_article(?array $article = null): ?array
     return $current = $article ?? $current;
 }
 
-/** Link to the page about personal data of news subscribers. */
+/** Link to the page about personal data. */
 function privacy_link(string $lang): string
 {
     return seo_is_live() ? seo_url('privacy', $lang) : "/privacy.php?lang=$lang";
