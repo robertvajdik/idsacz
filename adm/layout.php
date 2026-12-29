@@ -6,7 +6,7 @@ function admin_header(string $title, string $section, string $error = '', string
     global $currentAdmin;
     $success = $_SESSION['flash'] ?? '';
     unset($_SESSION['flash']);
-    $sections = ['index' => 'Overview', 'news' => 'News', 'people' => 'People', 'subscribers' => 'Subscribers', 'users' => 'Users', 'mail_test' => 'Mail test', 'seo' => 'SEO', 'sitemap' => 'Sitemap'];
+    $sections = ['index' => 'Overview', 'news' => 'News', 'people' => 'People', 'contact' => 'Contact', 'subscribers' => 'Subscribers', 'users' => 'Users', 'mail_test' => 'Mail test', 'seo' => 'SEO', 'sitemap' => 'Sitemap'];
     ?>
 <!DOCTYPE html>
 <html lang="en">

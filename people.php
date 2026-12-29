@@ -100,14 +100,6 @@ foreach (people_visible() as $person) {
     echo person_html($person, $lang['HTML_LANG'] ?? 'cs');
 }
 ?>
-						<script>
-							document.querySelectorAll('[data-email]').forEach(function (place) {
-								var link = document.createElement('a');
-								link.textContent = atob(place.dataset.email);
-								link.href = 'mailto:' + link.textContent;
-								place.replaceChildren(link);
-							});
-						</script>
 
 			<!--
 			<div class="line_2" style="margin:12px 0px 29px;"></div>

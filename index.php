@@ -6,16 +6,14 @@ if (strtolower($_SERVER["SERVER_NAME"]) === "www.idsa.eu" && $_SERVER['REQUEST_U
     exit;
 }
 
-$langSuffix = '_CZ';
-if (strpos($_SERVER['REQUEST_URI'], '/en/') !== false) {
-    $langSuffix = '_EN';
-} 
 
 
 include_once 'php/common.php';
 $langSuffix = ($lang['HTML_LANG'] ?? 'cs') === 'en' ? '_EN' : '_CZ'; // the language chosen in common.php
 // Database Connection
 include 'adm/configNews.php';
+$news = $conn->query('SELECT * FROM news ORDER BY date DESC LIMIT 2')->fetch_all(MYSQLI_ASSOC);
+$schema = schema_home($lang, $news); // information for search engines
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo ($langSuffix === '_EN') ? 'en' : 'cs'; ?>">
@@ -25,61 +23,7 @@ include 'adm/configNews.php';
   <!-- HEAD BEGIN -->
   <?php include_once 'php/head.php'; ?>
   <!-- HEAD END -->
-  <?php
-    $schemaLang = ($langSuffix === '_EN') ? 'en' : 'cs';
-    $schemaSiteUrl = ($langSuffix === '_EN') ? 'https://www.idsa.cz/en/' : 'https://www.idsa.cz/';
-    $schemaSiteName = ($langSuffix === '_EN') ? 'IDS Advisory' : 'IDS Advisory s.r.o.';
-    $schemaSiteDescription = ($langSuffix === '_EN')
-      ? 'Consulting in business process management, enterprise architecture, GDPR, risk management, cybersecurity and the ARIS platform.'
-      : 'Poradenství v oblasti procesního řízení, podnikové architektury, GDPR, řízení rizik, kybernetické bezpečnosti a produktu ARIS.';
-  ?>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.idsa.cz/cs/services",
-        "name": "IDS Advisory s.r.o.",
-        "url": "https://www.idsa.cz/",
-        "logo": "https://www.idsa.cz/images/logo.svg",
-        "telephone": "+420774175446",
-        "vatID": "CZ01428861",
-        "taxID": "01428861",
-        "duns": "361297035",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Otiskova 2823/30, Líšeň",
-          "addressLocality": "Brno",
-          "postalCode": "628 00",
-          "addressCountry": "CZ"
-        },
-        "sameAs": [
-          "https://www.idsa.eu/",
-          "https://ariscommunity.com/partners/ids-advisory"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "<?php echo $schemaSiteUrl; ?>#website",
-        "url": "<?php echo $schemaSiteUrl; ?>",
-        "name": "<?php echo $schemaSiteName; ?>",
-        "description": "<?php echo $schemaSiteDescription; ?>",
-        "inLanguage": "<?php echo $schemaLang; ?>",
-        "publisher": { "@id": "https://www.idsa.cz/cs/services" }
-      },
-      {
-        "@type": "WebPage",
-        "@id": "<?php echo $schemaSiteUrl; ?>#webpage",
-        "url": "<?php echo $schemaSiteUrl; ?>",
-        "name": <?php echo json_encode($lang['TITLE_HOME'], JSON_UNESCAPED_UNICODE); ?>,
-        "isPartOf": { "@id": "<?php echo $schemaSiteUrl; ?>#website" },
-        "inLanguage": "<?php echo $schemaLang; ?>",
-        "about": { "@id": "https://www.idsa.cz/cs/services" }
-      }
-    ]
-  }
-  </script>
+  <?php echo schema_json($schema); ?>
 </head>
 
 <body>
@@ -441,98 +385,30 @@ chosen link or button. -->
           </div>
 
           <div class="separator" style="height:16px;"></div>
-          <?php
-           // Fetch the last two news articles
-            $stmt = $conn->prepare("SELECT * FROM news ORDER BY date DESC LIMIT 2");
-            $stmt->execute();
-            $result = $stmt->get_result();
-
-            $newsArticles = [];
-            while ($row = $result->fetch_assoc()) {
-                $newsArticles[] = $row;
-            }
-
-            // Check if we have at least one article
-            if (count($newsArticles) > 0):
-                $firstNews = $newsArticles[0];
-                
-                // Determine language suffix based on current language
-                //langSuffix = (isset($currentLang) && $currentLang == 'en') ? '_EN' : '_CZ';
-                  
-                
-                // Format date for display (assuming you want day and month/year separate)
-                $dateObj = new DateTime($firstNews['date']);
-                $year = $dateObj->format('Y');
-                $formattedDate = $dateObj->format('m-d');
-            ?>
-
-                    <div class="one_half">
+          <?php foreach ($news as $i => $article): ?>
+                    <div class="one_half<?php echo $i ? ' last' : ''; ?>">
                         <div class="block_blog_type_8">
                         <article class="no_f_pic">
                             <div class="info">
-                            <a href="<?php echo htmlspecialchars($firstNews['html_link' . $langSuffix] ?? '#'); ?>" class="date">
-                                <span><?php echo $year; ?></br> <?php echo $formattedDate; ?></span>
+                            <a href="<?php echo htmlspecialchars($article['html_link' . $langSuffix] ?? '#'); ?>" class="date">
+                                <span><?php echo date('Y', strtotime($article['date'])); ?></br> <?php echo date('m-d', strtotime($article['date'])); ?></span>
                             </a>
                             <div class="clearboth"></div>
                             </div>
                             <div class="content">
-                            <h4><?php echo htmlspecialchars($firstNews['message_title' . $langSuffix]); ?></h4>
-                            <div class="line_2" style="margin:1px 0px 0px;"></div>       
-                                <p> <?php echo ($firstNews['message_short' . $langSuffix]); ?></p>
+                            <h4><?php echo htmlspecialchars($article['message_title' . $langSuffix]); ?></h4>
+                            <div class="line_2" style="margin:1px 0px 0px;"></div>
+                                <p> <?php echo $article['message_short' . $langSuffix]; ?></p>
                                 <div class="clearboth"></div>
-                                <?php if (!empty($firstNews['shortcut'])): ?>
-                                    <a href="<?php echo htmlspecialchars(news_link($firstNews, $langSuffix === '_EN' ? 'en' : 'cs'))?>" target="_blank" class="read_more"><?php echo $lang['TITLE_NEWSMORE']; ?></a>
-                                <?php endif; ?> 
+                                <?php if (!empty($article['shortcut'])): ?>
+                                    <a href="<?php echo htmlspecialchars(news_link($article, $langSuffix === '_EN' ? 'en' : 'cs')); ?>" target="_blank" class="read_more"><?php echo $lang['TITLE_NEWSMORE']; ?></a>
+                                <?php endif; ?>
                             </div>
-
                             <div class="clearboth"></div>
                         </article>
                         </div>
                     </div>
-
-                    <?php
-            // Second news article (if exists)
-            if (count($newsArticles) > 1):
-                $secondNews = $newsArticles[1];
-                $dateObj2 = new DateTime($secondNews['date']);
-                $year = $dateObj2->format('Y');
-                $formattedDate = $dateObj2->format('m-d');
-            ?>
-
-
-                    <div class="one_half last">
-                        <div class="block_blog_type_8">
-                        <article class="no_f_pic">
-                            <div class="info">
-                            <a href="<?php echo htmlspecialchars($firstNews['html_link' . $langSuffix] ?? '#'); ?>" class="date">
-                                <span><?php echo $year; ?></br> <?php echo $formattedDate; ?></span>
-                            </a>
-                            <div class="clearboth"></div>
-                            </div>
-                            <div class="content">
-                            <h4><?php echo htmlspecialchars($secondNews['message_title' . $langSuffix]); ?></h4>
-                            <div class="line_2" style="margin:1px 0px 0px;"></div>       
-                                <p> <?php echo ($secondNews['message_short' . $langSuffix]); ?></p>
-                                <div class="clearboth"></div>
-                                <?php if (!empty($secondNews['shortcut'])): ?>
-                                    <a href="<?php echo htmlspecialchars(news_link($secondNews, $langSuffix === '_EN' ? 'en' : 'cs'))?>" target="_blank" class="read_more"><?php echo $lang['TITLE_NEWSMORE']; ?></a>
-                                <?php endif; ?> 
-                            </div>
-
-                            <div class="clearboth"></div>
-                        </article>
-                        </div>
-                    </div>
-
-                    
-
-                    <?php 
-            endif; // End second news check
-            endif; // End news articles check
-
-            // Close database connection
-            $stmt->close();
-            ?>
+          <?php endforeach; ?>
 
 
           <div class="clearboth"></div>
@@ -594,6 +470,7 @@ chosen link or button. -->
     ?>
     <!-- FOOTER END -->
   </div>
+  <?php echo schema_html($schema); ?>
     <!-- Google Tag Manager -->
     <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PN6CTN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <script>

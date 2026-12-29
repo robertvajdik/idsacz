@@ -1,5 +1,5 @@
 <?php
-// Our team: shown on people.php, edited in the admin (People). Table: db/people.sql. Needs php/seo.php.
+// Our team: shown on people.php, edited in the admin (People). Table: db/people.sql. Needs php/common.php.
 
 /** Everybody in the order of the page. Throws mysqli_sql_exception when the table is missing. */
 function people_read(mysqli $conn, bool $visibleOnly = false): array
@@ -33,8 +33,7 @@ function person_html(array $person, string $lang): string
         $contacts[] = '<span class="text_subtitle_2">M:</span> ' . $e($person['phone']);
     }
     if ($person['email'] !== '') {
-        // Written by JavaScript, so robots collecting addresses do not find it
-        $contacts[] = '<span class="text_subtitle_2">E:</span> <span data-email="' . base64_encode($person['email']) . '">[javascript protected email address]</span>';
+        $contacts[] = '<span class="text_subtitle_2">E:</span> ' . email_html($person['email']);
     }
     if ($person['web'] !== '') {
         $label = rtrim(preg_replace('~^https?://(www\.)?~i', '', $person['web']), '/');

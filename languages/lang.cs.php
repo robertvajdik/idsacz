@@ -9,7 +9,6 @@ $lang = array();
 
 $lang['HTML_LANG']         = 'cs';
 $lang['TITLE_HOME']        = 'IDS Advisory - Řízení procesů a rizik | ARIS | Zoty';
-$lang['KEYWORDS_INDEX']    = 'IDS Advisory s.r.o, IDSA, Zoty, Národní rozvojová banka, SC&amp;C spol. s.r.o., ProMaCon services, s.r.o., SAG Aris GmbH, ARIS, ARIS Connect, ARIS Architect, ARIS Designer, ARIS UML Designer, ARIS Publisher Server, HTML Publisher, Apama, MashZone, ZOTY, ARCM, modelovnání, procesní analýza, BPM, zpracování dat, výzkum zaměstnanců, spokojenost zákazníků, výzkum, ARIS Poradenství pro management, organizování a dotace, studie proveditelnosti, analýza nákladů a přínosů, procesní řízení, restrukturalizace, benchmarking, projektové řízení, integrování systémů, dokumentování, Balanced Scorecard, konkurenceschopnost, organizování, dotace, řízení procesů';
 $lang['DESCRIPTION_INDEX'] = 'IDS Advisory poskytuje procesní poradenství pro implementaci a rozvoj procesního řízení (BPM - Business Process Management) zahrnující strategické řízení, modelování procesů, jejich simulace, optimalizace a měření výkonnosti, procesní controlling a dashboarding. Dodáváme procesní nástroje ARIS a zajišťujeme jejich komplexní metodickou i technickou podporu vč. služeb školení a zakázkových úprav na klíč.';
 
 $lang['DESCRIPTION_INDEX_GDPR'] = 'Nařízení GDPR - ochrana osobních údajů. Co vše musíte udělat a kde začít, abyste byli ve shodě a vyhnuli se vysokým sankcím? Zde naleznete vše podstatné, přehledně a na jednom místě. Včetně nabídky pomoci od kvalifikovaných expertů, kteří již mají první praktické zkušenosti.';

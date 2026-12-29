@@ -19,7 +19,6 @@ if (!headers_sent()) {
 ?>
   <meta charset="UTF-8">
 	<meta name="referrer" content="strict-origin-when-cross-origin">
-	<meta name="keywords" content="<?php echo $lang['KEYWORDS_INDEX']; ?>">	
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
 	

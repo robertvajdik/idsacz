@@ -54,7 +54,7 @@ $newsPage = seo_is_live() ? seo_url('news', $language) : "/news.php?lang=$langua
     <?php
       include_once 'php/head.php';
     ?>
-    <?php if ($article) echo news_schema($article, $language); ?>
+    <?php if ($article) echo schema_json(schema_article($article, $language)); ?>
     <!-- HEAD END -->	
 	 <link rel="stylesheet" href="layout/style.css" type="text/css">
 </head>

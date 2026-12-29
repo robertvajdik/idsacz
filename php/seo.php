@@ -190,27 +190,6 @@ function seo_is_live(): bool
     return in_array(strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]), SEO_LIVE_HOSTS, true);
 }
 
-/** Article data for Google (schema.org). */
-function news_schema(array $article, string $lang): string
-{
-    $schema = [
-        '@context' => 'https://schema.org',
-        '@type' => 'NewsArticle',
-        'headline' => $article['message_title' . NEWS_COLUMNS[$lang]],
-        'description' => news_summary($article, $lang, 160),
-        'datePublished' => $article['date'],
-        'inLanguage' => $lang,
-        'mainEntityOfPage' => news_url($article, $lang),
-        'author' => ['@type' => 'Organization', 'name' => 'IDS Advisory s.r.o.', 'url' => SITE_URL . '/'],
-        'publisher' => ['@type' => 'Organization', 'name' => 'IDS Advisory s.r.o.', 'logo' => ['@type' => 'ImageObject', 'url' => SITE_URL . '/images/idsa_logo.png']],
-    ];
-    if ($image = news_image($article)) {
-        $schema['image'] = $image;
-    }
-    // JSON_HEX_TAG: a text with </script> cannot end the script
-    return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . "</script>\n";
-}
-
 function news_image(array $article): string
 {
     $path = trim((string)$article['image_path']);
@@ -233,59 +212,66 @@ function seo_title(string $fallback): string
     return htmlspecialchars($texts['title'] ?? $fallback, ENT_QUOTES, 'UTF-8', false);
 }
 
+/** Languages in which search engines may show a page: language => address. */
+function seo_urls(array $saved, string $page): array
+{
+    $urls = [];
+    foreach (array_keys(seo_defaults()[$page] ?? []) as $lang) {
+        if (!seo_texts($saved, $page, $lang)['hidden']) {
+            $urls[$lang] = seo_url($page, $lang);
+        }
+    }
+    return $urls;
+}
+
 /** Tags for <head>. */
 function seo_head(string $fallbackDescription): string
 {
-    $saved = seo_saved();
-    [$page, $lang] = seo_current();
-    $article = seo_article();
-    $texts = $article ?? seo_texts($saved, $page, $lang);
     $e = fn(string $text) => htmlspecialchars($text, ENT_QUOTES, 'UTF-8', false);
+    $saved = seo_saved();
+    $article = seo_article();
+    [$page, $lang] = seo_current();
+    $texts = $article ?? seo_texts($saved, $page, $lang);
     $hidden = !seo_is_live() || !empty($texts['hidden']);
 
-    $tags = [
-        '<meta name="description" content="' . $e($texts['description'] ?? $fallbackDescription) . '">',
-        '<meta name="robots" content="' . ($hidden ? 'noindex,follow' : 'index,follow,max-image-preview:large') . '">',
+    $meta = [
+        'description' => $texts['description'] ?? $fallbackDescription,
+        'robots' => $hidden ? 'noindex,follow' : 'index,follow,max-image-preview:large',
+        'google-site-verification' => seo_setting($saved, 'google_verification'),
+        'msvalidate.01' => seo_setting($saved, 'bing_verification'),
     ];
-    foreach (['google-site-verification' => 'google_verification', 'msvalidate.01' => 'bing_verification'] as $tag => $name) {
-        if (($code = seo_setting($saved, $name)) !== '') {
-            $tags[] = "<meta name=\"$tag\" content=\"" . $e($code) . '">';
-        }
-    }
+    $links = '';
+
+    // Not for a missing article and pages without SEO texts
     if ($texts && (!$article || isset($article['urls']))) {
         $lang = $article['lang'] ?? $lang;
-        $url = $article['urls'][$lang] ?? seo_url($page, $lang);
+        $urls = $article['urls'] ?? seo_urls($saved, $page);
+        $url = $urls[$lang] ?? seo_url($page, $lang);
         if (!$hidden) {
-            $tags[] = "<link rel=\"canonical\" href=\"$url\">";
-            $urls = $article['urls'] ?? [];
-            foreach (array_keys(seo_defaults()[$page] ?? []) as $language) {
-                if (!seo_texts($saved, $page, $language)['hidden']) {
-                    $urls[$language] = seo_url($page, $language);
-                }
-            }
+            $links .= "    <link rel=\"canonical\" href=\"$url\">\n";
             if (count($urls) > 1) {
                 foreach ($urls + ['x-default' => $urls['cs']] as $language => $alternate) {
-                    $tags[] = "<link rel=\"alternate\" hreflang=\"$language\" href=\"$alternate\">";
+                    $links .= "    <link rel=\"alternate\" hreflang=\"$language\" href=\"$alternate\">\n";
                 }
             }
         }
-        $share = [
+        $image = seo_setting($saved, 'share_image');
+        $meta += [
             'og:type' => $article ? 'article' : 'website',
             'og:site_name' => 'IDS Advisory',
             'og:locale' => $lang === 'en' ? 'en_US' : 'cs_CZ',
             'og:title' => $texts['title'],
             'og:description' => $texts['description'],
             'og:url' => $url,
+            'og:image' => ($article['image'] ?? '') ?: ($image !== '' ? SITE_URL . $image : ''),
+            'twitter:card' => 'summary',
         ];
-        if (!empty($article['image'])) {
-            $share['og:image'] = $article['image'];
-        } elseif (($image = seo_setting($saved, 'share_image')) !== '') {
-            $share['og:image'] = SITE_URL . $image;
-        }
-        foreach ($share as $property => $content) {
-            $tags[] = "<meta property=\"$property\" content=\"" . $e($content) . '">';
-        }
-        $tags[] = '<meta name="twitter:card" content="summary">';
     }
-    return '    ' . implode("\n    ", $tags) . "\n";
+
+    $html = '';
+    foreach (array_filter($meta, fn($content) => $content !== '') as $name => $content) {
+        $attribute = str_starts_with($name, 'og:') ? 'property' : 'name';
+        $html .= "    <meta $attribute=\"$name\" content=\"" . $e($content) . "\">\n";
+    }
+    return $html . $links;
 }

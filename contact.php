@@ -100,24 +100,24 @@ include_once 'php/common.php';
 								<div class="address">
 									<h4><?php echo $lang['CONTACT_LABEL']; ?></h4>
 									<div class="separator" style="height:7px;"></div>                  
-									<p><span class="text_subtitle_2"><?php echo $lang['CONTACT_COMPANY']; ?>:</span> IDS Advisory s.r.o.</p>
-									<p><span class="text_subtitle_2"><?php echo $lang['CONTACT_ADDRESS']; ?>:</span> Otiskova 2823/30, Líšeň, 628 00 Brno</p>
+									<?php echo contact_line($lang['CONTACT_COMPANY'], contact('company')); ?>
+									<?php echo contact_line($lang['CONTACT_ADDRESS'], contact_join(', ', contact('street'), contact('district'), contact_join(' ', contact('zip'), contact('city')))); ?>
 									<div class="separator" style="height:14px;"></div>
-                  
-									<p><span class="text_subtitle_2"> <?php echo $lang['CONTACT_IDENTIFICATION']; ?>:</span> 01428861</p>
-									<p><span class="text_subtitle_2"> <?php echo $lang['CONTACT_TAXIDENTIFICATION']; ?>:</span> CZ01428861</p>
-									<p><span class="text_subtitle_2"> <?php echo $lang['CONTACT_DUNS']; ?>:</span> 361297035</p>
-									<p><span class="text_subtitle_2"> <?php echo $lang['CONTACT_DATABOX']; ?>:</span> mr8rw2y</p>
+
+									<?php echo contact_line($lang['CONTACT_IDENTIFICATION'], contact('company_id')); ?>
+									<?php echo contact_line($lang['CONTACT_TAXIDENTIFICATION'], contact('vat_id')); ?>
+									<?php echo contact_line($lang['CONTACT_DUNS'], contact('duns')); ?>
+									<?php echo contact_line($lang['CONTACT_DATABOX'], contact('databox')); ?>
 									<div class="separator" style="height:7px;"></div>
-								    <p style="font-size: 12px;"><?php echo $lang['CONTACT_​​FILE']; ?></p>
-									
-								    <div class="separator" style="height:14px;"></div>
-                  
-									<p><span class="text_subtitle_2"><?php echo $lang['CONTACT_BANK']; ?>:</span> Raiffeisenbank a.s.</p>
-								    <p><span class="text_subtitle_2"><?php echo $lang['CONTACT_ACCOUNT']; ?>:</span> 7451254001/5500</p>  
-									<?php echo $lang['IBAN']; ?>
-									<?php echo $lang['SWIFT']; ?>
-									
+									<p style="font-size: 12px;"><?php echo htmlspecialchars(contact(($lang['HTML_LANG'] ?? 'cs') === 'en' ? 'register_en' : 'register_cs')); ?></p>
+
+									<div class="separator" style="height:14px;"></div>
+
+									<?php echo contact_line($lang['CONTACT_BANK'], contact('bank')); ?>
+									<?php echo contact_line($lang['CONTACT_ACCOUNT'], contact('account')); ?>
+									<?php echo contact_line('IBAN', contact('iban')); ?>
+									<?php echo contact_line('SWIFT', contact('swift')); ?>
+
 								    <div class="separator" style="height:28px;"></div>
 									<!-- RV comment out offices
 									<h4><?php echo $lang['CONTACT_PRAGUE']; ?></h4>
@@ -135,22 +135,18 @@ include_once 'php/common.php';
 									<div class="separator" style="height:14px;"></div>                                   
 									-->
 
-									<p><span class="text_subtitle_2">M:</span> +420 774 175 446</p>
-							  	    <p><span class="text_subtitle_2">E:</span> 
-									<span id="e547905643">[javascript protected email address]</span><script type="text/javascript">/*<![CDATA[*/eval("var a=\"OZB6QUp+zoAxVKa7.u_CvJ4DeHS5wbyRhYk98nrWq-ls01TPEXjg2LicGI@mtfNM3Fd\";var b=a.split(\"\").sort().join(\"\");var c=\"XiTcKX0m-Bsd\";var d=\"\";for(var e=0;e<c.length;e++)d+=b.charAt(a.indexOf(c.charAt(e)));document.getElementById(\"e547905643\").innerHTML=\"<a href=\\\"mailto:\"+d+\"\\\">\"+d+\"</a>\"")/*]]>*/</script>
-								    </p>
-								    <p><span class="text_subtitle_2">E:</span> 
-									<span id="e528316466">[javascript protected email address]</span><script type="text/javascript">/*<![CDATA[*/eval("var a=\"KbBGU_iLINhyCXTwFaxOS3pPHDYdE1@gvz7-AQrk09jo8nZ+mR6fs.J4quW5MVtlec2\";var b=a.split(\"\").sort().join(\"\");var c=\"5Vqq4WMXR859Bo2\";var d=\"\";for(var e=0;e<c.length;e++)d+=b.charAt(a.indexOf(c.charAt(e)));document.getElementById(\"e528316466\").innerHTML=\"<a href=\\\"mailto:\"+d+\"\\\">\"+d+\"</a>\"")/*]]>*/</script>
-								    </p>
+									<?php echo contact_line('M', contact('phone')); ?>
+									<?php foreach (array_filter([contact('email'), contact('email2')]) as $email): ?>
+									<p><span class="text_subtitle_2">E:</span> <?php echo email_html($email); ?></p>
+									<?php endforeach; ?>
 								    <p><span class="text_subtitle_2">W:</span> <a href="http://www.idsa.cz" target="_blank">www.idsa.cz</a></p>
 								  
-								    <div class="separator" style="height:14px;"></div>
-								    <p><span class="text_subtitle_2"><?php echo $lang['CONTACT_QR']; ?></span></p>
-                 
-                  
-                  <p>&nbsp;</p>
-                  <!--QR from http://zxing.appspot.com/generator/ -->
-                  <div class="image_carousel"><img src="images/qr.png" alt="QR kód IDS Advisory"/></div>
+									<?php if (contact('qr_image') !== ''): ?>
+									<div class="separator" style="height:14px;"></div>
+									<p><span class="text_subtitle_2"><?php echo $lang['CONTACT_QR']; ?></span></p>
+									<p>&nbsp;</p>
+									<div class="image_carousel"><img src="<?php echo htmlspecialchars(contact('qr_image')); ?>" alt="QR kód IDS Advisory"/></div>
+									<?php endif; ?>
                    <div class="line_2" style="margin:32px 0px 35px;"></div>
               	</div>
 					</div>	
@@ -168,7 +164,7 @@ include_once 'php/common.php';
 										<div class="field"><input type="text" name="email" class="req"></div>
 										
 										<p class="label"><?php echo $lang['CONTACT_SENDUS_SUBJECT']; ?> </p>
-										<div class="field"><input name="subject" type="text" placeholder="<?php echo $_GET['subject'];?>"></div>
+										<div class="field"><input name="subject" type="text" placeholder="<?php echo htmlspecialchars(is_string($_GET['subject'] ?? null) ? $_GET['subject'] : ''); ?>"></div>
 										
 										<p class="label"><?php echo $lang['CONTACT_SENDUS_MESSAGE']; ?>  <span><?php echo $lang['CONTACT_SENDUS_REQUIRED']; ?></span></p>
 										<div class="textarea"><textarea name="message" cols="1" rows="1" class="req"></textarea></div>
