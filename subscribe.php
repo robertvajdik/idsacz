@@ -39,17 +39,18 @@ function request_subscription(mysqli $conn, string $email, string $lang, string 
     $stmt->execute();
 
     $url = site_url() . '/subscribe.php?token=' . $token;
+    $privacy = site_url() . '/privacy.php?lang=' . $lang;
     try {
         $mail = newsletter_mailer();
         $mail->addAddress($email);
         if ($lang === 'en') {
             $mail->Subject = 'Confirm your subscription to IDS Advisory news';
             $mail->Body = "Hello,\n\nplease confirm that you want to receive news from IDS Advisory at this address:\n\n$url\n\n"
-                . "The link is valid for " . REQUEST_VALID_DAYS . " days. If you did not ask for this, ignore this e-mail and we will not write again.\n\nIDS Advisory s.r.o.\n";
+                . "The link is valid for " . REQUEST_VALID_DAYS . " days. If you did not ask for this, ignore this e-mail and we will not write again.\n\nHow we protect your personal data: $privacy\n\nIDS Advisory s.r.o.\n";
         } else {
             $mail->Subject = 'Potvrďte odběr novinek IDS Advisory';
             $mail->Body = "Dobrý den,\n\npotvrďte prosím, že chcete na tuto adresu dostávat novinky IDS Advisory:\n\n$url\n\n"
-                . "Odkaz platí " . REQUEST_VALID_DAYS . " dní. Pokud jste o odběr nežádali, e-mail ignorujte a nic dalšího vám nepošleme.\n\nIDS Advisory s.r.o.\n";
+                . "Odkaz platí " . REQUEST_VALID_DAYS . " dní. Pokud jste o odběr nežádali, e-mail ignorujte a nic dalšího vám nepošleme.\n\nJak chráníme vaše osobní údaje: $privacy\n\nIDS Advisory s.r.o.\n";
         }
         $mail->send();
         $mail->smtpClose();
@@ -177,6 +178,10 @@ header('Cache-Control: no-store');
             <div class="card-body">
                 <p role="status" style="overflow-wrap: anywhere;"><?= htmlspecialchars($message) ?></p>
                 <?php if ($showButton): ?>
+                    <p class="form-help"><?= $en
+                        ? 'By pressing the button you agree that IDS Advisory s.r.o. will send news to this address. You can withdraw your consent at any time with the link in every e-mail.'
+                        : 'Stisknutím tlačítka souhlasíte, aby vám IDS Advisory s.r.o. na tuto adresu posílala novinky. Souhlas můžete kdykoli odvolat odkazem v každém e-mailu.' ?>
+                        <a href="<?= privacy_link($en ? 'en' : 'cs') ?>" target="_blank" rel="noopener"><?= $en ? 'Personal data protection' : 'Ochrana osobních údajů' ?></a></p>
                     <form method="post" class="form-actions">
                         <button type="submit" class="btn btn-primary"><?= $en ? 'Yes, subscribe' : 'Ano, odebírat' ?></button>
                     </form>

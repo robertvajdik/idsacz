@@ -15,7 +15,7 @@
                         <input type="email" id="newsletter_email" name="email" maxlength="254" autocomplete="email" placeholder="<?php echo $lang['NEWSLETTER_EMAIL']; ?>" required>
                         <button type="submit"><?php echo $lang['NEWSLETTER_BUTTON']; ?></button>
                         <p class="newsletter_error" role="alert" hidden><?php echo $lang['NEWSLETTER_ERROR']; ?></p>
-                        <p><?php echo $lang['NEWSLETTER_NOTE']; ?></p>
+                        <p><?php echo $lang['NEWSLETTER_NOTE']; ?> <a href="<?php echo privacy_link($lang['NEWSLETTER_LANG']); ?>"><?php echo $lang['PRIVACY_TITLE']; ?></a></p>
                     </form>
                     <?php if ($newsletterCheck): ?><script src="/layout/js/newsletter.js?v=1" defer></script><?php endif; ?>
                 </div>

@@ -40,6 +40,8 @@ function news_email(array $news, string $lang, string $unsubscribeUrl): array
         ? 'You are receiving this e-mail because you subscribed to news from IDS Advisory s.r.o.'
         : 'Tento e-mail dostáváte, protože odebíráte novinky společnosti IDS Advisory s.r.o.';
     $unsubscribe = $en ? 'Unsubscribe' : 'Odhlásit odběr';
+    $privacy = $en ? 'Personal data protection' : 'Ochrana osobních údajů';
+    $privacyUrl = site_url() . '/privacy.php?lang=' . ($en ? 'en' : 'cs');
 
     $h = 'htmlspecialchars';
     $html = '<!DOCTYPE html><html lang="' . ($en ? 'en' : 'cs') . '"><body style="margin:0;padding:24px;background:#f8fafc;font-family:Arial,sans-serif;color:#1e293b;line-height:1.6;">'
@@ -48,9 +50,9 @@ function news_email(array $news, string $lang, string $unsubscribeUrl): array
         . '<p style="margin:0 0 24px;">' . nl2br($h($body)) . '</p>'
         . '<p style="margin:0 0 32px;"><a href="' . $h($url) . '" style="color:#1e3a8a;font-weight:bold;">' . $more . '</a></p>'
         . '<p style="margin:0;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">' . $why
-        . '<br><a href="' . $h($unsubscribeUrl) . '" style="color:#64748b;">' . $unsubscribe . '</a></p>'
+        . '<br><a href="' . $h($unsubscribeUrl) . '" style="color:#64748b;">' . $unsubscribe . '</a> | <a href="' . $h($privacyUrl) . '" style="color:#64748b;">' . $privacy . '</a></p>'
         . '</div></body></html>';
-    $text = "$title\n\n$body\n\n$more: $url\n\n--\n$why\n$unsubscribe: $unsubscribeUrl\n";
+    $text = "$title\n\n$body\n\n$more: $url\n\n--\n$why\n$unsubscribe: $unsubscribeUrl\n$privacy: $privacyUrl\n";
 
     return ['subject' => $title, 'html' => $html, 'text' => $text];
 }

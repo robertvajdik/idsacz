@@ -3200,7 +3200,8 @@ $lang['NEWSLETTER_TITLE']  = 'Novinky do e-mailu';
 $lang['NEWSLETTER_EMAIL']  = 'Váš e-mail';
 $lang['NEWSLETTER_BUTTON'] = 'Odebírat';
 $lang['NEWSLETTER_ERROR']  = 'Kontrolu proti robotům se nepodařilo spustit. Povolte v prohlížeči google.com a zkuste to znovu.';
-$lang['NEWSLETTER_NOTE']   = 'E-mail použijeme jen k zasílání novinek. Odběr můžete kdykoli zrušit.';
+$lang['NEWSLETTER_NOTE']   = 'Odesláním souhlasíte se zasíláním novinek na tento e-mail. Souhlas můžete kdykoli odvolat.';
+$lang['PRIVACY_TITLE']     = 'Ochrana osobních údajů';
 
 $lang['FOOTER_COPYRIGHT1'] 			      = 'Copyright © ';
 $lang['FOOTER_COPYRIGHT2'] 			      = ' IDS Advisory | Všechna práva vyhrazena';

@@ -92,6 +92,10 @@ return [
     'carrier' => [
         'cs' => ['Kariéra: procesní konzultant | IDS Advisory', 'Hledáme talentované profesionály na pozici procesního konzultanta. Přečtěte si, koho hledáme, a pošlete nám svůj životopis.'],
     ],
+    'privacy' => [
+        'cs' => ['Osobní údaje a zasílání novinek | IDS Advisory', 'Jak IDS Advisory zachází s osobními údaji odběratelů novinek: co ukládáme, proč, jak dlouho a jaká máte práva podle GDPR.'],
+        'en' => ['Personal Data and News by E-mail | IDS Advisory', 'How IDS Advisory handles the personal data of news subscribers: what we store, why, for how long, and your rights under the GDPR.'],
+    ],
     'contact' => [
         'cs' => ['Kontakty | IDS Advisory, Brno', 'IDS Advisory s.r.o., Otiskova 2823/30, 628 00 Brno. Telefon +420 774 175 446. Fakturační údaje, datová schránka a kontaktní formulář.'],
         'en' => ['Contact | IDS Advisory, Brno', 'IDS Advisory s.r.o., Otiskova 2823/30, 628 00 Brno, Czech Republic. Phone +420 774 175 446. Billing details and contact form.'],
