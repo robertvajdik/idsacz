@@ -6,9 +6,9 @@ use PHPMailer\PHPMailer\PHPMailer;
 require_once __DIR__ . '/../php/mailer.php';
 
 require_once __DIR__ . '/../php/seo.php'; // SITE_URL, news_url()
-// Websites running this code. Each has its own database, so links that confirm or cancel
+// Addresses of the live website. Each has its own database, so links that confirm or cancel
 // a subscription must lead back to the same one.
-const SITE_HOSTS = ['www.idsa.cz', 'idsa.cz', 'www.idsa.eu', 'idsa.eu', 'idsa.basketub.cz'];
+const SITE_HOSTS = ['www.idsa.cz', 'idsa.cz', 'www.idsa.eu', 'idsa.eu'];
 // Office 365 accepts about 30 messages per minute from one mailbox.
 const SEND_BATCH_SIZE = 10;
 const EMAIL_LOGO = 'images/logo-email.png'; // PNG, mail programs do not show SVG
@@ -19,7 +19,7 @@ define('SEND_BATCH_PAUSE_SECONDS', mail_config()['smtp_auth'] === 'php' ? 180 : 
 function site_url(): string
 {
     $host = strtolower($_SERVER['HTTP_HOST'] ?? '');
-    return in_array($host, SITE_HOSTS, true) ? "https://$host" : SITE_URL;
+    return SHORT_URLS && in_array($host, SITE_HOSTS, true) ? "https://$host" : SITE_URL;
 }
 
 function newsletter_mailer(): PHPMailer

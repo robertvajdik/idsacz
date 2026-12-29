@@ -81,6 +81,12 @@ function clean_line($value): ?string
     return trim(preg_replace('/\s+/u', ' ', $value));
 }
 
+/** Address of a picture such as /images/photo.jpg for the admin pages. The website can be in a folder. */
+function image_src(string $path): string
+{
+    return preg_match('~^/(?!/)~', $path) ? "..$path" : $path;
+}
+
 function csrf_field(): string
 {
     return '<input type="hidden" name="csrf" value="' . csrf_token() . '">';
@@ -111,7 +117,7 @@ function news_row(array $row): void
     ?>
     <li class="row">
         <?php if ($row['image_path']): ?>
-            <img class="thumb" src="<?= htmlspecialchars($row['image_path']) ?>" alt="" loading="lazy" onerror="this.remove()">
+            <img class="thumb" src="<?= htmlspecialchars(image_src($row['image_path'])) ?>" alt="" loading="lazy" onerror="this.remove()">
         <?php endif; ?>
         <div class="row-main">
             <div class="titles">

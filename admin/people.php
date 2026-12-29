@@ -49,7 +49,7 @@ admin_header('People', 'people', $error, '<a class="btn btn-primary" href="peopl
                 <?php foreach ($people as $i => $person): ?>
                     <li class="row">
                         <?php if ($person['image_path']): ?>
-                            <img class="thumb portrait" src="<?= $h($person['image_path']) ?>" alt="" loading="lazy" onerror="this.remove()">
+                            <img class="thumb portrait" src="<?= $h(image_src($person['image_path'])) ?>" alt="" loading="lazy" onerror="this.remove()">
                         <?php endif; ?>
                         <div class="row-main">
                             <strong><?= $h($person['name']) ?></strong>

@@ -29,8 +29,9 @@ db/idsacz.sql      database: all tables and the first content
 The only file with settings. It contains passwords, so never send it to
 anybody and never publish it. Each server needs its own values.
 
-site_url               address of the test website
-                       (www.idsa.cz always uses its own address)
+site_url               address of the website, also with a folder such as
+                       https://idsa.cz/novy (the live website in the main
+                       folder always uses https://www.idsa.cz)
 db_...                 login to the database
 smtp_auth              how to send e-mails:
                          php        PHP function mail()

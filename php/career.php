@@ -20,6 +20,6 @@ function career_guard(): void
     }
     $lang = ($GLOBALS['lang']['HTML_LANG'] ?? 'cs') === 'en' ? 'en' : 'cs';
     // Temporary (302), because the career can be shown again
-    header('Location: ' . (seo_is_live() ? seo_url('people', $lang) : "/people.php?lang=$lang"));
+    header('Location: ' . (seo_is_live() ? seo_url('people', $lang) : SITE_PATH . "/people.php?lang=$lang"));
     exit;
 }

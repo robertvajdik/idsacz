@@ -117,7 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const update = () => {
             const src = file.files[0] ? URL.createObjectURL(file.files[0]) : path.value.trim();
             preview.hidden = !src;
-            if (src) preview.src = src;
+            // /images/photo.jpg starts in the folder of the website, which is above the admin
+            if (src) preview.src = /^\/(?!\/)/.test(src) ? '..' + src : src;
         };
         preview.addEventListener('error', () => { preview.hidden = true; });
         path.addEventListener('change', update);

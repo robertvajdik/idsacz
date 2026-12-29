@@ -45,7 +45,9 @@ function db_error_page(Throwable $e): void
         header('Cache-Control: no-store');
     }
     if (basename(dirname($_SERVER['SCRIPT_NAME'] ?? '')) !== 'admin') {
-        readfile(__DIR__ . '/../500.html');
+        // The website can be in a folder
+        $folder = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+        echo preg_replace('~((?:href|src)=")/(?!/)~', '$1' . $folder . '/', file_get_contents(__DIR__ . '/../500.html'));
         exit;
     }
     require_once __DIR__ . '/../admin/layout.php';

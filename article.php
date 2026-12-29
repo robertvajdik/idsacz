@@ -42,7 +42,7 @@ if (!$urls) {
 
 $other = $language === 'en' ? 'cs' : 'en';
 $otherLanguage = isset($urls[$other]) ? news_link($article, $other) : $lang['MENU_LINK_HOMEPAGE_EN'];
-$newsPage = seo_is_live() ? seo_url('news', $language) : "/news.php?lang=$language";
+$newsPage = seo_is_live() ? seo_url('news', $language) : SITE_PATH . "/news.php?lang=$language";
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo $lang['HTML_LANG'] ?? 'cs'; ?>">

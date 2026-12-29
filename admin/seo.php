@@ -123,7 +123,7 @@ foreach ($pages as $key => $languages) {
 
 admin_header('SEO', 'seo');
 ?>
-<?php if (!in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), SEO_LIVE_HOSTS, true)): ?>
+<?php if (!seo_is_live()): ?>
     <div class="alert">This is a test address, so all its pages are hidden from search engines. On www.idsa.cz they are visible.</div>
 <?php endif; ?>
 <section class="card">

@@ -2,8 +2,8 @@
 // All settings of the website: database, mail and Google reCAPTCHA.
 // Contains passwords. After changing the mail, check it in the admin under "Settings", "Mail test".
 return [
-    // Address of the website, without / at the end. Links, e-mails and shared pictures lead there.
-    // Not used on www.idsa.cz and the other live addresses, they always use https://www.idsa.cz
+    // Address of the website, also with a folder: https://idsa.cz/novy. All links, e-mails and shared pictures lead there.
+    // The live website in the main folder of www.idsa.cz always uses https://www.idsa.cz
     'site_url'          => 'https://idsa.basketub.cz',
 
     // Database. For the other server, switch the // marks between the two groups

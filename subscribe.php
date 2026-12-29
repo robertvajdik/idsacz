@@ -156,10 +156,11 @@ if (isset($_GET['token'])) {
         }
     }
 } else {
-    header('Location: /');
+    header('Location: ' . SITE_PATH . '/');
     exit;
 }
 
+$home = SHORT_URLS ? ($en ? '/en/' : '/cs/') : seo_url('index', $en ? 'en' : 'cs');
 http_response_code($status);
 header('Cache-Control: no-store');
 ?>
@@ -171,11 +172,11 @@ header('Cache-Control: no-store');
     <meta name="robots" content="noindex">
     <meta name="referrer" content="no-referrer">
     <title><?= $en ? 'News subscription' : 'Odběr novinek' ?> | IDS Advisory</title>
-    <link rel="stylesheet" href="/admin/idsa-styles.css">
+    <link rel="stylesheet" href="admin/idsa-styles.css">
 </head>
 <body>
     <main class="main-container" style="max-width: 560px;">
-        <a href="/<?= $en ? 'en' : 'cs' ?>/"><img class="login-logo" src="/images/logo.svg" alt="IDS Advisory"></a>
+        <a href="<?= $home ?>"><img class="login-logo" src="images/logo.svg" alt="IDS Advisory"></a>
         <div class="card">
             <div class="card-header"><h1 class="card-title"><?= $en ? 'News from IDS Advisory' : 'Novinky IDS Advisory' ?></h1></div>
             <div class="card-body">
@@ -189,7 +190,7 @@ header('Cache-Control: no-store');
                         <button type="submit" class="btn btn-primary"><?= $en ? 'Yes, subscribe' : 'Ano, odebírat' ?></button>
                     </form>
                 <?php else: ?>
-                    <p class="form-actions"><a class="btn" href="/<?= $en ? 'en' : 'cs' ?>/"><?= $en ? 'Back to the website' : 'Zpět na web' ?></a></p>
+                    <p class="form-actions"><a class="btn" href="<?= $home ?>"><?= $en ? 'Back to the website' : 'Zpět na web' ?></a></p>
                 <?php endif; ?>
             </div>
         </div>

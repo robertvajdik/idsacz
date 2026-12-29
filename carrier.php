@@ -2,7 +2,7 @@
 include_once 'php/common.php';
 $language = ($lang['HTML_LANG'] ?? 'cs') === 'en' ? 'en' : 'cs';
 $other = $language === 'en' ? 'cs' : 'en';
-$otherLanguage = seo_is_live() ? seo_url('carrier', $other) : "/carrier.php?lang=$other";
+$otherLanguage = seo_is_live() ? seo_url('carrier', $other) : SITE_PATH . "/carrier.php?lang=$other";
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo $lang['HTML_LANG'] ?? 'cs'; ?>">

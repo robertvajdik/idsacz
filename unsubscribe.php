@@ -40,7 +40,7 @@ if (!$subscriber) {
     <meta name="robots" content="noindex">
     <meta name="referrer" content="no-referrer">
     <title><?= $en ? 'Unsubscribe' : 'Odhlášení odběru' ?> | IDS Advisory</title>
-    <link rel="stylesheet" href="/admin/idsa-styles.css">
+    <link rel="stylesheet" href="admin/idsa-styles.css">
 </head>
 <body>
     <main class="main-container" style="max-width: 560px;">

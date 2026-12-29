@@ -7,10 +7,9 @@ require_once __DIR__ . '/db.php';
 // Any other address, such as the test website, asks search engines to stay away
 const SEO_LIVE_HOSTS = ['www.idsa.cz', 'idsa.cz', 'www.idsa.eu', 'idsa.eu'];
 
-// Without a host name (cron) it is the live website
-define('SITE_URL', seo_is_live() || empty($_SERVER['HTTP_HOST'])
-    ? 'https://www.idsa.cz'
-    : rtrim((require __DIR__ . '/config.php')['site_url'] ?? 'https://www.idsa.cz', '/'));
+define('SITE_URL', site_address((string)((require __DIR__ . '/config.php')['site_url'] ?? '')));
+// Folder of the website, for example /novy, or empty. Put it before links such as /people.php
+define('SITE_PATH', rtrim((string)parse_url(SITE_URL, PHP_URL_PATH), '/'));
 // Only the live website has the short addresses such as /cs/services
 define('SHORT_URLS', SITE_URL === 'https://www.idsa.cz');
 
@@ -34,6 +33,23 @@ const SEO_SETTINGS = [
     'google_analytics_id' => 'G-HDV6SNMBWJ',
     'google_ads_id' => 'AW-969277407',
 ];
+
+/**
+ * Address of the website without / at the end: site_url from config.php. The live website itself always uses
+ * https://www.idsa.cz, but a copy in a folder of it (https://idsa.cz/novy) uses its own address.
+ */
+function site_address(string $configured): string
+{
+    $configured = rtrim(trim($configured), '/');
+    $configuredHost = strtolower((string)parse_url($configured, PHP_URL_HOST));
+    $folder = (string)parse_url($configured, PHP_URL_PATH);
+    // Without a host name (cron) it is the live website too
+    $onLiveHost = seo_live_host() || empty($_SERVER['HTTP_HOST']);
+    if ($configured === '' || ($onLiveHost && !(in_array($configuredHost, SEO_LIVE_HOSTS, true) && $folder !== ''))) {
+        return 'https://www.idsa.cz';
+    }
+    return $configured;
+}
 
 /** page => language => [title, description] */
 function seo_defaults(): array
@@ -141,9 +157,13 @@ function site_links(string $html): string
     return preg_replace_callback('~<div id="(?:faq_)?filter".*?</ul>(*SKIP)(*FAIL)|<[a-z][^>]*>~is', function ($tag) use ($address, $current) {
         $tag = preg_replace_callback(
             '~https?://(?:www\.)?idsa\.(cz|eu)(?![\w.-])(/[^\s"\'<>&]*)?~i',
-            fn($m) => $address($m[2] ?? '/', $m[1] === 'eu' ? 'en' : 'cs') ?: $m[0], // files that are not here, such as /download, stay on www.idsa.cz
+            fn($m) => strpos($m[0] . '/', SITE_URL . '/') === 0 ? $m[0] : ($address($m[2] ?? '/', $m[1] === 'eu' ? 'en' : 'cs') ?: $m[0]), // files that are not here, such as /download, stay on www.idsa.cz
             $tag[0]
         );
+        if (SITE_PATH !== '') {
+            // Links such as src="/images/photo.jpg" start in the folder of the website
+            $tag = preg_replace('~(\s(?:href|src|action)=["\'])/(?!/|' . preg_quote(ltrim(SITE_PATH, '/'), '~') . '(?:/|["\']))~i', '$1' . SITE_PATH . '/', $tag);
+        }
         // Links such as href="cybersecurity", which need the short addresses too
         return preg_replace_callback(
             '~(\shref=")([a-z][\w-]*(?:\.html)?(?:#[^"]*)?)(?=")~i',
@@ -187,7 +207,7 @@ function news_url(array $article, string $lang): string
 /** Link on the page itself. The test website does not have the short /cs/ and /en/ addresses. */
 function news_link(array $article, string $lang): string
 {
-    return seo_is_live() ? news_url($article, $lang) : "/article.php?lang=$lang&id=" . news_slug($article, $lang);
+    return seo_is_live() ? news_url($article, $lang) : SITE_PATH . "/article.php?lang=$lang&id=" . news_slug($article, $lang);
 }
 
 /** Languages the article is written in: language => address. */
@@ -224,9 +244,16 @@ function seo_article(?array $article = null): ?array
 /** Link to the page about personal data. */
 function privacy_link(string $lang): string
 {
-    return seo_is_live() ? seo_url('privacy', $lang) : "/privacy.php?lang=$lang";
+    return seo_is_live() ? seo_url('privacy', $lang) : SITE_PATH . "/privacy.php?lang=$lang";
 }
+
+/** The real website, not a test address or a copy in a folder. Others are hidden from search engines. */
 function seo_is_live(): bool
+{
+    return SHORT_URLS && seo_live_host();
+}
+
+function seo_live_host(): bool
 {
     return in_array(strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]), SEO_LIVE_HOSTS, true);
 }
