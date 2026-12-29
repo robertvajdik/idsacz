@@ -121,9 +121,13 @@ admin_header('Mail test', 'mail_test', $error);
     <div class="card">
         <div class="card-header"><h2 class="card-title">Mail settings</h2></div>
         <div class="card-body">
+            <?php if ($config['smtp_auth'] === 'php'): ?>
+            <p>Sent with the PHP function mail(), without a mail server login</p>
+            <?php else: ?>
             <p>Server: <?= htmlspecialchars("{$config['smtp_host']}, port {$config['smtp_port']}") ?></p>
             <p>Login method: <?= htmlspecialchars(['password' => 'password', 'microsoft' => 'Microsoft OAuth', 'none' => 'no login'][$config['smtp_auth']] ?? $config['smtp_auth']) ?></p>
             <p>Mailbox: <?= htmlspecialchars($config['smtp_username']) ?></p>
+            <?php endif; ?>
             <p>Sender: <?= htmlspecialchars($config['mail_from']) ?></p>
             <p class="form-help">Change them in the file php/config.php on the server.</p>
         </div>

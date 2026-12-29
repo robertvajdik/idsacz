@@ -4,16 +4,14 @@ $config = require 'config.php';
 use PHPMailer\PHPMailer\Exception;
 
 require 'mailer.php';
+require __DIR__ . '/../adm/recaptcha.php';
 
-$recaptchaSecret = $config['recaptcha_secret'];
-$recaptchaResponse = $_POST['recaptcha_token'] ?? '';
-
-// Ověření reCAPTCHA v3
-$verifyResponse = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret={$recaptchaSecret}&response={$recaptchaResponse}");
-$responseData = json_decode($verifyResponse);
-
-if (!$responseData->success || $responseData->score < 0.5 || $responseData->action !== 'submit') {
-    echo 'Ověření reCAPTCHA selhalo. Zkuste to prosím znovu.';
+// Ověření reCAPTCHA v3, klíče a vypínač recaptcha_contact jsou v config.php
+$recaptcha = recaptcha_config('recaptcha_contact');
+$problem = $recaptcha ? recaptcha_check($recaptcha['secret'], $_POST['recaptcha_token'] ?? '', 'submit', 0.5) : '';
+if ($problem !== '') {
+    error_log("Formulář: reCAPTCHA $problem");
+    echo 'Ověření reCAPTCHA selhalo. Zkuste to prosím znovu. / The robot check failed, please try again.';
     exit;
 }
 
@@ -34,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     try {
         $mail = create_mailer(); // nastavení je v config.php
         $mail->setFrom($mail->From, 'Webový formulář');
-        $mail->addAddress('info@idsa.cz');
+        $mail->addAddress($config['contact_form_to'] ?? 'info@idsa.cz');
         $mail->addReplyTo($email, $name);
 
         $mail->isHTML(false);

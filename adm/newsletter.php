@@ -11,7 +11,8 @@ require_once __DIR__ . '/../php/seo.php'; // SITE_URL, news_url()
 const SITE_HOSTS = ['www.idsa.cz', 'idsa.cz', 'www.idsa.eu', 'idsa.eu', 'idsa.basketub.cz'];
 // Office 365 accepts about 30 messages per minute from one mailbox.
 const SEND_BATCH_SIZE = 10;
-const SEND_BATCH_PAUSE_SECONDS = 20;
+// With the PHP function mail() Český hosting recommends at most 200 messages per hour.
+define('SEND_BATCH_PAUSE_SECONDS', mail_config()['smtp_auth'] === 'php' ? 180 : 20);
 
 /** Address of the website in use. Unknown host names are ignored, visitors can forge them. */
 function site_url(): string
@@ -95,7 +96,9 @@ function send_news_batch(mysqli $conn, array $news): void
     }
 
     $mail = newsletter_mailer();
-    $mail->smtpConnect();
+    if ($mail->Mailer === 'smtp') {
+        $mail->smtpConnect();
+    }
     $log = $conn->prepare('INSERT INTO news_deliveries (news_id, subscriber_id, error) VALUES (?, ?, ?)');
 
     foreach ($recipients as $recipient) {

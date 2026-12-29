@@ -4,10 +4,19 @@ use PHPMailer\PHPMailer\Exception as MailException;
 use PHPMailer\PHPMailer\OAuthTokenProvider;
 use PHPMailer\PHPMailer\PHPMailer;
 
-require_once __DIR__ . '/phpmailer/src/exception.php';
-require_once __DIR__ . '/phpmailer/src/oauthtokenprovider.php';
-require_once __DIR__ . '/phpmailer/src/phpmailer.php';
-require_once __DIR__ . '/phpmailer/src/smtp.php';
+// Some upload programs change file names to lower case, so both ways of writing them are accepted
+foreach (['Exception', 'OAuthTokenProvider', 'PHPMailer', 'SMTP'] as $class) {
+    $found = array_filter([
+        __DIR__ . "/phpmailer/src/$class.php",
+        __DIR__ . '/phpmailer/src/' . strtolower($class) . '.php',
+        __DIR__ . "/PHPMailer/src/$class.php",
+    ], 'is_file');
+    if (!$found) {
+        http_response_code(500);
+        exit("E-mail does not work: the file php/phpmailer/src/$class.php is missing on this server.");
+    }
+    require_once reset($found);
+}
 
 const MICROSOFT_LOGIN_URL = 'https://login.microsoftonline.com';
 
@@ -36,9 +45,10 @@ function mail_config_error(array $config): string
         'password' => ['smtp_username', 'smtp_password'],
         'microsoft' => ['smtp_username', 'microsoft_tenant_id', 'microsoft_client_id', 'microsoft_client_secret'],
         'none' => [],
+        'php' => ['mail_from'],
     ];
     if (!isset($required[$config['smtp_auth']])) {
-        return "In php/config.php, smtp_auth must be 'password', 'microsoft' or 'none'.";
+        return "In php/config.php, smtp_auth must be 'php', 'password', 'microsoft' or 'none'.";
     }
     $missing = array_filter($required[$config['smtp_auth']], fn($key) => trim((string)$config[$key]) === '');
     return $missing ? 'Missing in php/config.php: ' . implode(', ', $missing) . '.' : '';
@@ -52,6 +62,12 @@ function create_mailer(): PHPMailer
         throw new MailException($error);
     }
     $mail = new PHPMailer(true);
+    $mail->CharSet = 'UTF-8';
+    $mail->setFrom($config['mail_from'], $config['mail_from_name']);
+    if ($config['smtp_auth'] === 'php') {
+        $mail->isMail();
+        return $mail;
+    }
     $mail->isSMTP();
     $mail->Host = $config['smtp_host'];
     $mail->Port = (int)$config['smtp_port'];
@@ -65,8 +81,6 @@ function create_mailer(): PHPMailer
         $mail->Password = $config['smtp_password'];
     }
     $mail->Timeout = 20;
-    $mail->CharSet = 'UTF-8';
-    $mail->setFrom($config['mail_from'], $config['mail_from_name']);
     return $mail;
 }
 

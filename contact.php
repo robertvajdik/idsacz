@@ -11,14 +11,31 @@ include_once 'php/common.php';
       include_once 'php/head.php';
     ?>
 
-	<script src="https://www.google.com/recaptcha/api.js?render=6LegBq4oAAAAAJa1uBoVIHb4PQ-Wr0b2q9-AvivK"></script>
+	<?php require_once 'adm/recaptcha.php'; $contactCheck = recaptcha_config('recaptcha_contact'); ?>
+	<?php if ($contactCheck): ?>
+	<script src="<?php echo RECAPTCHA_SCRIPT_URL . '?render=' . rawurlencode($contactCheck['site_key']); ?>"></script>
 	<script>
-	grecaptcha.ready(function() {
-		grecaptcha.execute('6LegBq4oAAAAAJa1uBoVIHb4PQ-Wr0b2q9-AvivK', {action: 'submit'}).then(function(token) {
-			document.getElementById('recaptchaToken').value = token;
+	// The check runs when the form is sent, because its result is valid for two minutes only
+	document.addEventListener('DOMContentLoaded', function() {
+		var form = document.getElementById('contact_form');
+		form.addEventListener('submit', function(e) {
+			e.preventDefault();
+			var send = function(token) {
+				document.getElementById('recaptchaToken').value = token || '';
+				form.submit();
+			};
+			if (!window.grecaptcha) return send();
+			grecaptcha.ready(function() {
+				try {
+					grecaptcha.execute(<?php echo json_encode($contactCheck['site_key']); ?>, {action: 'submit'}).then(send, function() { send(); });
+				} catch (error) {
+					send();
+				}
+			});
 		});
 	});
 	</script>
+	<?php endif; ?>
 	
 </head>
 
@@ -124,7 +141,7 @@ include_once 'php/common.php';
 					    <h4><?php echo $lang['CONTACT_SENDUS_LABEL']; ?></h4>  
 
 								<div class="form">
-									<form id="contact_form" method="post" action="https://www.idsa.cz/php/contact_form.php" >   <!-- echo $lang['CONTACT_FORM']; ?> -->
+									<form id="contact_form" method="post" action="/php/contact_form.php" >   <!-- echo $lang['CONTACT_FORM']; ?> -->
 							     
 										<p class="label"><?php echo $lang['CONTACT_NAME']; ?> <span><?php echo $lang['CONTACT_SENDUS_REQUIRED']; ?></span></p>
 										<div class="field"><input type="text" name="name" class="req"></div>
