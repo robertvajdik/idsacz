@@ -4,10 +4,10 @@ use PHPMailer\PHPMailer\Exception as MailException;
 use PHPMailer\PHPMailer\OAuthTokenProvider;
 use PHPMailer\PHPMailer\PHPMailer;
 
-require_once __DIR__ . '/PHPMailer/src/Exception.php';
-require_once __DIR__ . '/PHPMailer/src/OAuthTokenProvider.php';
-require_once __DIR__ . '/PHPMailer/src/PHPMailer.php';
-require_once __DIR__ . '/PHPMailer/src/SMTP.php';
+require_once __DIR__ . '/phpmailer/src/exception.php';
+require_once __DIR__ . '/phpmailer/src/oauthtokenprovider.php';
+require_once __DIR__ . '/phpmailer/src/phpmailer.php';
+require_once __DIR__ . '/phpmailer/src/smtp.php';
 
 const MICROSOFT_LOGIN_URL = 'https://login.microsoftonline.com';
 
