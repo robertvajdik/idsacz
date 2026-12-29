@@ -278,8 +278,8 @@ chosen link or button. -->
 									<div class="icon"><img src="images/icons/idsa/procesni-poradenstvi.png" alt="" height="40" width=""></div>-->
                 </div>
                 <div class="description">
-                  <h1><span><a href="<?php echo $lang['HOMEPAGE_CHOISE1_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE1_HEADER']; ?></a></span></h1>
-                  <h2><span><a href="<?php echo $lang['HOMEPAGE_CHOISE1_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE1_HEADER_DESC']; ?></a></span></h2>
+                  <h2 class="like_h1"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE1_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE1_HEADER']; ?></a></span></h2>
+                  <h3 class="like_h2"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE1_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE1_HEADER_DESC']; ?></a></span></h3>
                   <p class="tags"><?php echo $lang['HOMEPAGE_CHOISE1_TEXT']; ?><a onclick="goog_report_conversion_bpm_0 (&#39;<?php echo $lang['HOMEPAGE_CHOISE1_LINK_MORE']; ?>&#39;)" href="<?php echo $lang['HOMEPAGE_CHOISE1_LINK_MORE']; ?>"><?php echo $lang['TITLE_MORE']; ?></a></p>
                 </div>
               </div>
@@ -289,8 +289,8 @@ chosen link or button. -->
                   <img src="images/icons/icon_aris_big.svg" alt="ARIS" onerror="this.src='images/icons/icon_aris_big.png'; this.onerror=null;">
                 </div>
                 <div class="description">
-                  <h1><span><a href="<?php echo $lang['HOMEPAGE_CHOISE2_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE2_HEADER']; ?></a></span></h1>
-                  <h2><span><a href="<?php echo $lang['HOMEPAGE_CHOISE2_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE2_HEADER_DESC']; ?></a></span></h2>
+                  <h2 class="like_h1"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE2_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE2_HEADER']; ?></a></span></h2>
+                  <h3 class="like_h2"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE2_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE2_HEADER_DESC']; ?></a></span></h3>
                   <p class="tags"><?php echo $lang['HOMEPAGE_CHOISE2_TEXT']; ?><a onclick="goog_report_conversion_aris_0 (&#39;<?php echo $lang['HOMEPAGE_CHOISE2_LINK_MORE']; ?>&#39;)" href="<?php echo $lang['HOMEPAGE_CHOISE2_LINK_MORE']; ?>"><?php echo $lang['TITLE_MORE']; ?></a><br>&nbsp;</p>
                 </div>
               </div>
@@ -300,8 +300,8 @@ chosen link or button. -->
                   <img src="images/icons/rizeni-rizik_big.svg" alt="<?php echo ($langSuffix === '_EN') ? 'Risk Management' : 'Řízení rizik'; ?>" onerror="this.src='images/icons/rizeni-rizik_big.svg'; this.onerror=null;">
                 </div>
                 <div class="description">
-                  <h1><span><a href="<?php echo $lang['HOMEPAGE_CHOISE3_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE3_HEADER']; ?></a></span></h1>
-                  <h2><span><a href="<?php echo $lang['HOMEPAGE_CHOISE3_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE3_HEADER_DESC']; ?></a></span></h2>
+                  <h2 class="like_h1"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE3_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE3_HEADER']; ?></a></span></h2>
+                  <h3 class="like_h2"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE3_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE3_HEADER_DESC']; ?></a></span></h3>
                   <p class="tags"><?php echo $lang['HOMEPAGE_CHOISE3_TEXT']; ?><a onclick="goog_report_conversion_rizika_0 (&#39;<?php echo $lang['HOMEPAGE_CHOISE3_LINK_MORE']; ?>&#39;)" href="<?php echo $lang['HOMEPAGE_CHOISE3_LINK_MORE']; ?>"><?php echo $lang['TITLE_MORE']; ?></a> &nbsp;&nbsp;&nbsp;&nbsp;</p>
                 </div>
               </div>
@@ -311,8 +311,8 @@ chosen link or button. -->
                   <img src="images/icons/cybersecurity_big.svg" alt="<?php echo ($langSuffix === '_EN') ? 'Cybersecurity' : 'Kybernetická bezpečnost'; ?>" onerror="this.src='images/icons/cybersecurity_big.png'; this.onerror=null;">
                 </div>
                 <div class="description">
-                  <h1><span><a href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE4_HEADER']; ?></a></span></h1>
-                  <h2><span><a href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE4_HEADER_DESC']; ?></a></span></h2>
+                  <h2 class="like_h1"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE4_HEADER']; ?></a></span></h2>
+                  <h3 class="like_h2"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE4_HEADER_DESC']; ?></a></span></h3>
                   <p class="tags"><?php echo $lang['HOMEPAGE_CHOISE4_TEXT']; ?><a onclick="goog_report_conversion_gdpr_0 (&#39;<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>&#39;)" href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['TITLE_MORE']; ?></a></p> <?php echo $lang['HOMEPAGE_CHOISE4_SPACEINSERT']; ?>
                 </div>
               </div>
@@ -322,8 +322,8 @@ chosen link or button. -->
                   <img src="images/icons/gdpr_big.svg" alt="Development" onerror="this.src='images/icons/gdpr_big.png'; this.onerror=null;">
                 </div>
                 <div class="description">
-                  <h1><span><a href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE4_HEADER']; ?></a></span></h1>
-                  <h2><span><a href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE4_HEADER_DESC']; ?></a></span></h2>
+                  <h2 class="like_h1"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE4_HEADER']; ?></a></span></h2>
+                  <h3 class="like_h2"><span><a href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['HOMEPAGE_CHOISE4_HEADER_DESC']; ?></a></span></h3>
                   <p class="tags"><?php echo $lang['HOMEPAGE_CHOISE4_TEXT']; ?><a onclick="goog_report_conversion_gdpr_0 (&#39;<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>&#39;)" href="<?php echo $lang['HOMEPAGE_CHOISE4_LINK_MORE']; ?>"><?php echo $lang['TITLE_MORE']; ?></a></p> <?php echo $lang['HOMEPAGE_CHOISE4_SPACEINSERT']; ?>
                 </div>
               </div>-->
@@ -332,7 +332,7 @@ chosen link or button. -->
             <div class="clearboth"></div>
             <div class="one_half">
               <div class="separator" style="height:13px;"></div>
-              <h1><?php echo $lang['HOMEPAGE_LEFT_HEADER']; ?></h1>
+              <h2 class="like_h1"><?php echo $lang['HOMEPAGE_LEFT_HEADER']; ?></h2>
               <div class="block_home_text_1">
                 <div class="oh">
                   <div class="clearboth"></div>
@@ -357,7 +357,7 @@ chosen link or button. -->
           <div class="clearboth"></div>
 
           <div class="one_half">
-            <h1><?php echo $lang['HOMEPAGE_IMPORANTTOKNOW_HEADER']; ?></h1>
+            <h2 class="like_h1"><?php echo $lang['HOMEPAGE_IMPORANTTOKNOW_HEADER']; ?></h2>
             <div class="block_home_text_1">
               <div class="oh">
                 <div class="clearboth"></div> <?php echo $lang['HOMEPAGE_IMPORANTTOKNOW_BLOG']; ?> <div class="clearboth"></div>
@@ -367,7 +367,7 @@ chosen link or button. -->
 
           </div>
           <div class="one_half last" style="margin-left: 0px;">
-            <h1><?php echo $lang['HOMEPAGE_WHYWEDOINGTHIS_HEADER']; ?></h1>
+            <h2 class="like_h1"><?php echo $lang['HOMEPAGE_WHYWEDOINGTHIS_HEADER']; ?></h2>
             <div class="block_home_text_1">
               <div class="oh">
                 <div class="clearboth"></div> <?php echo $lang['HOMEPAGE_WHYWEDOINGTHIS_BLOG']; ?> <div class="clearboth"></div>
@@ -381,7 +381,7 @@ chosen link or button. -->
           <div class="separator" style="height:66px;"></div>
 
           <div>
-            <h1 style="display: inline;"><?php echo $lang['HOMEPAGE_NEWS']; ?></h1> <a style="margin-right: 19px;" href="<?php echo $lang['HOMEPAGE_LINK_ARCHIVE']; ?>" class="read_more"><?php  echo $lang['TITLE_NEWSARCHIVE']; ?></a>
+            <h2 class="like_h1" style="display: inline;"><?php echo $lang['HOMEPAGE_NEWS']; ?></h2> <a style="margin-right: 19px;" href="<?php echo $lang['HOMEPAGE_LINK_ARCHIVE']; ?>" class="read_more"><?php  echo $lang['TITLE_NEWSARCHIVE']; ?></a>
           </div>
 
           <div class="separator" style="height:16px;"></div>
@@ -396,7 +396,7 @@ chosen link or button. -->
                             <div class="clearboth"></div>
                             </div>
                             <div class="content">
-                            <h4><?php echo htmlspecialchars($article['message_title' . $langSuffix]); ?></h4>
+                            <h3 class="like_h4"><?php echo htmlspecialchars($article['message_title' . $langSuffix]); ?></h3>
                             <div class="line_2" style="margin:1px 0px 0px;"></div>
                                 <p> <?php echo $article['message_short' . $langSuffix]; ?></p>
                                 <div class="clearboth"></div>
@@ -416,7 +416,7 @@ chosen link or button. -->
 
           <!--our partners -->
           <div class="block_our_clients">
-            <h1 style="margin-left: 5px;"><?php echo $lang['TITLE_OURPARTNERS']; ?></h1>
+            <h2 class="like_h1" style="margin-left: 5px;"><?php echo $lang['TITLE_OURPARTNERS']; ?></h2>
             <div class="block_latest_projects_1">
               <div class="project">
                 <div class="image">

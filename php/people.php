@@ -1,5 +1,5 @@
 <?php
-// Our team: shown on people.php, edited in the admin (People). Table: db/people.sql. Needs php/common.php.
+// Our team: shown on people.php, edited in the admin (People). Table: db/idsacz.sql. Needs php/common.php.
 
 /** Everybody in the order of the page. Throws mysqli_sql_exception when the table is missing. */
 function people_read(mysqli $conn, bool $visibleOnly = false): array

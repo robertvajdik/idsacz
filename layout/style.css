@@ -208,6 +208,10 @@ h3, h3 a {font-size:20px; }
 h4, h4 a {font-size:18px; }
 h5, h5 a {font-size:16px; }
 h6, h6 a {font-size:16px; }
+/* The heading level is for search engines and screen readers, these classes set the look */
+.like_h1, .like_h1 a {font-size:25px;}
+.like_h2, .like_h2 a {font-size:22px;}
+.like_h4, .like_h4 a {font-size:18px;}
 
 p {padding-bottom:15px;}
 
@@ -1111,7 +1115,7 @@ IDSA*/
 .block_blog_type_8 article .info .comments:hover {text-decoration:none;}
 .block_blog_type_8 article .info .comments span {padding-top:4px; display:block; text-align:center; cursor:pointer;}
 .block_blog_type_8 article .content {padding:0px 9px; overflow:hidden;}
-.block_blog_type_8 article .content h4 {padding:13px 0px 15px;}
+.block_blog_type_8 article .content h4, .block_blog_type_8 article .content .like_h4 {padding:13px 0px 15px;}
 .block_blog_type_8 article .content h4 a:hover {color:#f75016; text-decoration:none;}
 .block_blog_type_8 article .content p {padding-bottom:12px;}
 .block_blog_type_8 article .content p a {text-decoration:underline;color:#007ca4}
@@ -1167,7 +1171,7 @@ IDSA*/
 
 .block_blog_type_8 article.no_f_pic .info {padding-left:9px; padding-top:12px; float:left; position:static;}
 .block_blog_type_8 article.no_f_pic .content {padding-left:17px;}
-.block_blog_type_8 article.no_f_pic .content h4 {padding-top:10px;}
+.block_blog_type_8 article.no_f_pic .content h4, .block_blog_type_8 article.no_f_pic .content .like_h4 {padding-top:10px;}
 .block_blog_type_8 .slider_blog {width:290px; height:160px;}
 .block_blog_type_8 .flex-direction-nav {display:block; position:absolute; right:0px; bottom:0px;}
 .block_blog_type_8 .flex-direction-nav li {margin-left:1px; float:left; display:block;}
@@ -1829,7 +1833,7 @@ IDSA*/
 .block_our_team .teammate .social li a.email {width:15px; background-position:-118px 0px;}
 
 .block_our_clients { margin-bottom:-20px;}
-.block_our_clients h1 {margin-left:20px; padding-bottom:24px;}
+.block_our_clients h1, .block_our_clients .like_h1 {margin-left:20px; padding-bottom:24px;}
 .block_our_clients h4 {margin-left:20px; padding-bottom:24px;}
 .block_our_clients .client {width:170px; height:78px; margin-left:20px; margin-bottom:20px; float:left; border:1px solid #ededed; line-height:0px;}
 .block_our_clients .client a {width:170px; height:78px; display:table-cell; text-align:center; vertical-align:middle;}
@@ -2274,13 +2278,13 @@ keyframes scaleIn {
 .block_portfolio_3 .item_MainPage .description h6 {padding-bottom:7px; background:url(images/line_portfolio.gif) repeat-x 0px 7px;}
 .block_portfolio_3 .item_MainPage .description h6 span {display:inline-block; background-color:#ffffff;}
 /*IDSA*/
-.block_portfolio_3 .item_MainPage .description h1 {padding-bottom:7px; background:url(images/line_portfolio.gif) repeat-x 0px 14px; margin-left: 20px;margin-right: 20px;}
-.block_portfolio_3 .item_MainPage .description h1 span {display:inline-block;line-height:1.2;background-color:#ffffff;color:#00a1de; font-size:25px;font-weight:normal;}
-.block_portfolio_3 .item_MainPage .description h1 span a{display:inline-block;line-height:1.2;background-color:#ffffff;color:#00a1de; font-size:25px;font-weight:normal;}
-.block_portfolio_3 .item_MainPage .description h1 span a:hover{display:inline-block;line-height:1.2; background-color:#fafafa;color:#00a1de; font-size:25px;font-weight:normal;}
+.block_portfolio_3 .item_MainPage .description h1, .block_portfolio_3 .item_MainPage .description .like_h1 {padding-bottom:7px; background:url(images/line_portfolio.gif) repeat-x 0px 14px; margin-left: 20px;margin-right: 20px;}
+.block_portfolio_3 .item_MainPage .description h1 span, .block_portfolio_3 .item_MainPage .description .like_h1 span {display:inline-block;line-height:1.2;background-color:#ffffff;color:#00a1de; font-size:25px;font-weight:normal;}
+.block_portfolio_3 .item_MainPage .description h1 span a, .block_portfolio_3 .item_MainPage .description .like_h1 span a{display:inline-block;line-height:1.2;background-color:#ffffff;color:#00a1de; font-size:25px;font-weight:normal;}
+.block_portfolio_3 .item_MainPage .description h1 span a:hover, .block_portfolio_3 .item_MainPage .description .like_h1 span a:hover{display:inline-block;line-height:1.2; background-color:#fafafa;color:#00a1de; font-size:25px;font-weight:normal;}
 
-.block_portfolio_3 .item_MainPage .description h2 span {font-size:22px;line-height:1.2;color:#333;font-weight:normal;}
-.block_portfolio_3 .item_MainPage .description h2 span a{font-size:22px;line-height:1.2;color:#333;font-weight:normal;}
+.block_portfolio_3 .item_MainPage .description h2 span, .block_portfolio_3 .item_MainPage .description .like_h2 span {font-size:22px;line-height:1.2;color:#333;font-weight:normal;}
+.block_portfolio_3 .item_MainPage .description h2 span a, .block_portfolio_3 .item_MainPage .description .like_h2 span a{font-size:22px;line-height:1.2;color:#333;font-weight:normal;}
 /*IDSA*/
 .block_portfolio_3 .item_MainPage .description p {padding-bottom:20px;min-height:108px;}
 .block_portfolio_3 .item_MainPage .description .tags {font-family:'Open Sans', Arial, Helvetica, sans-serif; font-size:16px; color:#333; }

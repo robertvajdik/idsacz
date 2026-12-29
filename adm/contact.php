@@ -92,7 +92,7 @@ try {
     $saved = seo_read($conn);
 } catch (mysqli_sql_exception $e) {
     error_log('Contact: ' . $e->getMessage());
-    admin_header('Contact', 'contact', 'The database tables for settings are missing. Import the file db/seo.sql in phpMyAdmin and reload this page. Until then the website uses the built-in contacts.');
+    admin_header('Contact', 'contact', 'The database tables for settings are missing. Import the file db/idsacz.sql in phpMyAdmin and reload this page. Until then the website uses the built-in contacts.');
     admin_footer();
     exit;
 }

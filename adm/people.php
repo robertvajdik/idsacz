@@ -8,7 +8,7 @@ try {
     $people = people_read($conn);
 } catch (mysqli_sql_exception $e) {
     error_log('People: ' . $e->getMessage());
-    admin_header('People', 'people', 'The database table for people is missing. Import the file db/people.sql in phpMyAdmin and reload this page.');
+    admin_header('People', 'people', 'The database table for people is missing. Import the file db/idsacz.sql in phpMyAdmin and reload this page.');
     admin_footer();
     exit;
 }

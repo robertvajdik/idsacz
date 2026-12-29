@@ -32,7 +32,7 @@ if (!headers_sent()) {
 <script type="text/javascript" src="layout/plugins/html5.js"></script>
 <![endif]-->
 
-    <link rel="stylesheet" href="layout/style.css" type="text/css">
+    <link rel="stylesheet" href="layout/style.css?v=<?php echo filemtime(__DIR__ . '/../layout/style.css'); // browsers load a changed file at once ?>" type="text/css">
 	
     <link href="https://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700,700italic" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400italic,600,600italic,700,700italic,800,800italic" rel="stylesheet">

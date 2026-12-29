@@ -14,7 +14,7 @@ try {
     $saved = seo_read($conn);
 } catch (mysqli_sql_exception $e) {
     error_log('SEO: ' . $e->getMessage());
-    admin_header('SEO', 'seo', 'The database tables for SEO are missing. Import the file db/seo.sql in phpMyAdmin and reload this page. Until then the website uses the built-in texts.');
+    admin_header('SEO', 'seo', 'The database tables for SEO are missing. Import the file db/idsacz.sql in phpMyAdmin and reload this page. Until then the website uses the built-in texts.');
     admin_footer();
     exit;
 }
