@@ -28,14 +28,10 @@ if (!headers_sent()) {
 
     <link href="/images/favicon.ico" rel="icon" type="image/x-icon" />
 
-    <!--[if lt IE 9]>
-<script type="text/javascript" src="layout/plugins/html5.js"></script>
-<![endif]-->
-
     <link rel="stylesheet" href="layout/style.css?v=<?php echo filemtime(__DIR__ . '/../layout/style.css'); // browsers load a changed file at once ?>" type="text/css">
 	
-    <link href="https://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700,700italic" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400italic,600,600italic,700,700italic,800,800italic" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400italic,600,600italic,700,700italic,800,800italic&amp;display=swap" rel="stylesheet">
 
     <script type="text/javascript" src="layout/js/jquery.js"></script>
 
@@ -52,37 +48,12 @@ if (!headers_sent()) {
     <script type="text/javascript" src="layout/plugins/scrollto/jquery.scroll.to.min.js"></script>
     <!-- ScrollTo end -->
 
-    <!-- FlexSlider start -->
-    <link rel="stylesheet" href="layout/plugins/flexslider/flexslider.css" type="text/css" />
-    <script type="text/javascript" src="layout/plugins/flexslider/jquery.flexslider-min.js"></script>
-    <!-- FlexSlider end -->
-
-    <!-- jQuery Form Plugin start -->
-    <script type="text/javascript" src="layout/plugins/ajaxform/jquery.form.js"></script>
-    <!-- jQuery Form Plugin end -->
-
     <!-- jQuery Sort Plugin start -->
     <script type="text/javascript" src="layout/plugins/sort/jquery.sort.min.js"></script>
     <!-- jQuery Sort Plugin end -->
 
-    <!-- Roundabout Plugin start -->
-    <script type="text/javascript" src="layout/plugins/roundabout/jquery.roundabout.min.js"></script>
-    <!-- Roundabout Plugin end -->
-
-    <!-- Nivo Slider Plugin start -->
-    <link rel="stylesheet" href="layout/plugins/nivo/nivo-slider.css" type="text/css">
-    <script type="text/javascript" src="layout/plugins/nivo/jquery.nivo.slider.pack.js"></script>
-    <!-- Nivo Slider Plugin end -->
-
-    <!-- OneByOne start -->
-    <link rel="stylesheet" href="layout/plugins/onebyone/css/jquery.onebyone.css" type="text/css" />
-    <link rel="stylesheet" href="layout/plugins/onebyone/css/animate.css" type="text/css" />
-    <script type="text/javascript" src="layout/plugins/onebyone/jquery.onebyone.min.js"></script>
-    <!-- OneByOne end -->
-
     <script type="text/javascript" src="layout/js/main.js"></script>
 
-    <script src="layout/plugins/jsSnowfall.js?v=1" type="text/javascript"></script>
 	
 	<!-- Google Konversion -->
 	<script type="text/javascript"

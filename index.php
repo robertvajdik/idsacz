@@ -22,6 +22,10 @@ $schema = schema_home($lang, $news); // information for search engines
   <title><?php echo seo_title($lang['TITLE_HOME']); ?></title>
   <!-- HEAD BEGIN -->
   <?php include_once 'php/head.php'; ?>
+  <!-- OneByOne, the slogan at the top -->
+  <link rel="stylesheet" href="layout/plugins/onebyone/css/jquery.onebyone.css" type="text/css">
+  <link rel="stylesheet" href="layout/plugins/onebyone/css/animate.css" type="text/css">
+  <script src="layout/plugins/onebyone/jquery.onebyone.min.js"></script>
   <!-- HEAD END -->
   <?php echo schema_json($schema); ?>
 </head>
@@ -152,31 +156,7 @@ chosen link or button. -->
 							</select>-->
               <a href="<?php echo $lang['MENU_LINK_HOME']; ?>"><img id="logoPicture" src="images/logo.svg" alt="IDS Advisory" title="IDS Advisory"></a>
             </div>
-            <nav class="main_menu">
-              <ul>
-                <li class="current_page_item"><a href="<?php echo $lang['MENU_LINK_HOME']; ?>"><?php echo $lang['MENU_HOME']; ?><span class="subtext"><?php echo $lang['MENU_SUB_HOME']; ?></span></a>
-                </li>
-                <li><a href="<?php echo $lang['MENU_LINK_SERVICES']; ?>"><?php echo $lang['MENU_SERVICES']; ?><span class="subtext"><?php echo $lang['MENU_SUB_SERVICES']; ?></span></a>
-                </li>
-                <li><a href="<?php echo $lang['MENU_LINK_PRODUCTS']; ?>"><?php echo $lang['MENU_PRODUCTS']; ?><span class="subtext"><?php echo $lang['MENU_SUB_PRODUCTS']; ?></span></a>
-                  <ul>
-                    <li><a href="<?php echo $lang['MENU_LINK_ARIS']; ?>"><?php echo $lang['MENU_ARIS']; ?></a></li>
-                    <li><a href="<?php echo $lang['MENU_LINK_ZOTY']; ?>"><?php echo $lang['MENU_ZOTY']; ?></a></li>
-                    <li><a href="<?php echo $lang['MENU_LINK_DATALINK']; ?>"><?php echo $lang['MENU_DATALINK']; ?></a></li>
-                  </ul>
-                </li>
-                <li><a href="<?php echo $lang['MENU_LINK_PARTNERS']; ?>"><?php echo $lang['MENU_PARTNERS']; ?><span class="subtext"><?php echo $lang['MENU_SUB_PARTNERS']; ?></span></a>
-                </li>
-                <li><a href="<?php echo $lang['MENU_LINK_PEOPLE']; ?>"><?php echo $lang['MENU_PEOPLE']; ?><span class="subtext"><?php echo $lang['MENU_SUB_PEOPLE']; ?></span></a>
-                </li>
-                <!--
-                                <li><a href="<?php echo $lang['MENU_LINK_FAQ']; ?>"><?php echo $lang['MENU_FAQ']; ?><span class="subtext"><?php echo $lang['MENU_SUB_FAQ']; ?></span></a>
-                                </li>-->
-                <li><a href="<?php echo $lang['MENU_LINK_CONTACTS']; ?>"><?php echo $lang['MENU_ABOUT_US']; ?><span class="subtext"><?php echo $lang['MENU_SUB_ABOUT_US']; ?></span></a></li>
-                <li><a href="<?php echo $lang['MENU_LINK_HOMEPAGE_EN']; ?>"><?php echo $lang['MENU_LANG']; ?><span class="subtext"><?php echo $lang['MENU_SUB_LANG']; ?></span></a>
-                </li>
-              </ul>
-            </nav>
+            <?php $menuPage = 'HOME'; include 'php/menu.php'; ?>
             <div class="clearboth"></div>
           </div>
         </section>
@@ -471,24 +451,7 @@ chosen link or button. -->
     <!-- FOOTER END -->
   </div>
   <?php echo schema_html($schema); ?>
-    <!-- Google Tag Manager -->
-    <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PN6CTN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <script>
-      (function(w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({
-          'gtm.start': new Date().getTime(),
-          event: 'gtm.js'
-        });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = '//www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-PN6CTN');
-    </script>
-    <!-- End Google Tag Manager -->
+    <?php include 'php/gtm.php'; ?>
 
 </body>
 

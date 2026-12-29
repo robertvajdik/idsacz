@@ -591,31 +591,6 @@ function init_skills() {
 	});
 }
 
-function init_slider_3(target) {
-	var old_width = $(target).width();
-	
-	function init_slider() {
-		$(target).roundabout({
-			minScale : 0.45,
-			minOpacity : 1,
-			childSelector : 'li',
-			responsive : true,
-			btnNext : '.button_next',
-			btnPrev : '.button_prev'
-		});
-	}
-	
-	$(window).resize(function() {
-		var new_width = $(target).width();
-		if(old_width != new_width) {
-			old_width = new_width;
-			$(target).roundabout('destroy');
-			init_slider();
-		}
-	});
-	
-	init_slider();
-}
  //begin RV
  $(window).on('hashchange', function() {
   var isFAQPage = -1;
