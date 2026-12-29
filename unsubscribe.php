@@ -1,7 +1,8 @@
 <?php
 // Public page linked from news e-mails. Opening the link only shows a button, because
 // mail scanners open links automatically. Mail clients' one-click unsubscribe sends a POST.
-require __DIR__ . '/adm/configNews.php';
+require __DIR__ . '/php/db.php';
+$conn = site_db();
 
 $token = $_GET['token'] ?? '';
 $token = is_string($token) ? $token : '';

@@ -5,9 +5,8 @@ if (strpos($_SERVER['REQUEST_URI'], '/en/') !== false) {
     $langSuffix = '_EN';
 } 
 
-// Database Connection
-include 'adm/configNews.php';
 include_once 'php/common.php';
+$conn = site_db();
 $langSuffix = ($lang['HTML_LANG'] ?? 'cs') === 'en' ? '_EN' : '_CZ'; // the language chosen in common.php
 
 			// Fetch all news

@@ -5,9 +5,8 @@ if (strpos($_SERVER['REQUEST_URI'], '/en/') !== false) {
     $langSuffix = '_EN';
 } 
 
-// Database Connection
-include 'adm/configNews.php';
 include_once 'php/common.php';
+$conn = site_db();
 
 			// Fetch all news
 			$stmtAll = $conn->prepare("SELECT * FROM news ORDER BY date DESC");

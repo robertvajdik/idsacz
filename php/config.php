@@ -1,7 +1,18 @@
 <?php
-// Mail settings for the whole website: contact form, events form, news and Mail test.
-// After every change, check it in the admin under "Mail test".
+// All settings of the website: database, mail and Google reCAPTCHA.
+// Contains passwords. After changing the mail, check it in the admin under "Mail test".
 return [
+    // Database. For the other server, switch the // marks between the two groups
+    'db_host'           => '127.0.0.1',
+    'db_user'           => 'basketubcz010',
+    'db_password'       => 'V8TRG2CV',
+    'db_name'           => 'basketubcz09',
+
+    // 'db_host'           => 'localhost',
+    // 'db_user'           => 'idsacz',
+    // 'db_password'       => 'p57b_kYvebg.87Diwt',
+    // 'db_name'           => 'idsacz',
+
     // Mail server
     'smtp_host'         => 'smtp.office365.com',
     'smtp_port'         => 587,

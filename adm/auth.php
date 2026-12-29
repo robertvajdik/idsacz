@@ -1,8 +1,8 @@
 <?php
 // Shared admin functions: DB connection ($conn), session and user accounts.
 // Protected pages include require_login.php instead of this file.
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-require_once __DIR__ . '/configNews.php';
+require_once __DIR__ . '/../php/db.php';
+$conn = site_db();
 
 const PASSWORD_MIN_LENGTH = 10;
 const PASSWORD_MAX_BYTES = 72; // bcrypt ignores anything beyond this

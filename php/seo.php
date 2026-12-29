@@ -2,6 +2,8 @@
 // Titles, descriptions and other information for search engines. Loaded by php/common.php.
 // The texts come from the database (admin page SEO); without it the built-in ones are used.
 
+require_once __DIR__ . '/db.php';
+
 defined('SITE_URL') || define('SITE_URL', 'https://www.idsa.cz');
 
 // Any other address, such as the test website, asks search engines to stay away
@@ -33,17 +35,6 @@ function seo_defaults(): array
 {
     static $defaults;
     return $defaults ??= require __DIR__ . '/seo_defaults.php';
-}
-
-/** One database connection for the whole page. Throws mysqli_sql_exception when the database is down. */
-function site_db(): mysqli
-{
-    $conn = $GLOBALS['conn'] ?? null;
-    if (!$conn instanceof mysqli) {
-        include __DIR__ . '/../adm/configNews.php';
-        $GLOBALS['conn'] = $conn;
-    }
-    return $conn;
 }
 
 /** What was saved in the admin. Throws mysqli_sql_exception when the tables are missing. */

@@ -10,9 +10,12 @@ if (strtolower($_SERVER["SERVER_NAME"]) === "www.idsa.eu" && $_SERVER['REQUEST_U
 
 include_once 'php/common.php';
 $langSuffix = ($lang['HTML_LANG'] ?? 'cs') === 'en' ? '_EN' : '_CZ'; // the language chosen in common.php
-// Database Connection
-include 'adm/configNews.php';
-$news = $conn->query('SELECT * FROM news ORDER BY date DESC LIMIT 2')->fetch_all(MYSQLI_ASSOC);
+try {
+    $news = site_db()->query('SELECT * FROM news ORDER BY date DESC LIMIT 2')->fetch_all(MYSQLI_ASSOC);
+} catch (Throwable $e) {
+    error_log('Homepage without news, the database does not work: ' . $e->getMessage());
+    $news = []; // the rest of the homepage does not need the database
+}
 $schema = schema_home($lang, $news); // information for search engines
 ?>
 <!DOCTYPE html>

@@ -1,7 +1,7 @@
 <?php
 // One news article: /cs/article?id=19-title. The list of articles is news.php.
-include 'adm/configNews.php';
 include_once 'php/common.php';
+$conn = site_db();
 
 $language = $lang['HTML_LANG'] ?? 'cs';
 $requested = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
