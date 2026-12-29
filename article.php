@@ -100,7 +100,9 @@ $newsPage = seo_is_live() ? seo_url('news', $language) : "/news.php?lang=$langua
 				<div class="general_content news_article">
 				<?php if ($article): ?>
 					<h1><?php echo htmlspecialchars($title); ?></h1>
-					<p class="news_date"><time datetime="<?php echo htmlspecialchars($article['date']); ?>"><?php echo date($language === 'en' ? 'j F Y' : 'j. n. Y', strtotime($article['date'])); ?></time></p>
+					<p class="news_date"><time datetime="<?php echo htmlspecialchars($article['date']); ?>"><?php echo date($language === 'en' ? 'j F Y' : 'j. n. Y', strtotime($article['date'])); ?></time>
+						<button type="button" class="copy_link" hidden data-link="<?php echo htmlspecialchars(news_link($article, $language)); ?>" data-copied="<?php echo $language === 'en' ? 'Link copied' : 'Odkaz zkopírován'; ?>" data-failed="<?php echo $language === 'en' ? 'Copying failed' : 'Kopírování se nezdařilo'; ?>"><?php echo $language === 'en' ? 'Copy link' : 'Kopírovat odkaz'; ?></button>
+						<span class="copy_link_result" role="status"></span></p>
 					<?php if ($article['image_path']): ?>
 						<img src="<?php echo htmlspecialchars($article['image_path']); ?>" alt="<?php echo htmlspecialchars($title); ?>">
 					<?php endif; ?>
@@ -125,6 +127,41 @@ $newsPage = seo_is_live() ? seo_url('news', $language) : "/news.php?lang=$langua
     <!-- FOOTER END -->
 	</div>
 
+	<?php if ($article): ?>
+	<script>
+	(function () {
+		var button = document.querySelector('.copy_link'), result = document.querySelector('.copy_link_result'), timer;
+		var link = new URL(button.dataset.link, location.href).href;
+
+		// For browsers without navigator.clipboard and for pages without https
+		function copyOldWay() {
+			var field = document.createElement('textarea');
+			field.value = link;
+			field.style.cssText = 'position:fixed;top:0;opacity:0';
+			document.body.appendChild(field);
+			field.select();
+			var copied = document.execCommand('copy');
+			field.remove();
+			button.focus();
+			return copied ? Promise.resolve() : Promise.reject();
+		}
+
+		function show(text) {
+			clearTimeout(timer);
+			result.textContent = text;
+			timer = setTimeout(function () { result.textContent = ''; }, 3000);
+		}
+
+		button.addEventListener('click', function () {
+			(navigator.clipboard ? navigator.clipboard.writeText(link).catch(copyOldWay) : copyOldWay()).then(
+				function () { show(button.dataset.copied); },
+				function () { show(button.dataset.failed); }
+			);
+		});
+		button.hidden = false; // without JavaScript it stays hidden
+	})();
+	</script>
+	<?php endif; ?>
 	<?php include 'php/gtm.php'; ?>
 </body> 
 

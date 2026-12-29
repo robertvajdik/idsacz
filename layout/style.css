@@ -409,6 +409,10 @@ nav.main_menu > select {display:none;}
 .news_article h1 {padding-bottom:6px; font-size:28px; line-height:36px; color:#292929;}
 .news_article p {font-size:15px; line-height:25px;}
 .news_article .news_date {font-size:13px; color:#6b6b6b;}
+.news_article .copy_link {margin:0px 8px; padding:4px 10px; background:#ffffff; border:1px solid #c9c9c9; border-radius:3px; font-family:'Open Sans', Arial, Helvetica, sans-serif; font-size:13px; line-height:18px; color:#007CA4; cursor:pointer;}
+.news_article .copy_link[hidden] {display:none;}
+.news_article .copy_link:hover {border-color:#007CA4; color:#003151;}
+.news_article .copy_link:focus-visible {outline:2px solid #007CA4; outline-offset:2px;}
 .news_article img {display:block; max-width:100%; height:auto; margin:6px 0px 20px;}
 .general_content {}
 .general_content p {
