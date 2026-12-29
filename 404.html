@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Stránka nenalezena | IDS Advisory</title>
+    <link rel="icon" href="/images/favicon.ico">
+    <!-- Needs no other file except the logo, so it works even when the website does not.
+         Addresses start with / because the page is shown at the address the visitor typed. -->
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        ::selection { color: #fff; background: #00698f; }
+        body { min-height: 100vh; padding: 2.5rem 1.5rem 3rem; color: #232323; background: #fff; border-top: 4px solid #00a1de; font: 1.0625rem/1.6 'Open Sans', Arial, Helvetica, sans-serif; }
+        main { max-width: 62rem; margin: 0 auto; }
+        .logo { display: inline-block; margin: 0 0 clamp(2rem, 6vw, 4.5rem) -0.9rem; }
+        .logo img { display: block; width: 6.5rem; height: auto; }
+        .columns { display: grid; gap: 2rem 4rem; }
+        h1 { margin-bottom: 1rem; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.2; color: #12303d; text-wrap: balance; }
+        p { max-width: 36rem; margin-bottom: 1rem; }
+        a { color: #00698f; text-underline-offset: 0.2em; }
+        a:hover { color: #12303d; }
+        a:focus-visible { outline: 3px solid #00a1de; outline-offset: 3px; }
+        .address { overflow-wrap: anywhere; font-weight: bold; }
+        .suggestion { padding: 0.9rem 1.1rem; background: #e8f5fb; border-radius: 4px; }
+        .suggestion a { font-weight: bold; }
+        ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 2rem; max-width: 36rem; margin: 1.75rem 0; list-style: none; }
+        li { border-bottom: 1px solid #d3e1e8; }
+        li a { display: block; padding: 0.75rem 0; font-weight: bold; text-decoration: none; }
+        li a:hover { text-decoration: underline; }
+        [hidden], html[lang=cs] .en, html[lang=en] .cs { display: none; }
+        .number { width: 9rem; height: auto; }
+        @media (min-width: 56rem) {
+            .columns { grid-template-columns: 36rem 1fr; align-items: start; }
+            .number { width: 100%; margin-top: 0.75rem; }
+        }
+    </style>
+    <script>
+        // English for /en/ addresses, for ?lang=en and on idsa.eu
+        if (/^\/en(\/|$)/.test(location.pathname) || /[?&]lang=en\b/.test(location.search)
+            || (/(^|\.)idsa\.eu$/.test(location.hostname) && !/^\/cs(\/|$)/.test(location.pathname))) {
+            document.documentElement.lang = 'en';
+            document.title = 'Page not found | IDS Advisory';
+        }
+    </script>
+</head>
+<body>
+    <main>
+        <a class="logo" href="/"><img src="/images/logo.svg" width="81" height="70" alt="IDS Advisory"></a>
+        <div class="columns">
+            <div>
+            <div class="cs">
+                <h1>Tuto stránku jsme nenašli</h1>
+                <p>V adrese může být překlep, nebo jsme stránku přesunuli.</p>
+                <p class="address" hidden></p>
+                <p class="suggestion" hidden>Nehledali jste stránku <a href="/"></a>?</p>
+                <ul>
+                    <li><a href="/index.php?lang=cs">Úvodní stránka</a></li>
+                    <li><a href="/services.php?lang=cs">Služby</a></li>
+                    <li><a href="/products.php?lang=cs">Produkty</a></li>
+                    <li><a href="/news.php?lang=cs">Novinky</a></li>
+                    <li><a href="/people.php?lang=cs">Lidé</a></li>
+                    <li><a href="/contact.php?lang=cs">Kontakty</a></li>
+                </ul>
+                <p>Nenašli jste, co potřebujete? Zavolejte nám: <a href="tel:+420774175446">+420&nbsp;774&nbsp;175&nbsp;446</a></p>
+            </div>
+            <div class="en">
+                <h1>We could not find this page</h1>
+                <p>The address may contain a typing mistake, or we have moved the page.</p>
+                <p class="address" hidden></p>
+                <p class="suggestion" hidden>Were you looking for <a href="/"></a>?</p>
+                <ul>
+                    <li><a href="/index.php?lang=en">Homepage</a></li>
+                    <li><a href="/services.php?lang=en">Services</a></li>
+                    <li><a href="/products.php?lang=en">Products</a></li>
+                    <li><a href="/news.php?lang=en">News</a></li>
+                    <li><a href="/people.php?lang=en">People</a></li>
+                    <li><a href="/contact.php?lang=en">Contacts</a></li>
+                </ul>
+                <p>Still cannot find it? Call us: <a href="tel:+420774175446">+420&nbsp;774&nbsp;175&nbsp;446</a></p>
+            </div>
+            </div>
+            <!-- 404 with the ring from the logo -->
+            <svg class="number" viewBox="0 0 300 120" role="img" aria-label="404" fill="none" stroke="#00a1de" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M62 108V12L10 80h72M268 108V12l-52 68h72"/>
+                <circle cx="149" cy="60" r="47"/>
+            </svg>
+        </div>
+    </main>
+    <script>
+        // Shows the wrong address and the page the visitor probably wanted
+        (function () {
+            if (location.pathname === '/404.html') return; // opened directly, not as an error
+            var lang = document.documentElement.lang, box = document.querySelector('div.' + lang), path = location.pathname;
+            try { path = decodeURIComponent(path); } catch (e) {}
+            var address = box.querySelector('.address');
+            address.textContent = location.hostname + path;
+            address.hidden = false;
+
+            // File name: [Czech name, English name, other words in old addresses]
+            var pages = {
+                services: ['Služby', 'Services', 'sluzby'],
+                products: ['Produkty', 'Products', 'produkty software'],
+                ARIS: ['ARIS', 'ARIS'],
+                ZOTY: ['Zoty', 'Zoty', 'grc'],
+                DATALINK: ['DataLink', 'DataLink'],
+                partners: ['Partneři', 'Partners', 'partneri'],
+                people: ['Lidé', 'People', 'lide team tym vilem-umlauf zdenek-kocourek robert-vajdik pavel-gajdusek jiri-mares lenka-kocourkova'],
+                contact: ['Kontakty', 'Contacts', 'kontakt kontakty contacts contactus'],
+                news: ['Novinky', 'News', 'novinky aktuality events events1 article'],
+                faq: ['Časté dotazy', 'Frequently asked questions', 'dotazy'],
+                carrier: ['Kariéra', 'Careers', 'kariera career careers jobs prace'],
+                privacy: ['Ochrana osobních údajů', 'Personal data protection', 'cookies soukromi'],
+                gdpr: ['GDPR audit', 'GDPR audit'],
+                cybersecurity: ['Kybernetická bezpečnost', 'Cybersecurity', 'nis2 kyberneticka-bezpecnost'],
+                'risk-management': ['Řízení rizik', 'Risk management', 'rizeni-rizik rizika'],
+                'bpm-implementation': ['Implementace BPM', 'BPM implementation', 'bpm procesni-rizeni'],
+                'process-optimization': ['Optimalizace procesů', 'Process optimization', 'optimalizace-procesu'],
+                'process-oriented-implementation': ['Procesní implementace', 'Process-oriented implementation', 'procesni-implementace'],
+                'enterprise-architecture': ['Podniková architektura', 'Enterprise architecture', 'podnikova-architektura'],
+                'reference-models': ['Referenční modely', 'Reference models', 'referencni-modely referenci-modely'],
+                'iso-certification': ['Certifikace ISO', 'ISO certification', 'certifikace iso'],
+                development: ['Řešení na míru', 'Custom development', 'reseni-na-miru vyvoj'],
+                training: ['Školení', 'Training', 'skoleni'],
+                'technical-support': ['Technická podpora', 'Technical support', 'technicka-podpora podpora support helpdesk']
+            };
+            var plain = function (text) {
+                return text.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+            };
+            // How many typing mistakes are between a and b; two swapped letters are one mistake
+            var distance = function (a, b) {
+                var rows = [], i, j;
+                for (i = 0; i <= a.length; i++) {
+                    rows[i] = [i];
+                    for (j = 1; j <= b.length; j++) {
+                        if (i === 0) { rows[0][j] = j; continue; }
+                        rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+                        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+                            rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+                        }
+                    }
+                }
+                return rows[a.length][b.length];
+            };
+            var wanted = plain(path.replace(/\/+$/, '').split('/').pop().replace(/\.[a-z0-9]+$/i, ''));
+            var best = null, bestScore = Math.floor(wanted.length / 4) + 1; // about one mistake in four letters
+            if (wanted.length < 3 || wanted.length > 60) return;
+            Object.keys(pages).forEach(function (page) {
+                [page].concat((pages[page][2] || '').split(' ')).forEach(function (word) {
+                    word = plain(word);
+                    if (!word) return;
+                    var score = distance(wanted, word);
+                    if (score < bestScore) { best = page; bestScore = score; }
+                });
+            });
+            if (!best) return;
+            var link = box.querySelector('.suggestion a');
+            link.textContent = pages[best][lang === 'en' ? 1 : 0];
+            link.href = '/' + best + '.php?lang=' + lang;
+            link.parentNode.hidden = false;
+        })();
+    </script>
+	<!-- Google Tag Manager -->
+	<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PN6CTN"
+	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-PN6CTN');</script>
+	<!-- End Google Tag Manager -->
+</body>
+</html>
