@@ -4,13 +4,13 @@
 return [
     // Address of the website, without / at the end. Links, e-mails and shared pictures lead there.
     // Not used on www.idsa.cz and the other live addresses, they always use https://www.idsa.cz
-    'site_url'          => 'https://idsa.basketub.cz',
+    'site_url'          => 'https://idsa.cz/novy/',
 
     // Database. For the other server, switch the // marks between the two groups
-    'db_host'           => '127.0.0.1',
-    'db_user'           => 'basketubcz010',
+    'db_host'           => 'localhost',
+    'db_user'           => 'idsaczdev',
     'db_password'       => 'V8TRG2CV',
-    'db_name'           => 'basketubcz09',
+    'db_name'           => 'idsaczdev',
 
     // 'db_host'           => 'localhost',
     // 'db_user'           => 'idsacz',
@@ -44,9 +44,9 @@ return [
 
     // Google reCAPTCHA v3. Every domain of the website must be listed for the key
     // at google.com/recaptcha/admin, otherwise the forms and the login do not work there.
-    'recaptcha_login'    => false,           // protect the login to /adm; false switches it off
-    'recaptcha_contact'  => false,            // protect the contact form
-    'recaptcha_newsletter' => false,         // protect the news subscription in the footer
+    'recaptcha_login'    => true,           // protect the login to /admin; false switches it off
+    'recaptcha_contact'  => true,            // protect the contact form
+    'recaptcha_newsletter' => true,         // protect the news subscription in the footer
     'recaptcha_site_key' => '6LegBq4oAAAAAJa1uBoVIHb4PQ-Wr0b2q9-AvivK',
     'recaptcha_secret'  => '6LegBq4oAAAAAJnEJXP3A3m3y08oa_Pe68li0JZ5',
 ];

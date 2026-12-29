@@ -5,7 +5,7 @@
 -- content is added only to an empty table. Needs MariaDB.
 --
 -- On a new database, then create the first admin account on the server:
---   php adm/create_admin.php <username>
+--   php admin/create_admin.php <username>
 
 SET NAMES utf8mb4;
 

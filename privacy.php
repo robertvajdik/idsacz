@@ -3,7 +3,7 @@
 // Company, address and e-mail come from the admin (Contact). Keep the text true: when
 // the forms, cookies or measuring change, change it here too.
 include_once 'php/common.php';
-require_once 'adm/recaptcha.php';
+require_once 'admin/recaptcha.php';
 
 $language = $lang['HTML_LANG'] ?? 'cs';
 $otherLanguage = privacy_link($language === 'en' ? 'cs' : 'en');

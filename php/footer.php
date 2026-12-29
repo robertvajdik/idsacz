@@ -3,7 +3,7 @@
             <div class="section_top">
                 <?php if (isset($lang['NEWSLETTER_LANG'])): ?>
                 <?php
-                    require_once __DIR__ . '/../adm/recaptcha.php';
+                    require_once __DIR__ . '/../admin/recaptcha.php';
                     $newsletterCheck = recaptcha_config('recaptcha_newsletter');
                 ?>
                 <div class="inner">

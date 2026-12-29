@@ -4,7 +4,7 @@ $config = require 'config.php';
 use PHPMailer\PHPMailer\Exception;
 
 require 'mailer.php';
-require __DIR__ . '/../adm/recaptcha.php';
+require __DIR__ . '/../admin/recaptcha.php';
 
 // Ověření reCAPTCHA v3, klíče a vypínač recaptcha_contact jsou v config.php
 $recaptcha = recaptcha_config('recaptcha_contact');

@@ -11,7 +11,7 @@ include_once 'php/common.php';
       include_once 'php/head.php';
     ?>
 
-	<?php require_once 'adm/recaptcha.php'; $contactCheck = recaptcha_config('recaptcha_contact'); ?>
+	<?php require_once 'admin/recaptcha.php'; $contactCheck = recaptcha_config('recaptcha_contact'); ?>
 	<?php if ($contactCheck): ?>
 	<script src="<?php echo RECAPTCHA_SCRIPT_URL . '?render=' . rawurlencode($contactCheck['site_key']); ?>"></script>
 	<script>

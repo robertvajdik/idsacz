@@ -3,9 +3,9 @@
 // 1. The form sends the address here and we e-mail a confirmation link to it.
 // 2. The link shows a button and only pressing it subscribes the person. Opening the link
 //    is not enough, because mail scanners open links automatically.
-require __DIR__ . '/adm/auth.php';
-require __DIR__ . '/adm/newsletter.php';
-require_once __DIR__ . '/adm/recaptcha.php';
+require __DIR__ . '/admin/auth.php';
+require __DIR__ . '/admin/newsletter.php';
+require_once __DIR__ . '/admin/recaptcha.php';
 
 const REQUEST_VALID_DAYS = 7;
 const REQUESTS_PER_HOUR_FROM_IP = 5;
@@ -171,7 +171,7 @@ header('Cache-Control: no-store');
     <meta name="robots" content="noindex">
     <meta name="referrer" content="no-referrer">
     <title><?= $en ? 'News subscription' : 'Odběr novinek' ?> | IDS Advisory</title>
-    <link rel="stylesheet" href="/adm/idsa-styles.css">
+    <link rel="stylesheet" href="/admin/idsa-styles.css">
 </head>
 <body>
     <main class="main-container" style="max-width: 560px;">

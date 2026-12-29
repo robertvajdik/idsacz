@@ -1,6 +1,6 @@
 <?php
 // Command line only. Creates an admin user, or resets the password of an existing one:
-//   php adm/create_admin.php <username>
+//   php admin/create_admin.php <username>
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

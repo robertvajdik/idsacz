@@ -3,9 +3,9 @@ IDS ADVISORY WEBSITE
 
 Live website:  https://www.idsa.cz
 Test website:  https://idsa.basketub.cz
-Admin:         /adm
+Admin:         /admin
 
-PHP 8.3 or newer (mysqli, mbstring) and MariaDB. No framework, nothing to
+PHP 7.4 or newer, best 8.3 (mysqli, mbstring) and MariaDB. No framework, nothing to
 build: edit a file and upload it.
 
 Do not write passwords into this file and do not upload it to the server.
@@ -15,7 +15,7 @@ Everybody could read it there.
 1. FOLDERS
 ----------
 *.php              pages of the website (services.php, news.php, ...)
-adm/               admin
+admin/             admin
 php/               shared parts of the pages and all settings
 languages/         texts of the pages, lang.cs.php and lang.en.php
 layout/            styles (style.css), scripts (js/main.js) and plugins
@@ -57,8 +57,8 @@ on idsa.cz and other mail settings than the test website.
 2. Fill in php/config.php.
 3. Upload the website (see part 4).
 4. Create the first admin account on the command line of the server:
-       php adm/create_admin.php <username>
-5. Log in to /adm, open "Mail test" and send an e-mail to yourself.
+       php admin/create_admin.php <username>
+5. Log in to /admin, open "Settings", "Mail test" and send an e-mail to yourself.
 6. The web server needs write access to images/ (uploaded pictures)
    and to sitemap.xml.
 
@@ -72,19 +72,20 @@ on idsa.cz and other mail settings than the test website.
 - Do not upload: db/, readme.txt, .git/, *.bak
 - Do not copy sitemap.xml from the test website to the live one.
 - After uploading check: homepage, one article, contact form,
-  /adm and Mail test.
+  /admin and Mail test.
 
 
-5. ADMIN (/adm)
----------------
+5. ADMIN (/admin)
+-----------------
 News          articles, and sending them by e-mail to subscribers
 Subscribers   people who receive the news, import and export
 People        our team on the page people.php
 Contact       address, phone, e-mail and QR code on the website
-SEO           titles and descriptions for Google, Google Analytics
-Sitemap       list of pages for search engines
-Mail test     sends a test e-mail and shows the answer of the server
 Users         admin accounts
+SEO           titles and descriptions for Google
+Settings      Website: career page on or off, Google Analytics and codes
+              Sitemap: list of pages for search engines
+              Mail test: sends a test e-mail and shows the server's answer
 
 Sending news: 10 e-mails at a time, with a pause of 3 minutes with
 "php" and 20 seconds otherwise. Leave the page open until it is done.
@@ -100,9 +101,9 @@ Texts                  languages/lang.cs.php and lang.en.php
 Footer                 php/footer.php
 Head of all pages      php/head.php
 Google Tag Manager     php/gtm.php
-Look                   layout/style.css, admin: adm/idsa-styles.css
+Look                   layout/style.css, admin: admin/idsa-styles.css
 Logo in e-mails        images/logo-email.png (PNG, not SVG)
-Look of e-mails        adm/newsletter.php
+Look of e-mails        admin/newsletter.php
 Personal data          privacy.php
 
 New page: copy a similar page, add its texts to both language files,
