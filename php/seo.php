@@ -4,10 +4,15 @@
 
 require_once __DIR__ . '/db.php';
 
-defined('SITE_URL') || define('SITE_URL', 'https://www.idsa.cz');
-
 // Any other address, such as the test website, asks search engines to stay away
 const SEO_LIVE_HOSTS = ['www.idsa.cz', 'idsa.cz', 'www.idsa.eu', 'idsa.eu'];
+
+// Without a host name (cron) it is the live website
+define('SITE_URL', seo_is_live() || empty($_SERVER['HTTP_HOST'])
+    ? 'https://www.idsa.cz'
+    : rtrim((require __DIR__ . '/config.php')['site_url'] ?? 'https://www.idsa.cz', '/'));
+// Only the live website has the short addresses such as /cs/services
+define('SHORT_URLS', SITE_URL === 'https://www.idsa.cz');
 
 // Second addresses of the same content: old page => the page search engines should show
 const SEO_DUPLICATES = [
@@ -105,7 +110,47 @@ function analytics_head(): string
 
 function seo_url(string $page, string $lang): string
 {
-    return SITE_URL . "/$lang/" . ($page === 'index' ? '' : $page);
+    return SITE_URL . (SHORT_URLS ? "/$lang/" . ($page === 'index' ? '' : $page) : '/' . (page_file($page) ?: "$page.php") . "?lang=$lang");
+}
+
+/** File of a page, or an empty string. Some upload programs change file names to lower case. */
+function page_file(string $page): string
+{
+    foreach ([$page, strtolower($page)] as $name) {
+        if (is_file(__DIR__ . "/../$name.php")) {
+            return "$name.php";
+        }
+    }
+    return '';
+}
+
+/** Makes the links to www.idsa.cz written in the pages, texts and news lead to SITE_URL. Used outside the live website. */
+function site_links(string $html): string
+{
+    $current = ($GLOBALS['lang']['HTML_LANG'] ?? 'cs') === 'en' ? 'en' : 'cs';
+    $address = function (string $path, string $lang) {
+        if (preg_match('~^/?(?:(cs|en)(?:/|$))?([\w-]*)(?:\.php|\.html)?(?:\?([^#]*))?(#.*)?$~', $path, $m)
+            && ($file = page_file($m[2] ?: 'index'))) {
+            $query = $m[3] ?? '';
+            $query = str_contains($query, 'lang=') ? $query : 'lang=' . ($m[1] ?: $lang) . ($query !== '' ? "&amp;$query" : '');
+            return SITE_URL . "/$file?$query" . ($m[4] ?? '');
+        }
+        return is_file(__DIR__ . '/..' . rawurldecode($path)) ? SITE_URL . $path : '';
+    };
+    // The filter buttons (faq_filter, filter) are skipped, their href is the name of a group and not an address
+    return preg_replace_callback('~<div id="(?:faq_)?filter".*?</ul>(*SKIP)(*FAIL)|<[a-z][^>]*>~is', function ($tag) use ($address, $current) {
+        $tag = preg_replace_callback(
+            '~https?://(?:www\.)?idsa\.(cz|eu)(?![\w.-])(/[^\s"\'<>&]*)?~i',
+            fn($m) => $address($m[2] ?? '/', $m[1] === 'eu' ? 'en' : 'cs') ?: $m[0], // files that are not here, such as /download, stay on www.idsa.cz
+            $tag[0]
+        );
+        // Links such as href="cybersecurity", which need the short addresses too
+        return preg_replace_callback(
+            '~(\shref=")([a-z][\w-]*(?:\.html)?(?:#[^"]*)?)(?=")~i',
+            fn($m) => $m[1] . ($address('/' . $m[2], $current) ?: $m[2]),
+            $tag
+        );
+    }, $html) ?? $html;
 }
 
 // ---------- News articles: /cs/article?id=19-title-of-the-article ----------
@@ -136,7 +181,7 @@ function news_slug(array $article, string $lang): string
 /** Address for search engines, e-mails and the sitemap. */
 function news_url(array $article, string $lang): string
 {
-    return SITE_URL . "/$lang/article?id=" . news_slug($article, $lang);
+    return SITE_URL . (SHORT_URLS ? "/$lang/article?" : "/article.php?lang=$lang&") . 'id=' . news_slug($article, $lang);
 }
 
 /** Link on the page itself. The test website does not have the short /cs/ and /en/ addresses. */

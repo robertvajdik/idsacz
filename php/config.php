@@ -2,6 +2,10 @@
 // All settings of the website: database, mail and Google reCAPTCHA.
 // Contains passwords. After changing the mail, check it in the admin under "Mail test".
 return [
+    // Address of the website, without / at the end. Links, e-mails and shared pictures lead there.
+    // Not used on www.idsa.cz and the other live addresses, they always use https://www.idsa.cz
+    'site_url'          => 'https://idsa.basketub.cz',
+
     // Database. For the other server, switch the // marks between the two groups
     'db_host'           => '127.0.0.1',
     'db_user'           => 'basketubcz010',
@@ -14,14 +18,14 @@ return [
     // 'db_name'           => 'idsacz',
 
     // Mail server
-    'smtp_host'         => 'smtp.office365.com',
+    'smtp_host'         => 'smtp.cesky-hosting.cz',
     'smtp_port'         => 587,
     'smtp_secure'       => 'tls',           // 'tls' (port 587), 'ssl' (port 465) or '' (none)
 
     // How to log in: 'password', 'microsoft' (OAuth, see below) or 'none'
     'smtp_auth'         => 'password',
-    'smtp_username'     => 'robert.vajdik@idsa.cz',   // the mailbox; needed for 'microsoft' too
-    'smtp_password'     => 'ace_8421',   // only for 'password'
+    'smtp_username'     => 'newsidsa@basketub.cz',   // the mailbox; needed for 'microsoft' too
+    'smtp_password'     => '2P7oZfqRfgf6',   // only for 'password'
 
     // Sender of all e-mails
     'mail_from'         => 'info@idsa.cz',

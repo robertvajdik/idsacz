@@ -334,7 +334,7 @@ chosen link or button. -->
           </div>
           <div class="clearboth"></div>
           <div style="text-align: left;">
-            <span class="pic w_frame aligncenter"><img src="images/BPM-schema.png" alt="<?php echo ($langSuffix === '_EN') ? 'BPM schema' : 'BPM schéma'; ?>"></span>
+            <span class="pic w_frame aligncenter"><img src="images/bpm-schema.png" alt="<?php echo ($langSuffix === '_EN') ? 'BPM schema' : 'BPM schéma'; ?>"></span>
           </div>
           <div class="separator" style="height:90px;"></div>
           <div class="clearboth"></div>
@@ -430,7 +430,7 @@ chosen link or button. -->
               </div>
               <div class="project">
                 <div class="image">
-                  <a href="https://ariscommunity.com/partners/ids-advisory"><img alt="SAG Aris GmbH" src="images/partner_ARIS_bw.png" onmouseover="this.src='images/partner_ARIS.png'" onmouseout="this.src='images/partner_ARIS_bw.png'" /></a>
+                  <a href="https://ariscommunity.com/partners/ids-advisory"><img alt="SAG Aris GmbH" src="images/partner_aris_bw.png" onmouseover="this.src='images/partner_aris.png'" onmouseout="this.src='images/partner_aris_bw.png'" /></a>
                 </div>
                 <div class="description">
                   <p class="tags"><a href="partners.php">SAG Aris GmbH</a></p>

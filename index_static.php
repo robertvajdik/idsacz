@@ -418,7 +418,7 @@ chosen link or button. -->
                     </div>
                     <div class="clearboth"></div>
                     <div style="text-align: left;">
-                        <span class="pic w_frame aligncenter"><img src="images/BPM-schema.png" alt="writing idea"></span>
+                        <span class="pic w_frame aligncenter"><img src="images/bpm-schema.png" alt="writing idea"></span>
                     </div>
                     <div class="separator" style="height:90px;"></div>	
 					<div class="clearboth"></div>

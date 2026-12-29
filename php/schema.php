@@ -34,7 +34,7 @@ function schema_article(array $article, string $lang): array
 function schema_home(array $lang, array $news): array
 {
     $language = $lang['HTML_LANG'];
-    $url = SITE_URL . ($language === 'en' ? '/en/' : '/');
+    $url = SHORT_URLS ? SITE_URL . ($language === 'en' ? '/en/' : '/') : seo_url('index', $language);
 
     $services = [];
     foreach ([1, 2, 3, 4] as $i) {

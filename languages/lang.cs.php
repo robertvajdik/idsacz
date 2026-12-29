@@ -378,7 +378,7 @@ $lang['NEWS_MSG2_TEXT']           		  = '
 																		<li>
 																			<p>&nbsp;</p>
 																		</li>
-																		<li><a href="images/nejinovator_skokan_roku_2016.JPG" data-rel="prettyPhoto" class="icon_zoom" title="">IDSA podporuje špičkové inovátory</a></li>
+																		<li><a href="images/nejinovator_skokan_roku_2016.jpg" data-rel="prettyPhoto" class="icon_zoom" title="">IDSA podporuje špičkové inovátory</a></li>
 																	</ul>
 																</div>
 																<h6>Zoomovat?</h6>

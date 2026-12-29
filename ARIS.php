@@ -179,7 +179,7 @@ chosen link or button. -->
                                 <!-- tab content goes here -->
                                 <!--
                  <div class="one_fourth last">
-    						 <img alt="ARIS" src="images/pic_ARIS.png" width="85%" height="85%">
+    						 <img alt="ARIS" src="images/pic_aris.png" width="85%" height="85%">
               	</div>
     						
                 <div class="two_third.last">

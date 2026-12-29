@@ -169,7 +169,7 @@ function init_validation(target) {
 }
 
 function init_pretty_photo() {
-	if(!isMobile || isiPad) {
+	if($.fn.prettyPhoto && (!isMobile || isiPad)) { // a missing plugin must not stop the slider and the rest
 		$("a[data-rel^='prettyPhoto']").prettyPhoto({
 			deeplinking : false,
 			keyboard_shortcuts : false

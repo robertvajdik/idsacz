@@ -69,7 +69,7 @@ include_once 'php/common.php';
 							<!--
 							<div class="item cz">
 								<div class="image">
-									<img src="images/partner_ATTIS.png" alt="ATTIS software s.r.o.">
+									<img src="images/partner_attis.png" alt="ATTIS software s.r.o.">
 									<div class="info">
 										<div class="icons">
 											<ul>
@@ -90,7 +90,7 @@ include_once 'php/common.php';
 
 							<div class="item cz">
 								<div class="image">
-									<img src="images/partners_NRB.png" alt="Národní rozvojová banka, a.s.">
+									<img src="images/partners_nrb.png" alt="Národní rozvojová banka, a.s.">
 									<div class="info">
 										<div class="icons">
 											<ul>
@@ -149,7 +149,7 @@ include_once 'php/common.php';
 											
 							<div class="item internacional">
 								<div class="image">
-									<img src="images/partner_ARIS.png" alt="SAG Aris GmbH">
+									<img src="images/partner_aris.png" alt="SAG Aris GmbH">
 									<div class="info">
 										<div class="icons">
 											<ul>
@@ -167,7 +167,7 @@ include_once 'php/common.php';
               
 													<div class="item cz" style="margin-top: 8px;">
 								<div class="image">
-									<img src="images/partners_TACR.png" alt="Technologická agentura České republiky">
+									<img src="images/partners_tacr.png" alt="Technologická agentura České republiky">
 									<div class="info">
 										<div class="icons">
 											<ul>

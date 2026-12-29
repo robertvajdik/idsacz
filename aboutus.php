@@ -359,12 +359,12 @@ include_once 'php/common.php';
                
                   <div  class="block_gallery c_3">
       							<div class="item web">
-      								<div class="image"><img src="images/ARIS-BUSINESS-OPTIMIZER.jpg" alt=""></div>
+      								<div class="image"><img src="images/aris-business-optimizer.jpg" alt=""></div>
       								<div class="info">
       									<div class="icons">
       										<ul>
                             <li><p>&nbsp;</p></li> 
-      											<li><a href="images/ARIS-BUSINESS-OPTIMIZER_big.jpg" data-rel="prettyPhoto" class="icon_zoom" title="">"ARIS Business Optimizer</a></li>
+      											<li><a href="images/aris-business-optimizer_big.jpg" data-rel="prettyPhoto" class="icon_zoom" title="">"ARIS Business Optimizer</a></li>
       										</ul>
       									</div>
       									<h6>Zoomovat?</h6>
@@ -496,17 +496,17 @@ include_once 'php/common.php';
               
                 <p  style="min-height:25px;"></p> 
                <!--  <div style="text-align: center;">    
-                   <span class="pic w_frame aligncenter"><img src="images/pic_EA.jpg" alt=""></span> 
+                   <span class="pic w_frame aligncenter"><img src="images/pic_ea.jpg" alt=""></span> 
                 </div>-->
           
                		 <div  class="block_gallery c_3">
       							<div class="item web">
-      								<div class="image"><img src="images/pic_EA.jpg" alt=""></div>
+      								<div class="image"><img src="images/pic_ea.jpg" alt=""></div>
       								<div class="info">
       									<div class="icons">
       										<ul>
                             <li><p>&nbsp;</p></li> 
-      											<li><a href="images/pic_EA_big.jpg" data-rel="prettyPhoto" class="icon_zoom" title="">Zoom</a></li>
+      											<li><a href="images/pic_ea_big.jpg" data-rel="prettyPhoto" class="icon_zoom" title="">Zoom</a></li>
       										</ul>
       									</div>
       									<h6>Zlepšit podnikovou architekturu?</h6>
@@ -528,16 +528,16 @@ include_once 'php/common.php';
               <p>&nbsp;</p>  
               <p  style="min-height:20px;">&nbsp;</p> 
               <!--
-               <span class="pic w_frame aligncenter"><img src="images/pic_EADiagram.png" alt=""></span> 
+               <span class="pic w_frame aligncenter"><img src="images/pic_eadiagram.png" alt=""></span> 
                   -->
                   		 <div  class="block_gallery c_3">
       							<div class="item web">
-      								<div class="image"><img src="images/pic_EADiagram.png" alt=""></div>
+      								<div class="image"><img src="images/pic_eadiagram.png" alt=""></div>
       								<div class="info">
       									<div class="icons">
       										<ul>
                             <li><p>&nbsp;</p></li> 
-      											<li><a href="images/pic_EADiagram_big.png" data-rel="prettyPhoto" class="icon_zoom" title="">Zoom</a></li>
+      											<li><a href="images/pic_eadiagram_big.png" data-rel="prettyPhoto" class="icon_zoom" title="">Zoom</a></li>
       										</ul>
       									</div>
       									<h6>EA Maturity Level Attained</h6>
@@ -726,7 +726,7 @@ include_once 'php/common.php';
   					
             
                 <p  style="min-height:800px;">&nbsp;</p>    
-                 <img src="images/pic_industryPerformanceReady.png" alt="Industry Performance Ready" title="Industry Performance READY">
+                 <img src="images/pic_industryperformanceready.png" alt="Industry Performance Ready" title="Industry Performance READY">
   				
                  <!--konec praveho bloku-->
               </div>   
